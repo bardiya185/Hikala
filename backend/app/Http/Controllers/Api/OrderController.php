@@ -218,7 +218,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Order placed successfully',
+                'message' => 'سفارش با موفقیت ثبت شد',
                 'data' => [
                     'order' => new OrderResource($order),
                     'payment' => $paymentData,
@@ -310,7 +310,7 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'You do not have access to this order',
+                    'message' => 'به این سفارش دسترسی ندارید',
                 ], Response::HTTP_FORBIDDEN);
             }
             
@@ -380,7 +380,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Order canceled successfully',
+                'message' => 'سفارش با موفقیت لغو شد',
                 'data' => new OrderResource($order),
             ]);
         if ($request->reason) {
@@ -416,7 +416,7 @@ class OrderController extends Controller
         if ($cart->items->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Cart is empty',
+                'message' => 'سبد خرید خالی است',
             ], 422);
         }
         $dates = $this->deliveryCalculator->getAvailableDates($cart, 7);
@@ -481,7 +481,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Refund requested successfully',
+                'message' => 'درخواست استرداد با موفقیت ثبت شد',
                 'data' => new OrderResource($order),
             ]);
             
@@ -518,13 +518,13 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'You do not have access to this order',
+                    'message' => 'به این سفارش دسترسی ندارید',
                 ], Response::HTTP_FORBIDDEN);
             }
             if ($order->payment_status === PaymentStatus::PAID) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Order already paid',
+                    'message' => 'این سفارش قبلاً پرداخت شده است',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             $result = $this->paymentService->verify(
@@ -540,14 +540,14 @@ class OrderController extends Controller
                 $order,
                 OrderStatus::PAID,
                 $user,
-                "Payment received. TXN: {$result['transaction_id']}"
+                "پرداخت دریافت شد. شماره تراکنش: {$result['transaction_id']}"
             );
             
             $order->refresh()->load(['items', 'statusHistory']);
             
             return response()->json([
                 'success' => true,
-                'message' => 'Payment successful',
+                'message' => 'پرداخت با موفقیت انجام شد',
                 'data' => new OrderResource($order),
             ]);
             
@@ -610,13 +610,13 @@ class OrderController extends Controller
 
         $order->statusHistory()->create([
             'to_status'  => $newStatus,
-            'note'       => $request->note ?? "Status changed to {$newStatus}",
+            'note'       => $request->note ?? "وضعیت به «{$newStatus}» تغییر کرد",
             'changed_by' => $request->user()->id,
         ]);
 
         return response()->json([
             'success' => true,
-            'message' => "Order status updated to {$newStatus} successfully.",
+            'message' => "وضعیت سفارش به «{$newStatus}» با موفقیت به‌روزرسانی شد.",
             'data'    => new OrderResource($order->fresh(['statusHistory', 'items', 'address']))
         ]);
     }

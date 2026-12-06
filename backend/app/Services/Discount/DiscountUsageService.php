@@ -32,7 +32,7 @@ class DiscountUsageService
             ) {
 
                 throw new \Exception(
-                    'Discount limit reached'
+                    'سقف استفاده از تخفیف تکمیل شده است'
                 );
 
             }

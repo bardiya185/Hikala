@@ -150,7 +150,7 @@ class DiscountController extends Controller
 
 
         return response()->json([
-            'message' => 'Discount created successfully.',
+            'message' => 'تخفیف با موفقیت ایجاد شد.',
             'data' => $discount,
         ], 201);
     }
@@ -271,7 +271,7 @@ class DiscountController extends Controller
 
 
         return response()->json([
-            'message' => 'Discount updated successfully.',
+            'message' => 'تخفیف با موفقیت به‌روزرسانی شد.',
             'data' => $discount,
         ]);
     }
@@ -319,7 +319,7 @@ class DiscountController extends Controller
 
 
         return response()->json([
-            'message' => 'Discount deleted successfully.',
+            'message' => 'تخفیف با موفقیت حذف شد.',
         ]);
     }
 }

@@ -12,10 +12,10 @@ enum ShippingFeatureType: string
     public function label(): string
     {
         return match($this) {
-            self::FAST     => 'Fast Delivery (1 day)',
-            self::SAME_DAY => 'Same Day Delivery',
-            self::FREE     => 'Free Shipping (3-5 days)',
-            self::STANDARD => 'Standard (5-7 days)',
+            self::FAST     => 'تحویل سریع (۱ روز)',
+            self::SAME_DAY => 'تحویل همان روز',
+            self::FREE     => 'ارسال رایگان (۳ تا ۵ روز)',
+            self::STANDARD => 'استاندارد (۵ تا ۷ روز)',
         };
     }
 

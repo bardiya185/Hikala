@@ -172,7 +172,7 @@ class BannerPositionController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Position deleted successfully',
+            'message' => 'موقعیت با موفقیت حذف شد',
         ]);
     }
 }

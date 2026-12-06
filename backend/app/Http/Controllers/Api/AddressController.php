@@ -572,7 +572,7 @@ class AddressController extends Controller
         $this->service->delete($address);
 
         return response()->json([
-            'message' => 'Address deleted successfully.'
+            'message' => 'آدرس با موفقیت حذف شد.'
         ]);
     }
 }

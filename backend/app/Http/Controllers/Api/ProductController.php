@@ -166,7 +166,7 @@ class ProductController extends Controller
     public function show(Product $product)
     {
         if (!$product->is_active) {
-            abort(404, 'Product not found');
+            abort(404, 'محصول یافت نشد');
         }
 
         $product->load(array_merge(
@@ -329,7 +329,7 @@ class ProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Product deleted successfully.',
+            'message' => 'محصول با موفقیت حذف شد.',
         ]);
     }
 }

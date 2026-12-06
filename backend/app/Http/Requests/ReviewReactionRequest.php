@@ -21,8 +21,8 @@ class ReviewReactionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'type.required' => 'Reaction type is required.',
-            'type.in' => 'Reaction type must be like or dislike.',
+            'type.required' => 'نوع واکنش الزامی است.',
+            'type.in' => 'نوع واکنش باید پسند یا نپسند باشد.',
         ];
     }
 }

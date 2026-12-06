@@ -41,7 +41,7 @@ class CouponUsageService
             ){
 
                 throw new \Exception(
-                    'Coupon limit reached'
+                    'سقف استفاده از کوپن تکمیل شده است'
                 );
 
             }
