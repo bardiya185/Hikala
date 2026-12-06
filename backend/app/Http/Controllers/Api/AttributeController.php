@@ -213,7 +213,7 @@ class AttributeController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Attribute deleted successfully.',
+            'message' => 'ویژگی با موفقیت حذف شد.',
         ]);
     }
 }

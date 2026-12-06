@@ -53,7 +53,7 @@ class AdminNotificationController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Broadcast notification queued for all users successfully.'
+            'message' => 'اعلان همگانی با موفقیت برای همه کاربران در صف قرار گرفت.'
         ]);
     }
 
@@ -75,13 +75,13 @@ class AdminNotificationController extends Controller
         if ($notifiedCount === 0) {
             return response()->json([
                 'success' => false,
-                'message' => 'No users have this product in their wishlist.'
+                'message' => 'هیچ کاربری این محصول را در علاقه‌مندی‌های خود ندارد.'
             ]);
         }
 
         return response()->json([
             'success' => true,
-            'message' => "Discount notification successfully queued for {$notifiedCount} interested user(s)."
+            'message' => "اعلان تخفیف با موفقیت برای {$notifiedCount} کاربر علاقه‌مند در صف قرار گرفت."
         ]);
     }
 }

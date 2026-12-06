@@ -34,7 +34,7 @@ class PlaceOrderRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'preferred_delivery_date.after_or_equal' => 'Delivery date must be today or later',
+            'preferred_delivery_date.after_or_equal' => 'تاریخ تحویل باید امروز یا بعد از آن باشد',
         ];
     }
 }

@@ -21,8 +21,8 @@ class OrderPlacedNotification extends Notification
     {
         return [
             'type'    => 'info',
-            'title'   => 'Order Confirmed 🛍️',
-            'message' => "Your order #{$this->order->id} has been placed successfully.",
+            'title'   => 'سفارش شما ثبت شد 🛍️',
+            'message' => "سفارش شما با شماره {$this->order->id} با موفقیت ثبت شد.",
             'url'     => "/orders/{$this->order->id}",
         ];
     }
