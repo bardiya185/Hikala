@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { useCart , useGetAddresses } from "@/core/services/queries";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 import { formatPrice } from "@/core/utils/formatPrice";
 import AddressSelector from "../templates/cart/AddressSelector";
 import api from "@/core/config/api";
@@ -46,7 +47,7 @@ function PlaceAnOrder() {
     if (isLoading) return;
 
     if (!selectedAddressId) {
-      toast.error("Please select a shipping address");
+      toast.error("لطفاً آدرس تحویل را انتخاب کنید");
       return;
     }
 
@@ -61,7 +62,7 @@ function PlaceAnOrder() {
       const validItems = orderItems.filter(item => item.product_variant_id && item.quantity > 0);
       
       if (validItems.length === 0) {
-        toast.error("No valid items in cart");
+        toast.error("آیتم معتبری در سبد خرید وجود ندارد");
         return;
       }
 
@@ -80,40 +81,18 @@ function PlaceAnOrder() {
       console.log("📥 Response:", response.data);
 
       if (response.data?.success) {
-        toast.success("Order created successfully!");
+        toast.success(getSuccessMessage(response, "سفارش با موفقیت ثبت شد"));
         await refetchCart();
         
         const orderId = response.data.data?.order?.id || response.data.data?.id;
         router.push(`/checkout?order=${orderId}`);
       } else {
-        toast.error(response.data?.message || "Failed to create order");
+        toast.error(response.data?.message || "خطا در ثبت سفارش");
       }
 
     } catch (error) {
       console.error("❌ Error:", error);
-      
-      if (error.response) {
-        console.error("❌ Status:", error.response.status);
-        console.error("❌ Response data:", error.response.data);
-        
-        if (error.response.status === 422) {
-          const errors = error.response.data?.errors;
-          if (errors) {
-            const messages = Object.entries(errors)
-              .map(([field, msgs]) => `${field}: ${msgs.join(", ")}`)
-              .join("\n");
-            toast.error(messages);
-          } else {
-            toast.error(error.response.data?.message || "Validation error");
-          }
-        } else {
-          toast.error(error.response.data?.message || "Server error");
-        }
-      } else if (error.request) {
-        toast.error("No response from server");
-      } else {
-        toast.error(error.message || "Something went wrong");
-      }
+      toast.error(getErrorMessage(error, "خطا در ثبت سفارش"));
     } finally {
       setIsLoading(false);
     }

@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, Loader2, X } from "lucide-react";
-import { useCreateProductReview } from "@/core/services/mutations"; 
+import { useCreateProductReview } from "@/core/services/mutations";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
+import toast from "react-hot-toast";
 
 export default function ProductReviewModal({
   isOpen,
@@ -64,9 +66,15 @@ export default function ProductReviewModal({
         disadvantages: [],
       },
       {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          toast.success(
+            getSuccessMessage(res, "نظر شما ثبت شد و در انتظار تأیید است.")
+          );
           setReview("");
           onClose();
+        },
+        onError: (error) => {
+          toast.error(getErrorMessage(error, "خطا در ثبت نظر"));
         },
       }
     );

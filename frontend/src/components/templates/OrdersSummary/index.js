@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { useGetOrders } from "@/core/services/queries";
+import { getErrorMessage } from "@/core/utils/apiMessage";
 
 // ============================================================
 // STATUS CONFIG
@@ -124,7 +125,7 @@ function OrderSummary() {
     return (
       <div className="w-full max-w-[852px] border border-solid border-neutral-200 rounded-lg bg-white p-6 text-center">
         <p className="text-sm text-red-500">
-          {error?.response?.data?.message || "Failed to load orders"}
+          {getErrorMessage(error, "خطا در دریافت سفارش‌ها")}
         </p>
         <button
           onClick={() => window.location.reload()}

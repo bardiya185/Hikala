@@ -3,7 +3,6 @@ import { useRemoveCartItem, useUpdateCartItem } from "@/core/services/mutations"
 import { useCart } from "@/core/services/queries";
 import Image from "next/image";
 import React from "react";
-import toast from "react-hot-toast";
 import { FaPlus, FaRegTrashAlt } from "react-icons/fa";
 
 function MiniCart() {
@@ -18,9 +17,7 @@ function MiniCart() {
 
    const handleDecrease = (item) => {
     if (item?.quantity === 1) {
-      removeCartItem(item.id, {
-        onSuccess: () => toast.success("Removed from cart"),
-      });
+      removeCartItem(item.id);
       return;
     }
     updateCartItem({ itemId: item.id,  quantity: item.quantity - 1 });

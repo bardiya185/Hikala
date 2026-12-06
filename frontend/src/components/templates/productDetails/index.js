@@ -26,6 +26,7 @@ import {
 } from "@/core/services/mutations";
 
 import { useCart, useWishlistIds } from "@/core/services/queries";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 
 import toast from "react-hot-toast";
 
@@ -210,7 +211,7 @@ function ProductsDe({ data }) {
 
   const handleToggleWishlist = () => {
     if (!data?.id) {
-      toast.error("Product not found");
+      toast.error("محصول یافت نشد");
       return;
     }
 
@@ -233,20 +234,14 @@ function ProductsDe({ data }) {
             !previousState,
         );
 
-        /*
-         * چون state در همین لحظه هنوز
-         * مقدار قبلی را دارد، از آن برای
-         * پیام استفاده می‌کنیم.
-         */
-        if (isFavorite) {
-          toast.success(
-            "Removed from wishlist",
-          );
-        } else {
-          toast.success(
-            "Added to wishlist",
-          );
-        }
+        toast.success(
+          getSuccessMessage(
+            response,
+            isFavorite
+              ? "محصول از علاقه‌مندی‌ها حذف شد."
+              : "محصول به علاقه‌مندی‌ها اضافه شد.",
+          ),
+        );
       },
 
       onError: (error) => {
@@ -256,8 +251,10 @@ function ProductsDe({ data }) {
         );
 
         toast.error(
-          error?.message ||
-            "Failed to update wishlist",
+          getErrorMessage(
+            error,
+            "خطا در به‌روزرسانی علاقه‌مندی‌ها",
+          ),
         );
       },
     });
@@ -329,35 +326,35 @@ function ProductsDe({ data }) {
   const handleAddToCart = () => {
     if (!data) {
       toast.error(
-        "Product not found",
+        "محصول یافت نشد",
       );
       return;
     }
 
     if (!selectedVariant) {
       toast.error(
-        "Please select a variant",
+        "لطفاً تنوع محصول را انتخاب کنید",
       );
       return;
     }
 
     if (stock <= 0) {
       toast.error(
-        "This product is out of stock",
+        "این محصول ناموجود است",
       );
       return;
     }
 
     if (quantity <= 0) {
       toast.error(
-        "Invalid quantity",
+        "تعداد انتخاب‌شده نامعتبر است",
       );
       return;
     }
 
     if (quantity > stock) {
       toast.error(
-        "Not enough stock",
+        "موجودی کافی نیست",
       );
       return;
     }
@@ -370,9 +367,12 @@ function ProductsDe({ data }) {
         quantity,
       },
       {
-        onSuccess: () => {
+        onSuccess: (res) => {
           toast.success(
-            "Added to basket successfully",
+            getSuccessMessage(
+              res,
+              "به سبد خرید اضافه شد",
+            ),
           );
         },
 
@@ -383,7 +383,10 @@ function ProductsDe({ data }) {
           );
 
           toast.error(
-            "Could not add product to basket",
+            getErrorMessage(
+              error,
+              "خطا در افزودن محصول به سبد خرید",
+            ),
           );
         },
       },
@@ -417,7 +420,7 @@ function ProductsDe({ data }) {
       currentStock
     ) {
       toast.error(
-        "No more items available",
+        "موجودی بیشتری برای این محصول وجود ندارد",
       );
 
       return;

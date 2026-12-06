@@ -8,6 +8,7 @@ import api from "../config/api";
 import { data } from "autoprefixer";
 import  toast  from "react-hot-toast";
 import { getGuestSessionId, clearGuestSessionId } from "../utils/gustSession";
+import { getSuccessMessage, getErrorMessage } from "../utils/apiMessage";
 
 
 export const useSendOtp = () => {
@@ -23,7 +24,7 @@ export const useCheckOtp = () => {
 
     if (!res?.data?.access_token) {
       throw new Error(
-        res?.data?.message
+        res?.data?.message || "ورود ناموفق بود."
       );
     }
 
@@ -71,7 +72,7 @@ export const useLogOut = () => {
       return response.data;
     },
 
-    onSuccess: () => {
+    onSuccess: (data) => {
 
       removeCookie("access_token");
       removeCookie("refresh_token");
@@ -80,7 +81,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.success("Logged out successfully");
+      toast.success(getSuccessMessage(data, "با موفقیت خارج شدید."));
 
   
       if (typeof window !== "undefined") {
@@ -98,7 +99,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.error(error?.response?.data?.message || "Logout failed");
+      toast.error(getErrorMessage(error, "خطا در خروج از حساب کاربری"));
 
       if (typeof window !== "undefined") {
         window.location.href = "/";
@@ -162,9 +163,14 @@ export const useUpdateCartItem = () => {
     });
   };
 
+  const onError = (error) => {
+    toast.error(getErrorMessage(error, "خطا در به‌روزرسانی سبد خرید"));
+  };
+
   return useMutation({
     mutationFn,
     onSuccess,
+    onError,
   });
 };
 
@@ -180,11 +186,16 @@ export const useRemoveCartItem = () => {
      
     });
 
-  const onSuccess = () => {
+  const onSuccess = (res) => {
+    toast.success(getSuccessMessage(res, "از سبد خرید حذف شد"));
     queryClient.invalidateQueries({ queryKey: ["cart"] });
   };
 
-  return useMutation({ mutationFn, onSuccess });
+  const onError = (error) => {
+    toast.error(getErrorMessage(error, "خطا در حذف از سبد خرید"));
+  };
+
+  return useMutation({ mutationFn, onSuccess, onError });
 };
 
 
@@ -272,12 +283,12 @@ export function useCancelOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Order cancelled successfully");
+      toast.success(getSuccessMessage(data, "سفارش با موفقیت لغو شد"));
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to cancel order");
+      toast.error(getErrorMessage(error, "خطا در لغو سفارش"));
     },
   });
 }
@@ -298,12 +309,12 @@ export function useRequestRefund() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Refund request submitted successfully");
+      toast.success(getSuccessMessage(data, "درخواست استرداد با موفقیت ثبت شد"));
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to submit refund request");
+      toast.error(getErrorMessage(error, "خطا در ثبت درخواست استرداد"));
     },
   });
 }
@@ -321,12 +332,12 @@ export function usePayOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Payment successful!");
+      toast.success(getSuccessMessage(data, "پرداخت با موفقیت انجام شد"));
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Payment failed");
+      toast.error(getErrorMessage(error, "خطا در پرداخت سفارش"));
     },
   });
 }

@@ -29,8 +29,11 @@ api.interceptors.response.use(
     const originalRequest = error.config;
     
     const status = error.response ? error.response.status : null;
+    const isAuthEndpoint =
+      originalRequest?.url?.includes("/check-otp") ||
+      originalRequest?.url?.includes("/refresh-token");
 
-    if (status === 401 && !originalRequest._retry) {
+    if (status === 401 && originalRequest && !originalRequest._retry && !isAuthEndpoint) {
       originalRequest._retry = true;
 
       try {
@@ -51,7 +54,7 @@ api.interceptors.response.use(
       }
     } 
 
-    
+    return Promise.reject(error);
   }
 );
 

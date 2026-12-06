@@ -136,14 +136,14 @@ function SuccessPage() {
         if (order?.order_number) {
             navigator.clipboard.writeText(order.order_number);
             setIsCopied(true);
-            toast.success("Order number copied!");
+            toast.success("شماره سفارش کپی شد");
             setTimeout(() => setIsCopied(false), 3000);
         }
     };
 
     const handleDownloadPDF = async () => {
         if (!receiptRef.current) return;
-        toast.loading("Generating PDF...");
+        toast.loading("در حال ساخت فایل PDF...");
         try {
             const canvas = await html2canvas(receiptRef.current, {
                 scale: 2,
@@ -158,10 +158,10 @@ function SuccessPage() {
             pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
             pdf.save(`receipt-${order?.order_number}.pdf`);
             toast.dismiss();
-            toast.success("PDF downloaded successfully!");
+            toast.success("فایل PDF با موفقیت دانلود شد");
         } catch (error) {
             toast.dismiss();
-            toast.error("Failed to generate PDF");
+            toast.error("خطا در ساخت فایل PDF");
         }
     };
 

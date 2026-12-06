@@ -1,5 +1,6 @@
 "use client";
 import { useCheckOtp } from "@/core/services/mutations";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -23,8 +24,11 @@ function CheckOtpForm({ mobile, setStep }) {
       onSuccess: (data) => {
         setStep(0)
         router.push("/")
-        toast.success(data?.data?.message)
+        toast.success(getSuccessMessage(data, "ورود با موفقیت انجام شد."))
         console.log(data)
+      },
+      onError: (error) => {
+        toast.error(getErrorMessage(error, "کد واردشده نادرست است یا منقضی شده است."))
       }
     })
   };

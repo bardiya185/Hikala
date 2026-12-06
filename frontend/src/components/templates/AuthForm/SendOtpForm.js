@@ -1,5 +1,6 @@
 "use client";
 import { useSendOtp } from '@/core/services/mutations'
+import { getSuccessMessage, getErrorMessage } from '@/core/utils/apiMessage'
 import Image from 'next/image'
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
@@ -14,8 +15,11 @@ function SendOtpForm({ setStep, mobile, setMobile }) {
     mutate({ mobile }, {
       onSuccess: (data) => {
         console.log(data)
-        toast.success(data?.data?.message)
+        toast.success(getSuccessMessage(data, "کد تأیید با موفقیت ارسال شد."))
         setStep(2)
+      },
+      onError: (err) => {
+        toast.error(getErrorMessage(err, "خطا در ارسال کد تأیید"))
       }
     })
   }
