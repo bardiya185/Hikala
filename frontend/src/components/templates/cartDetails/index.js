@@ -5,7 +5,6 @@ import {
   useUpdateCartItem,
   useRemoveCartItem,
 } from "@/core/services/mutations";
-import toast from "react-hot-toast";
 import CartItem from "../cart";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,9 +31,7 @@ export default function CartDetails() {
 
   const handleDecrease = (item) => {
     if (item?.quantity === 1) {
-      removeCartItem(item.id, {
-        onSuccess: () => toast.success("Removed from cart"),
-      });
+      removeCartItem(item.id);
       return;
     }
 
@@ -45,9 +42,7 @@ export default function CartDetails() {
   };
 
   const handleRemove = (item) => {
-    removeCartItem(item.id, {
-      onSuccess: () => toast.success("Removed from cart"),
-    });
+    removeCartItem(item.id);
   };
 
   const grandTotal = items.reduce((sum, item) => {

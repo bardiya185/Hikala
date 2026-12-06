@@ -19,6 +19,7 @@ import { formatPrice } from "@/core/utils/formatPrice";
 import { formatDate } from "@/core/utils/formatDate";
 import { useGetOrders } from "@/core/services/queries";
 import { useCancelOrder } from "@/core/services/mutations";
+import { getErrorMessage } from "@/core/utils/apiMessage";
 import toast from "react-hot-toast";
 
 // ============================================================
@@ -105,7 +106,7 @@ function OrdersPage() {
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center">
           <p className="text-sm text-red-500">
-            {error?.response?.data?.message || "Failed to load orders"}
+            {getErrorMessage(error, "خطا در دریافت سفارش‌ها")}
           </p>
           <button
             onClick={() => window.location.reload()}

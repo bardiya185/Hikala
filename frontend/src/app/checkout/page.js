@@ -22,6 +22,7 @@ import toast from "react-hot-toast";
 import { useGetOrder } from "@/core/services/queries";
 import { usePayOrder } from "@/core/services/mutations";
 import { useGetDeliveryOptions } from "@/core/services/queries";
+import { getErrorMessage } from "@/core/utils/apiMessage";
 import { formatPrice } from "@/core/utils/formatPrice";
 import { formatDate } from "@/core/utils/formatDate";
 
@@ -79,6 +80,7 @@ function CheckoutPage() {
     data: orderData,
     isLoading: orderLoading,
     isError: orderError,
+    error: orderFetchError,
   } = useGetOrder(orderId);
 
   // Get delivery options
@@ -107,28 +109,24 @@ function CheckoutPage() {
   useEffect(() => {
     if (!orderId) {
       router.push("/cart");
-      toast.error("No order found");
+      toast.error("سفارشی یافت نشد");
     }
   }, [orderId, router]);
 
   const handlePayment = () => {
     if (!termsAccepted) {
-      toast.error("Please accept the terms and conditions");
+      toast.error("لطفاً قوانین و مقررات را بپذیرید");
       return;
     }
 
     if (!selectedPayment) {
-      toast.error("Please select a payment method");
+      toast.error("لطفاً روش پرداخت را انتخاب کنید");
       return;
     }
 
     payOrder(orderId, {
-      onSuccess: (data) => {
-        toast.success("Payment successful!");
+      onSuccess: () => {
         router.push(`/checkout/success?order=${orderId}`);
-      },
-      onError: (error) => {
-        toast.error(error?.response?.data?.message || "Payment failed");
       },
     });
   };
@@ -149,7 +147,9 @@ function CheckoutPage() {
     return (
       <div className="container mx-auto max-w-4xl px-4 py-8">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center">
-          <p className="text-sm text-red-500">Order not found</p>
+          <p className="text-sm text-red-500">
+            {getErrorMessage(orderFetchError, "سفارش یافت نشد")}
+          </p>
           <Link
             href="/cart"
             className="mt-4 inline-block rounded-lg bg-red-600 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"

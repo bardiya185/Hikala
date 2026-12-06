@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { TbHeart, TbHeartFilled } from "react-icons/tb";
 import { useAddToWishlist } from "@/core/services/mutations";
 import { useWishlistIds } from "@/core/services/queries";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 import toast from "react-hot-toast";
 
 
@@ -13,7 +14,7 @@ export default function WishlistButton({
     className = "",
 }) {
     const { data: wishlistIds = [] , isLoading } = useWishlistIds();
-    const { mutate, isPending , isError , isSuccess } = useAddToWishlist();
+    const { mutate, isPending } = useAddToWishlist();
 
     // بررسی دقیق و هوشمندانه وضعیت لایک
     const isFav = useMemo(() => {
@@ -31,15 +32,15 @@ export default function WishlistButton({
     const handleWishlist = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        mutate(productId);
         if (!productId || isPending) return;
-        if (isError || isSuccess) {
-            toast.error("Failed to update wishlist");
-        } else if (isFav) {
-            toast.success("Removed from Wishlist");
-        } else {
-            toast.success("Added to Wishlist");
-        }
+        mutate(productId, {
+            onSuccess: (res) => {
+                toast.success(getSuccessMessage(res, "علاقه‌مندی‌ها به‌روزرسانی شد."));
+            },
+            onError: (error) => {
+                toast.error(getErrorMessage(error, "خطا در به‌روزرسانی علاقه‌مندی‌ها"));
+            },
+        });
     };
     return (
         <button

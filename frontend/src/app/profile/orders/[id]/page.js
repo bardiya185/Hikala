@@ -24,6 +24,7 @@ import toast from "react-hot-toast";
 
 import { useGetOrder } from "@/core/services/queries";
 import { useCancelOrder, usePayOrder } from "@/core/services/mutations";
+import { getErrorMessage } from "@/core/utils/apiMessage";
 import { formatPrice } from "@/core/utils/formatPrice";
 import { formatDate } from "@/core/utils/formatDate";
 
@@ -114,7 +115,7 @@ function OrderDetailPage() {
 
   const handleCopyOrderNumber = () => {
     navigator.clipboard.writeText(order?.order_number || "");
-    toast.success("Order number copied!");
+    toast.success("شماره سفارش کپی شد");
   };
 
   // Loading state
@@ -134,7 +135,7 @@ function OrderDetailPage() {
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center">
           <p className="text-sm text-red-500">
-            {error?.response?.data?.message || "Order not found"}
+            {getErrorMessage(error, "سفارش یافت نشد")}
           </p>
           <Link
             href="/profile/orders"

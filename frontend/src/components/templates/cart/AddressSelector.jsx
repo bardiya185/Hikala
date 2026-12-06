@@ -6,6 +6,7 @@ import React, { useState, useEffect } from "react";
 import { MapPin, CheckCircle, ChevronDown, ChevronUp, Plus } from "lucide-react";
 import { useGetAddresses } from "@/core/services/queries";
 import { useCreateAddress } from "@/core/services/mutations";
+import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -65,14 +66,14 @@ function AddressSelector({ onSelect, selectedId }) {
     };
 
     createAddress(defaultAddressData, {
-      onSuccess: () => {
-        toast.success("Default address created!");
+      onSuccess: (data) => {
+        toast.success(getSuccessMessage(data, "آدرس با موفقیت ثبت شد."));
         refetch();
         setIsCreating(false);
       },
       onError: (error) => {
         console.error("Error creating default address:", error);
-        toast.error("Could not create default address");
+        toast.error(getErrorMessage(error, "خطا در ثبت آدرس"));
         setIsCreating(false);
       },
     });
@@ -86,7 +87,7 @@ function AddressSelector({ onSelect, selectedId }) {
     
     localStorage.setItem("selected_address_id", String(address.id));
     
-    toast.success(`Address: ${address.title} selected`);
+    toast.success(`آدرس «${address.title}» انتخاب شد`);
   };
 
   const openSelector = () => {
