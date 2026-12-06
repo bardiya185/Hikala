@@ -12,6 +12,7 @@ class RefreshToken extends Model
     protected $fillable = [
         'user_id',
         'token',
+        'token_lookup',
         'expires_at',
         'user_agent',
         'ip_address',

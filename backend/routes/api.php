@@ -114,10 +114,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('orders')->group(function () {
         Route::post('/checkout', [OrderController::class, 'checkout']);
         Route::get('/', [OrderController::class, 'index']);
+        Route::get('/delivery/options', [OrderController::class, 'deliveryOptions']);
         Route::get('/{order}', [OrderController::class, 'show']);
         Route::post('/{order}/cancel', [OrderController::class, 'cancel']);
         Route::post('/{order}/pay', [OrderController::class, 'pay']);
-        Route::get('/delivery/options', [OrderController::class, 'deliveryOptions']);
         Route::post('/{order}/refund', [OrderController::class, 'refund']);
     });   
 
@@ -185,13 +185,6 @@ Route::prefix('categories')->group(function () {
         Route::delete('/{brand}', [BrandController::class, 'destroy'])
             ->middleware('permission:delete-brands');
     });
-    Route::prefix('categories')->middleware('permission:create-categories')->group(function () {
-        Route::post('/', [CategoryController::class, 'store']);
-        Route::put('/{category}', [CategoryController::class, 'update']);
-        Route::delete('/{category}', [CategoryController::class, 'destroy'])
-            ->middleware('permission:delete-categories');
-    });
-
     Route::prefix('attributes')->middleware('permission:create-products')->group(function () {
         Route::post('/', [AttributeController::class, 'store']);
         Route::put('/{attribute}', [AttributeController::class, 'update']);
@@ -213,6 +206,7 @@ Route::prefix('categories')->group(function () {
         Route::post('/', [BannerController::class, 'store']);
         Route::get('/{banner}', [BannerController::class, 'show']);
         Route::post('/{banner}', [BannerController::class, 'update']);
+        Route::put('/{banner}', [BannerController::class, 'update']);
         Route::delete('/{banner}', [BannerController::class, 'destroy'])
             ->middleware('permission:delete-banners');
     });
@@ -230,8 +224,7 @@ Route::prefix('categories')->group(function () {
     });
     Route::prefix('reviews')->middleware('permission:approve-reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'adminIndex']);
-        Route::post('/{review}/approve', [ReviewController::class, '
-        ']);
+        Route::post('/{review}/approve', [ReviewController::class, 'approve']);
         Route::post('/{review}/reject', [ReviewController::class, 'reject']);
     });
 

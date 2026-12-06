@@ -174,27 +174,19 @@ class OrderCreationService
     {
         foreach ($cart->items as $item) {
             if ($item->discount_id) {
-                try {
-                    $this->discountUsageService->consume(
-                        $item->discount,
-                        $user,
-                        $item->quantity
-                    );
-                } catch (\Exception $e) {
-                    \Log::warning("Discount consume failed: " . $e->getMessage());
-                }
+                $this->discountUsageService->consume(
+                    $item->discount,
+                    $user,
+                    $item->quantity
+                );
             }
         }
         if ($cart->coupon) {
-            try {
-                $this->couponUsageService->consume(
-                    $cart->coupon,
-                    $user,
-                    1
-                );
-            } catch (\Exception $e) {
-                \Log::warning("Coupon consume failed: " . $e->getMessage());
-            }
+            $this->couponUsageService->consume(
+                $cart->coupon,
+                $user,
+                1
+            );
         }
     }
 }
