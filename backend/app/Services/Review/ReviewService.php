@@ -23,7 +23,7 @@ class ReviewService
         }
 
         $sortBy = $request->get('sort_by', 'created_at');
-        $sortOrder = $request->get('sort_order', 'desc');
+        $sortOrder = strtolower((string) $request->get('sort_order', 'desc')) === 'asc' ? 'asc' : 'desc';
         $allowedSorts = ['created_at', 'rating', 'likes_count'];
 
         if (in_array($sortBy, $allowedSorts)) {

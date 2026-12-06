@@ -23,7 +23,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-      
+        // نام روزها و ماه‌ها در تاریخ‌ها فارسی باشد
+        \Carbon\Carbon::setLocale('fa');
+
         RateLimiter::for('api', function (Request $request) {
           
             if ($request->isMethod('OPTIONS')) {

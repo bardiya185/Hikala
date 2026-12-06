@@ -12,7 +12,7 @@ class UpdateAddressRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,6 +23,31 @@ class UpdateAddressRequest extends FormRequest
     public function rules(): array
     {
         return [
+
+            'title' => ['sometimes', 'string', 'max:100'],
+
+            'receiver_name' => ['sometimes', 'string', 'max:255'],
+
+            'receiver_mobile' => ['sometimes', 'digits:11'],
+
+            'province_id' => ['sometimes', 'exists:provinces,id'],
+
+            'city_id' => ['sometimes', 'exists:cities,id'],
+
+            'address' => ['sometimes', 'string'],
+
+            'building_number' => ['nullable', 'string', 'max:20'],
+
+            'unit' => ['nullable', 'string', 'max:20'],
+
+            'postal_code' => ['nullable', 'digits:10'],
+
+            'latitude' => ['nullable', 'numeric'],
+
+            'longitude' => ['nullable', 'numeric'],
+
+            'is_default' => ['boolean'],
+
         ];
     }
 }

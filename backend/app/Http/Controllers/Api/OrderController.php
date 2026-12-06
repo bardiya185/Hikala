@@ -376,6 +376,10 @@ class OrderController extends Controller
                 $request->get('reason')
             );
             
+            if ($request->reason) {
+                $order->update(['cancel_reason' => $request->reason]);
+            }
+
             $order->load(['items', 'statusHistory']);
             
             return response()->json([
@@ -383,9 +387,6 @@ class OrderController extends Controller
                 'message' => 'سفارش با موفقیت لغو شد',
                 'data' => new OrderResource($order),
             ]);
-        if ($request->reason) {
-            $order->update(['cancel_reason' => $request->reason]);
-        }
             
         } catch (\Exception $e) {
             return response()->json([
@@ -597,7 +598,7 @@ class OrderController extends Controller
         if ($newStatus === 'shipped') {
             $updateData['shipped_at'] = now();
             if ($request->filled('transaction_id')) {
-                $updateData['transaction_id'] = $request->tracking_code;
+                $updateData['transaction_id'] = $request->transaction_id;
             }
         } elseif ($newStatus === 'delivered') {
             $updateData['delivered_at'] = now();

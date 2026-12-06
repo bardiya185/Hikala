@@ -111,6 +111,7 @@ class AuthService
         RefreshToken::create([
             'user_id' => $user->id,
             'token' => Hash::make($refreshToken),
+            'token_lookup' => hash('sha256', $refreshToken),
             'expires_at' => now()->addDays(30),
             'user_agent' => $request->userAgent(),
             'ip_address' => $request->ip(),
@@ -126,10 +127,22 @@ class AuthService
      */
     public function validateRefreshToken(string $refreshToken, string $fingerprint): ?RefreshToken
     {
-        // Get all valid tokens
-        $tokens = RefreshToken::where('expires_at', '>', now())->get();
-        
-        // Find matching token
+        // جستجوی مستقیم با کلید ایندکس‌شده (بدون خواندن همه توکن‌ها)
+        $token = RefreshToken::where('token_lookup', hash('sha256', $refreshToken))
+            ->where('expires_at', '>', now())
+            ->first();
+
+        if ($token) {
+            return (Hash::check($refreshToken, $token->token) && $token->fingerprint === $fingerprint)
+                ? $token
+                : null;
+        }
+
+        // سازگاری با توکن‌های قدیمی که token_lookup ندارند
+        $tokens = RefreshToken::where('expires_at', '>', now())
+            ->whereNull('token_lookup')
+            ->get();
+
         return $tokens->first(function ($token) use ($refreshToken, $fingerprint) {
             return Hash::check($refreshToken, $token->token) &&
                 $token->fingerprint === $fingerprint;
