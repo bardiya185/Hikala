@@ -366,7 +366,7 @@ class DiscountCampaignController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Campaign deleted successfully',
+            'message' => 'کمپین با موفقیت حذف شد',
         ]);
     }
     private function calculateTimeRemaining(DiscountCampaign $campaign): ?int

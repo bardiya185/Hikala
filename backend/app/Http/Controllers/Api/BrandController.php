@@ -61,7 +61,7 @@ class BrandController extends Controller
             } else {
                 return response()->json([
                     'data' => [],
-                    'message' => 'Category not found: ' . $categorySlug
+                    'message' => 'دسته‌بندی یافت نشد: ' . $categorySlug
                 ], 200);
             }
         }
@@ -295,7 +295,7 @@ class BrandController extends Controller
         if ($brand->products()->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Cannot delete this brand because it has associated products.'
+                'message' => 'حذف این برند ممکن نیست زیرا محصولات مرتبطی دارد.'
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -303,7 +303,7 @@ class BrandController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Brand deleted successfully.',
+            'message' => 'برند با موفقیت حذف شد.',
         ]);
     }
 }

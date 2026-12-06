@@ -88,7 +88,7 @@ class ProductVariantShippingFeatureController extends Controller
         );
 
         return response()->json([
-            'message' => 'Created successfully.',
+            'message' => 'با موفقیت ایجاد شد.',
             'data' => new ShippingFeatureResource($feature),
         ], 201);
     }
@@ -162,7 +162,7 @@ class ProductVariantShippingFeatureController extends Controller
         );
 
         return response()->json([
-            'message' => 'Updated successfully.',
+            'message' => 'با موفقیت به‌روزرسانی شد.',
             'data' => new ShippingFeatureResource($feature),
         ]);
     }
@@ -200,7 +200,7 @@ class ProductVariantShippingFeatureController extends Controller
         $this->service->delete($feature);
 
         return response()->json([
-            'message' => 'Deleted successfully.',
+            'message' => 'با موفقیت حذف شد.',
         ]);
     }
 }

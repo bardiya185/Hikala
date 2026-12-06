@@ -156,7 +156,7 @@ class DeliveryCalculator
             'earliest_date_formatted' => $earliest->format('l, F j'),
             'latest_date' => $latest->format('Y-m-d'),
             'latest_date_formatted' => $latest->format('l, F j'),
-            'estimated_days' => now()->diffInDays($earliest) . '-' . now()->diffInDays($latest) . ' days',
+            'estimated_days' => now()->diffInDays($earliest) . '-' . now()->diffInDays($latest) . ' روز',
             'is_same_day_available' => $earliest->isToday(),
         ];
     }
