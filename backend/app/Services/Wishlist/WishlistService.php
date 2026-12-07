@@ -52,7 +52,7 @@ class WishlistService
             return [
                 'action' => 'removed',
                 'in_wishlist' => false,
-                'message' => 'Product removed from wishlist.',
+                'message' => 'محصول از علاقه‌مندی‌ها حذف شد.',
             ];
         }
 
@@ -64,7 +64,7 @@ class WishlistService
         return [
             'action' => 'added',
             'in_wishlist' => true,
-            'message' => 'Product added to wishlist.',
+            'message' => 'محصول به علاقه‌مندی‌ها اضافه شد.',
         ];
     }
     public function isInWishlist(User $user): array

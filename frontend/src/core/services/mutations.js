@@ -79,7 +79,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.success("Logged out successfully");
+      toast.success("با موفقیت خارج شدید");
 
   
       if (typeof window !== "undefined") {
@@ -97,7 +97,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.error(error?.response?.data?.message || "Logout failed");
+      toast.error(error?.response?.data?.message || "خروج از حساب انجام نشد");
 
       if (typeof window !== "undefined") {
         window.location.href = "/";
@@ -304,12 +304,12 @@ export function useCancelOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Order cancelled successfully");
+      toast.success("سفارش با موفقیت لغو شد");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to cancel order");
+      toast.error(error?.response?.data?.message || "لغو سفارش انجام نشد");
     },
   });
 }
@@ -330,12 +330,12 @@ export function useRequestRefund() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Refund request submitted successfully");
+      toast.success("درخواست بازگشت وجه با موفقیت ثبت شد");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to submit refund request");
+      toast.error(error?.response?.data?.message || "ثبت درخواست بازگشت وجه انجام نشد");
     },
   });
 }
@@ -353,12 +353,12 @@ export function usePayOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Payment successful!");
+      toast.success("پرداخت با موفقیت انجام شد!");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Payment failed");
+      toast.error(error?.response?.data?.message || "پرداخت انجام نشد");
     },
   });
 }
@@ -380,7 +380,7 @@ export function useMarkNotificationRead() {
     },
     onError: (error) => {
       toast.error(
-        error?.response?.data?.message || "Failed to mark the notification as read"
+        error?.response?.data?.message || "خواندن اعلان انجام نشد"
       );
     },
   });
@@ -399,7 +399,7 @@ export function useDeleteNotification() {
     },
     onError: (error) => {
       toast.error(
-        error?.response?.data?.message || "Failed to delete the notification"
+        error?.response?.data?.message || "حذف اعلان انجام نشد"
       );
     },
   });
@@ -436,7 +436,7 @@ export function useUpdateProfile() {
 
       queryClient.invalidateQueries({ queryKey: ["user-data"] });
 
-      toast.success("Your account details were updated successfully");
+      toast.success("اطلاعات حساب شما با موفقیت به‌روزرسانی شد");
     },
     onError: (error) => {
       const message =

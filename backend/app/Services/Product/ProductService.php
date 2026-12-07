@@ -17,6 +17,11 @@ use Illuminate\Support\Collection;
 class ProductService
 {
     /**
+     * وقتی category_slug به دسته‌ای واقعی Resolve شد، اینجا نگه داشته می‌شود
+     * تا از فیلتر متنی تکراری جلوگیری شود.
+     */
+    private ?Category $categorySlugMatch = null;
+    /**
      * ✅ Default eager loading relations
      */
     private array $defaultRelations = [
@@ -117,6 +122,26 @@ class ProductService
             $query->whereHas('categories', function($q) use ($allCategoryIds) {
                 $q->whereIn('category_id', $allCategoryIds);
             });
+            return;
+        }
+
+        if ($request->filled('category_slug')) {
+            $category = Category::where('slug', trim((string) $request->category_slug))->first();
+
+            if ($category && $this->isChainActive((int) $category->id)) {
+                $this->categorySlugMatch = $category;
+                $allCategoryIds = $this->getCategoryWithSubcategories([(int) $category->id]);
+
+                if (empty($allCategoryIds)) {
+                    $query->whereRaw('1 = 0');
+                    return;
+                }
+
+                $query->whereHas('categories', function($q) use ($allCategoryIds) {
+                    $q->whereIn('category_id', $allCategoryIds);
+                });
+            }
+            // اگر اسلاگ دسته‌بندی نبود، جستجوی متنی (که فرانت ارسال می‌کند) نتایج را می‌سازد.
             return;
         }
 
@@ -276,6 +301,13 @@ class ProductService
         if (!$request->filled('search')) return;
 
         $search = trim($request->search);
+
+        // وقتی اسلاگ به یک دسته‌بندی واقعی تبدیل شده و عبارت جستجو همان اسلاگ است،
+        // از فیلتر متنی تکراری صرف‌نظر می‌کنیم تا نتایج دسته حذف نشوند.
+        if ($this->categorySlugMatch && $search === trim((string) $request->category_slug)) {
+            return;
+        }
+
         $query->where(function($q) use ($search) {
             $q->where('title', 'LIKE', "%{$search}%")
               ->orWhere('short_description', 'LIKE', "%{$search}%")

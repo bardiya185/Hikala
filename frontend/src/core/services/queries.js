@@ -152,6 +152,9 @@ export const useGetAddresses = () => {
   return useQuery({
     queryKey: ["addresses"],
     queryFn: async () => {
+      // کاربر مهمان آدرس ندارد؛ درخواست اضافه به سرور نفرستیم
+      if (!isLoggedIn()) return { data: [] };
+
       const response = await api.get("/api/addresses", {
         params: {
           page: 1,
@@ -161,6 +164,7 @@ export const useGetAddresses = () => {
 
       return response?.data || {};
     },
+    enabled: isLoggedIn(),
   });
 };
 

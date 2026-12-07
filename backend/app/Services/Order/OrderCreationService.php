@@ -50,11 +50,11 @@ class OrderCreationService
         
         $this->validateCart($cart);
         $this->validateAddress($address, $user);
-        $this->validateStock($cart);
         
         return DB::transaction(function () use (
             $cart, $user, $address, $paymentMethod, $customerNote, $shippingMethod, $preferredDeliveryDate, $preferredTimeSlot
         ) {
+            $this->lockAndValidateStock($cart);
             $order = $this->createOrder(
                 $cart, $user, $address, $paymentMethod, $customerNote, $shippingMethod,$preferredDeliveryDate, $preferredTimeSlot 
             );
@@ -71,14 +71,14 @@ class OrderCreationService
     private function validateCart(Cart $cart): void
     {
         if ($cart->items->isEmpty()) {
-            throw new \Exception('Cart is empty');
+            throw new \Exception('سبد خرید خالی است');
         }
     }
 
     private function validateAddress(Address $address, User $user): void
     {
         if ($address->user_id !== $user->id) {
-            throw new \Exception('This address does not belong to you');
+            throw new \Exception('این آدرس متعلق به شما نیست');
         }
     }
 
@@ -87,8 +87,32 @@ class OrderCreationService
         foreach ($cart->items as $item) {
             if ($item->variant->stock < $item->quantity) {
                 throw new \Exception(
-                    "Insufficient stock for {$item->variant->product->title}. " .
-                    "Available: {$item->variant->stock}"
+                    "موجودی کافی برای «{$item->variant->product->title}» نیست. " .
+                    "موجودی فعلی: {$item->variant->stock}"
+                );
+            }
+        }
+    }
+
+    /**
+     * 🛡️ جلوگیری از فروش نمدار (Race Condition): واریانت‌ها با قفل داخل تراکنش
+     */
+    private function lockAndValidateStock(Cart $cart): void
+    {
+        $variantIds = $cart->items->pluck('product_variant_id')->filter()->unique()->values()->all();
+        $lockedVariants = \App\Models\ProductVariant::whereIn('id', $variantIds)
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('id');
+
+        foreach ($cart->items as $item) {
+            $lockedVariant = $lockedVariants->get($item->product_variant_id);
+            if (!$lockedVariant || $lockedVariant->stock < $item->quantity) {
+                $available = $lockedVariant?->stock ?? 0;
+                $title = $item->variant?->product?->title ?? 'محصول';
+                throw new \Exception(
+                    "موجودی کافی برای «{$title}» نیست. " .
+                    "موجودی فعلی: {$available}"
                 );
             }
         }
@@ -144,7 +168,8 @@ class OrderCreationService
                 'attribute' => $av->attribute?->name,
                 'value' => $av->value,
             ])->toArray();
-            $mainImage = $product?->images?->firstWhere('is_main', true);
+            $mainImage = $product?->images?->firstWhere('is_main', true)
+                ?? $product?->images?->first();
             
             OrderItem::create([
                 'order_id' => $order->id,

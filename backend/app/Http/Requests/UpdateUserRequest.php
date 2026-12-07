@@ -75,17 +75,17 @@ class UpdateUserRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'The name field is required.',
-            'name.string' => 'The name must be text.',
-            'name.min' => 'The name must be at least :count characters.',
-            'name.max' => 'The name must not be greater than :count characters.',
-            'mobile.required' => 'The mobile number field is required.',
-            'mobile.regex' => 'Invalid mobile number format (e.g. 09123456789).',
-            'mobile.unique' => 'This mobile number is already taken.',
-            'email.required' => 'The email field is required.',
-            'email.email' => 'The email format is invalid.',
-            'email.max' => 'The email must not be greater than :count characters.',
-            'email.unique' => 'This email is already taken.',
+            'name.required' => 'نام الزامی است.',
+            'name.string' => 'نام باید متن باشد.',
+            'name.min' => 'نام باید حداقل :count کاراکتر باشد.',
+            'name.max' => 'نام نباید بیشتر از :count کاراکتر باشد.',
+            'mobile.required' => 'شماره موبایل الزامی است.',
+            'mobile.regex' => 'قالب شماره موبایل معتبر نیست (مثال: 09123456789).',
+            'mobile.unique' => 'این شماره موبایل قبلاً استفاده شده است.',
+            'email.required' => 'ایمیل الزامی است.',
+            'email.email' => 'قالب ایمیل معتبر نیست.',
+            'email.max' => 'ایمیل نباید بیشتر از :count کاراکتر باشد.',
+            'email.unique' => 'این ایمیل قبلاً استفاده شده است.',
         ];
     }
 

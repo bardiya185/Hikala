@@ -49,7 +49,7 @@ export default function WishlistButton({
         },
         onError: (error) => {
           const errorMessage =
-            error?.response?.data?.message || "Failed to update wishlist";
+            error?.response?.data?.message || "به‌روزرسانی علاقه‌مندی‌ها انجام نشد";
           toast.error(errorMessage, { id: `wishlist-err-${productId}` });
         },
       });

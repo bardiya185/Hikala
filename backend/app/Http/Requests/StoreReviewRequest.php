@@ -27,24 +27,24 @@ class StoreReviewRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'Review text is required.',
-            'body.min' => 'Review text must be at least 10 characters.',
-            'body.max' => 'Review text may not be greater than 2000 characters.',
+            'body.required' => 'متن نظر الزامی است.',
+            'body.min' => 'متن نظر باید حداقل ۱۰ کاراکتر باشد.',
+            'body.max' => 'متن نظر نباید بیشتر از ۲۰۰۰ کاراکتر باشد.',
 
-            'rating.required' => 'Rating is required.',
-            'rating.integer' => 'Rating must be a valid number.',
-            'rating.min' => 'Rating must be between 1 and 5.',
-            'rating.max' => 'Rating must be between 1 and 5.',
+            'rating.required' => 'امتیازدهی الزامی است.',
+            'rating.integer' => 'امتیاز باید عدد معتبر باشد.',
+            'rating.min' => 'امتیاز باید بین ۱ تا ۵ باشد.',
+            'rating.max' => 'امتیاز باید بین ۱ تا ۵ باشد.',
 
-            'advantages.array' => 'Advantages must be an array.',
-            'advantages.max' => 'You may add up to 10 advantages only.',
-            'advantages.*.string' => 'Each advantage must be a valid text.',
-            'advantages.*.max' => 'Each advantage may not be greater than 255 characters.',
+            'advantages.array' => 'نقاط قوت باید آرایه باشند.',
+            'advantages.max' => 'حداکثر ۱۰ نقطه قوت می‌توانید اضافه کنید.',
+            'advantages.*.string' => 'هر نقطه قوت باید متن معتبر باشد.',
+            'advantages.*.max' => 'هر نقطه قوت نباید بیشتر از ۲۵۵ کاراکتر باشد.',
 
-            'disadvantages.array' => 'Disadvantages must be an array.',
-            'disadvantages.max' => 'You may add up to 10 disadvantages only.',
-            'disadvantages.*.string' => 'Each disadvantage must be a valid text.',
-            'disadvantages.*.max' => 'Each disadvantage may not be greater than 255 characters.',
+            'disadvantages.array' => 'نقاط ضعف باید آرایه باشند.',
+            'disadvantages.max' => 'حداکثر ۱۰ نقطه ضعف می‌توانید اضافه کنید.',
+            'disadvantages.*.string' => 'هر نقطه ضعف باید متن معتبر باشد.',
+            'disadvantages.*.max' => 'هر نقطه ضعف نباید بیشتر از ۲۵۵ کاراکتر باشد.',
         ];
     }
 }

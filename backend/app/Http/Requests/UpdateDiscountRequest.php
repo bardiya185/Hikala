@@ -129,13 +129,13 @@ class UpdateDiscountRequest extends FormRequest
     {
         return [
 
-            'type.in' => 'Discount type must be percent or fixed.',
+            'type.in' => 'نوع تخفیف باید درصدی یا مبلغ ثابت باشد.',
 
-            'value.min' => 'Discount value cannot be negative.',
+            'value.min' => 'مقدار تخفیف نمی‌تواند منفی باشد.',
 
-            'ends_at.after' => 'End date must be after start date.',
+            'ends_at.after' => 'تاریخ پایان باید بعد از تاریخ شروع باشد.',
 
-            'discountable_ids.array' => 'Discount targets must be an array.',
+            'discountable_ids.array' => 'هدف‌های تخفیف باید آرایه باشند.',
 
         ];
     }

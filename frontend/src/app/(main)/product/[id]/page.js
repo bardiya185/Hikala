@@ -1,11 +1,11 @@
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ProductsDe from "@/components/templates/productDetails";
+import { serverBaseUrl } from "@/core/config/serverApi";
 import RecentlyViewedTracker from "@/components/atom/RecentlyViewedTracker";
 
 async function getProductDetails(id) {
   try {
-    const baseUrl =
-      process.env.SERVER_BASE_URL || process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = serverBaseUrl;
 
     const response = await fetch(`${baseUrl}/api/products/${id}`, {
       cache: "no-store",

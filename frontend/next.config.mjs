@@ -42,7 +42,28 @@ if (backendHostname && !remotePatterns.some((p) => p.hostname === backendHostnam
 const nextConfig = {
   output: "standalone",
   images: {
+    // تصاویر مستقیم از مسیر /storage سرو می‌شوند (بدون بهینه‌ساز) تا هم در
+    // پیش‌نمایش پشت پروکسی و هم روی لوکال بدون خطای optimizer کار کنند.
+    unoptimized: true,
     remotePatterns,
+  },
+  async rewrites() {
+    const backendUrl = process.env.BACKEND_URL || "http://127.0.0.1:8000";
+
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
+      },
+      {
+        source: "/storage/:path*",
+        destination: `${backendUrl}/storage/:path*`,
+      },
+      {
+        source: "/sanctum/:path*",
+        destination: `${backendUrl}/sanctum/:path*`,
+      },
+    ];
   },
 };
 

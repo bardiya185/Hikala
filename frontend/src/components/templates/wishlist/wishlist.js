@@ -38,7 +38,7 @@ function hasFreeShipping(product) {
 }
 
 function ProductImage({ product, priority = false }) {
-  const imageUrl = product?.images?.[0] || "/icons/test.webp";
+  const imageUrl = product?.images?.[0]?.image_url || "/icons/test.webp";
   
   return (
     <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-100">
@@ -83,7 +83,7 @@ function WishlistProductCard({
     
     const variant = product?.variants?.[0];
     if (!variant) {
-      toast.error("Product variant not available");
+      toast.error("نوع محصول در دسترس نیست");
       return;
     }
 
@@ -322,12 +322,12 @@ export default function Wishlist() {
 
     toggleWishlist(selectedProduct.id, {
       onSuccess: () => {
-        toast.success("Removed from wishlist");
+        toast.success("از علاقه‌مندی‌ها حذف شد");
         queryClient.invalidateQueries({ queryKey: ["wishlist"] });
         handleCloseModal();
       },
       onError: (error) => {
-        toast.error(error?.message || "Failed to remove from wishlist");
+        toast.error(error?.message || "حذف از علاقه‌مندی‌ها انجام نشد");
         setIsDeleting(false);
       },
       onSettled: () => {
@@ -347,7 +347,7 @@ export default function Wishlist() {
 
   const handleAddToCart = (product, variant) => {
     if (!variant) {
-      toast.error("Product variant not available");
+      toast.error("نوع محصول در دسترس نیست");
       return;
     }
 
@@ -360,12 +360,12 @@ export default function Wishlist() {
       },
       {
         onSuccess: () => {
-          toast.success("Added to basket successfully");
+          toast.success("با موفقیت به سبد خرید اضافه شد");
           // Optionally remove from wishlist after adding to cart
           // Or keep it in wishlist
         },
         onError: (error) => {
-          toast.error(error?.message || "Failed to add to basket");
+          toast.error(error?.message || "افزودن به سبد خرید انجام نشد");
         },
         onSettled: () => {
           setAddingToCartId(null);
@@ -414,9 +414,9 @@ export default function Wishlist() {
       <section className="w-full">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center">
           <Heart className="mx-auto h-12 w-12 text-neutral-300" />
-          <h2 className="mt-3 text-base font-bold text-neutral-800">Unable to load wishlist</h2>
+          <h2 className="mt-3 text-base font-bold text-neutral-800">بارگذاری علاقه‌مندی‌ها انجام نشد</h2>
           <p className="mt-2 text-sm text-neutral-500">
-            {error?.message || "Please try again later."}
+            {error?.message || "لطفاً بعداً دوباره تلاش کنید."}
           </p>
           <button
             type="button"

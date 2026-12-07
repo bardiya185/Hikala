@@ -27,10 +27,10 @@ class StoreBrandRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'The brand name field is required.',
-            'name.unique' => 'This brand name is already taken.',
-            'slug.required' => 'The brand slug field is required.',
-            'slug.unique' => 'This slug is already taken.',
+            'name.required' => 'نام برند الزامی است.',
+            'name.unique' => 'این نام برند قبلاً استفاده شده است.',
+            'slug.required' => 'اسلاگ برند الزامی است.',
+            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است.',
         ];
     }
 
@@ -38,7 +38,7 @@ class StoreBrandRequest extends FormRequest
     {
         throw new \Illuminate\Validation\ValidationException($validator, response()->json([
             'success' => false,
-            'message' => 'Validation errors',
+            'message' => 'خطاهای اعتبارسنجی',
             'errors' => $validator->errors()
         ], 422));
     }

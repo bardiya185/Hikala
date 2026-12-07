@@ -278,7 +278,7 @@ function AddressForm({ onCancel }) {
 
     createAddress(payload, {
       onSuccess: () => {
-        toast.success("Your address was saved successfully");
+        toast.success("آدرس شما با موفقیت ذخیره شد");
         onCancel();
       },
       onError: (error) => {

@@ -134,7 +134,7 @@ function CheckoutPage() {
   useEffect(() => {
     if (!orderId) {
       router.push("/checkout/cart");
-      toast.error("No order found");
+      toast.error("سفارشی پیدا نشد");
     }
   }, [orderId, router]);
 
@@ -155,7 +155,7 @@ function CheckoutPage() {
 
     payOrder(orderId, {
       onSuccess: () => {
-        toast.success("Payment successful!");
+        toast.success("پرداخت با موفقیت انجام شد!");
         router.push(
           `/checkout/success?order=${orderId}`
         );

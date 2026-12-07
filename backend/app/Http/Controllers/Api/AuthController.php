@@ -64,23 +64,31 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'Please wait 2 minutes before requesting again.',
+                'message' => 'لطفاً ۲ دقیقه صبر کنید و دوباره تلاش کنید.',
             ], Response::HTTP_TOO_MANY_REQUESTS);
         }
         
         // Create OTP
         $otpData = $this->authService->createOtp($mobile);
         
-        Log::info('OTP sent successfully', [
+        $logContext = [
             'mobile' => substr($mobile, 0, 4) . '*****',
-            'code' => $otpData['otp'] ?? null, // 🛑 Beta - Remove in production
-        ]);
+        ];
+        if (app()->environment('local', 'testing')) {
+            $logContext['code'] = $otpData['otp'] ?? null;
+        }
+        Log::info('OTP sent successfully', $logContext);
 
-        return response()->json([
+        $response = [
             'success' => true,
-            'message' => 'Verification code sent successfully.',
-            'code' => config('app.debug') ? $otpData['otp'] : null,
-        ]);
+            'message' => 'کد تأیید با موفقیت ارسال شد.',
+        ];
+        // 🛡️ کد OTP فقط در محیط توسعه/تست در پاسخ برمی‌گردد
+        if (app()->environment('local', 'testing')) {
+            $response['code'] = $otpData['otp'];
+        }
+
+        return response()->json($response);
     }
 
     /**
@@ -122,7 +130,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'The code entered is incorrect or has expired',
+                'message' => 'کد وارد شده نادرست است یا منقضی شده',
             ], Response::HTTP_UNAUTHORIZED);
         }
 
@@ -165,7 +173,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'Login successful.',
+            'message' => 'ورود با موفقیت انجام شد.',
             'access_token' => $responseData['access_token'],
             'refresh_token' => $responseData['refresh_token'],
             'user' => $responseData['user'],
@@ -204,7 +212,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'Refresh token not found.',
+                'message' => 'توکن تازه‌سازی پیدا نشد.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -222,7 +230,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'Your session has expired or is invalid. Please login again.',
+                'message' => 'نشست شما منقضی شده یا نامعتبر است. لطفاً دوباره وارد شوید.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -231,7 +239,7 @@ class AuthController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'User not found.',
+                'message' => 'کاربر پیدا نشد.',
             ], Response::HTTP_NOT_FOUND);
         }
         
@@ -247,7 +255,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'Access token refreshed successfully.',
+            'message' => 'توکن دسترسی با موفقیت تازه‌سازی شد.',
             'access_token' => $accessToken,
         ]);
     }
@@ -272,7 +280,7 @@ class AuthController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'User not authenticated.',
+                'message' => 'کاربر احراز هویت نشده است.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -288,7 +296,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'You have been successfully logged out.',
+            'message' => 'با موفقیت از حساب خود خارج شدید.',
         ])->cookie($cookie);
     }
 
@@ -313,7 +321,7 @@ class AuthController extends Controller
             return response()->json([
                 'success' => false,
                 'authenticated' => false,
-                'message' => 'Unauthenticated.',
+                'message' => 'احراز هویت نشده است.',
                 'data' => null,
             ], Response::HTTP_UNAUTHORIZED);
         }
@@ -373,7 +381,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'authenticated' => true,
-            'message' => 'Profile updated successfully.',
+            'message' => 'پروفایل با موفقیت به‌روزرسانی شد.',
             'data' => new UserResource($user->refresh()),
         ]);
     }

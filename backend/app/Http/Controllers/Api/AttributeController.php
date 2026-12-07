@@ -205,7 +205,7 @@ class AttributeController extends Controller
         if ($attribute->values()->whereHas('products')->exists()) { // The values-products relation is assumed to exist
             return response()->json([
                 'success' => false,
-                'message' => 'This attribute is used in products and deleting it would break the store structure.'
+                'message' => 'این ویژگی در محصولات استفاده شده و حذف آن ساختار فروشگاه را مختل می‌کند.'
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -213,7 +213,7 @@ class AttributeController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Attribute deleted successfully.',
+            'message' => 'ویژگی با موفقیت حذف شد.',
         ]);
     }
 }

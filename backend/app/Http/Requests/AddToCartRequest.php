@@ -22,10 +22,10 @@ class AddToCartRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'product_variant_id.required' => 'Product variant is required',
-            'product_variant_id.exists' => 'Product variant not found',
-            'quantity.min' => 'Quantity must be at least 1',
-            'quantity.max' => 'Maximum 100 items allowed',
+            'product_variant_id.required' => 'انتخاب نوع محصول الزامی است',
+            'product_variant_id.exists' => 'نوع محصول پیدا نشد',
+            'quantity.min' => 'تعداد باید حداقل ۱ باشد',
+            'quantity.max' => 'حداکثر ۱۰۰ عدد مجاز است',
         ];
     }
 }
