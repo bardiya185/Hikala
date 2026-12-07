@@ -37,7 +37,7 @@ function ProductOverview({ data }) {
         </p>
 
         <p className="mt-3 w-full text-sm leading-7 text-neutral-700 sm:text-base lg:w-9/12 dark:text-neutral-300">
-          {data?.description || "No description available."}
+          {data?.description || "توضیحی موجود نیست"}
         </p>
       </div>
     </div>

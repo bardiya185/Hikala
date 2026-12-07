@@ -151,7 +151,7 @@ function AddressCard({ address, index }) {
       </p>
 
       <p className="mt-1.5 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
-        {getAddressText(address) || "No address recorded."}
+        {getAddressText(address) || "هیچ آدرسی ثبت نشده است"}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-100 pt-3 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
@@ -284,7 +284,7 @@ function AddressForm({ onCancel }) {
       onError: (error) => {
         const message =
           error?.response?.data?.message ||
-          "Saving the address failed. Please try again.";
+          "ذخیره آدرس انجام نشد. لطفاً دوباره تلاش کنید";
 
         setErrorText(message);
         toast.error(message);

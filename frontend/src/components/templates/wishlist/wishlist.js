@@ -18,6 +18,7 @@ import { formatPrice } from "@/core/utils/formatPrice";
 import { useAddToWishlist, useAddProductsBasket } from "@/core/services/mutations";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { getApiErrorMessage } from "@/core/utils/errorMessage";
 
 // ============================================================
 // HELPERS
@@ -327,7 +328,7 @@ export default function Wishlist() {
         handleCloseModal();
       },
       onError: (error) => {
-        toast.error(error?.message || "حذف از علاقه‌مندی‌ها انجام نشد");
+        toast.error(getApiErrorMessage(error, "حذف از علاقه‌مندی‌ها انجام نشد"));
         setIsDeleting(false);
       },
       onSettled: () => {
@@ -365,7 +366,7 @@ export default function Wishlist() {
           // Or keep it in wishlist
         },
         onError: (error) => {
-          toast.error(error?.message || "افزودن به سبد خرید انجام نشد");
+          toast.error(getApiErrorMessage(error, "افزودن به سبد خرید انجام نشد"));
         },
         onSettled: () => {
           setAddingToCartId(null);
@@ -416,7 +417,7 @@ export default function Wishlist() {
           <Heart className="mx-auto h-12 w-12 text-neutral-300" />
           <h2 className="mt-3 text-base font-bold text-neutral-800">بارگذاری علاقه‌مندی‌ها انجام نشد</h2>
           <p className="mt-2 text-sm text-neutral-500">
-            {error?.message || "لطفاً بعداً دوباره تلاش کنید."}
+            {getApiErrorMessage(error, "لطفاً بعداً دوباره تلاش کنید")}
           </p>
           <button
             type="button"

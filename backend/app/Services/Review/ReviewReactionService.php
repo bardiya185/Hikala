@@ -18,7 +18,7 @@ class ReviewReactionService
             $this->updateCounts($review);
 
             return [
-                'message' => 'واکنش حذف شد.',
+                'message' => 'واکنش حذف شد',
                 'user_reaction' => null,
                 'likes_count' => $review->likes()->count(),
                 'dislikes_count' => $review->dislikes()->count(),
@@ -44,7 +44,7 @@ class ReviewReactionService
         $this->updateCounts($review);
 
         return [
-            'message' => 'واکنش با موفقیت ثبت شد.',
+            'message' => 'واکنش با موفقیت ثبت شد',
             'user_reaction' => $type,
             'likes_count' => $review->likes()->count(),
             'dislikes_count' => $review->dislikes()->count(),

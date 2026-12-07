@@ -35,6 +35,7 @@ import toast from "react-hot-toast";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { RotatingLines } from "react-loader-spinner";
 import { formatPrice } from "@/core/utils/formatPrice";
+import { getApiErrorMessage } from "@/core/utils/errorMessage";
 
 gsap.registerPlugin(SplitText);
 
@@ -441,8 +442,7 @@ function ProductsDe({ data }) {
         console.error("Wishlist error:", error);
 
         toast.error(
-          error?.message ||
-            "به‌روزرسانی علاقه‌مندی‌ها انجام نشد",
+          getApiErrorMessage(error, "به‌روزرسانی علاقه‌مندی‌ها انجام نشد"),
         );
       },
     });

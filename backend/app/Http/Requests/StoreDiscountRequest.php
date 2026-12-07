@@ -121,15 +121,15 @@ class StoreDiscountRequest extends FormRequest
     {
         return [
 
-            'name.required' => 'نام تخفیف الزامی است.',
+            'name.required' => 'نام تخفیف الزامی است',
 
-            'type.in' => 'نوع تخفیف باید درصدی یا مبلغ ثابت باشد.',
+            'type.in' => 'نوع تخفیف باید درصدی یا مبلغ ثابت باشد',
 
-            'value.min' => 'مقدار تخفیف باید بزرگ‌تر از صفر باشد.',
+            'value.min' => 'مقدار تخفیف باید بزرگ‌تر از صفر باشد',
 
-            'ends_at.after' => 'تاریخ پایان باید بعد از تاریخ شروع باشد.',
+            'ends_at.after' => 'تاریخ پایان باید بعد از تاریخ شروع باشد',
 
-            'discountable_ids.required' => 'حداقل یک مورد هدف انتخاب کنید.',
+            'discountable_ids.required' => 'حداقل یک مورد هدف انتخاب کنید',
 
         ];
     }

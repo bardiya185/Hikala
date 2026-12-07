@@ -110,33 +110,27 @@ function PlaceAnOrder() {
           const errors = error.response.data?.errors;
 
           if (errors) {
-            const messages = Object.entries(errors)
-              .map(
-                ([field, msgs]) =>
-                  `${field}: ${msgs.join(", ")}`
-              )
+            const messages = Object.values(errors)
+              .flat()
               .join("\n");
 
             toast.error(messages);
           } else {
             toast.error(
               error.response.data?.message ||
-                "Validation error"
+                "خطاهای اعتبارسنجی"
             );
           }
         } else {
           toast.error(
             error.response.data?.message ||
-              "Server error"
+              "خطای سرور. لطفاً بعداً تلاش کنید"
           );
         }
-      } else if (error.request) {
+            } else if (error.request) {
         toast.error("پاسخی از سرور دریافت نشد");
       } else {
-        toast.error(
-          error.message ||
-            "Something went wrong"
-        );
+        toast.error("مشکلی پیش آمد. لطفاً دوباره تلاش کنید");
       }
     } finally {
       setIsLoading(false);

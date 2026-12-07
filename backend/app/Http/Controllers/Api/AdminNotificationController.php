@@ -53,7 +53,7 @@ class AdminNotificationController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'اعلان برای همه کاربران با موفقیت در صف ارسال قرار گرفت.'
+            'message' => 'اعلان برای همه کاربران با موفقیت در صف ارسال قرار گرفت'
         ]);
     }
 
@@ -75,7 +75,7 @@ class AdminNotificationController extends Controller
         if ($notifiedCount === 0) {
             return response()->json([
                 'success' => false,
-                'message' => 'هیچ کاربری این محصول را در علاقه‌مندی‌های خود ندارد.'
+                'message' => 'هیچ کاربری این محصول را در علاقه‌مندی‌های خود ندارد'
             ]);
         }
 
