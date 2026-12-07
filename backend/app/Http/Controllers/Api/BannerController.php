@@ -353,7 +353,7 @@ class BannerController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'Banner deleted successfully'),
+                        new OA\Property(property: 'message', type: 'string', example: 'بنر با موفقیت حذف شد'),
                     ]
                 )
             ),
@@ -366,7 +366,7 @@ class BannerController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Banner deleted successfully',
+            'message' => 'بنر با موفقیت حذف شد',
         ]);
     }
 }

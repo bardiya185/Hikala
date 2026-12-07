@@ -82,7 +82,7 @@ export default function CartDetails() {
     if (quantity <= 1) {
       removeCartItem(item.id, {
         onSuccess: () => {
-          toast.success("Removed from cart");
+          toast.success("از سبد خرید حذف شد");
         },
       });
 
@@ -102,7 +102,7 @@ export default function CartDetails() {
 
     removeCartItem(item.id, {
       onSuccess: () => {
-        toast.success("Removed from cart");
+        toast.success("از سبد خرید حذف شد");
       },
     });
   };

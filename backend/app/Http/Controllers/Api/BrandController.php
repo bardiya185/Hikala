@@ -61,7 +61,7 @@ class BrandController extends Controller
             } else {
                 return response()->json([
                     'data' => [],
-                    'message' => 'Category not found: ' . $categorySlug
+                    'message' => 'دسته‌بندی پیدا نشد: ' . $categorySlug
                 ], 200);
             }
         }
@@ -120,7 +120,7 @@ class BrandController extends Controller
                 description: "Validation error",
                 content: new OA\JsonContent(
                     properties: [
-                        new OA\Property(property: "message", type: "string", example: "The name field is required."),
+                        new OA\Property(property: "message", type: "string", example: "نام الزامی است."),
                         new OA\Property(property: "errors", type: "object")
                     ]
                 )
@@ -266,7 +266,7 @@ class BrandController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: "success", type: "boolean", example: true),
-                        new OA\Property(property: "message", type: "string", example: "Brand deleted successfully.")
+                        new OA\Property(property: "message", type: "string", example: "برند با موفقیت حذف شد.")
                     ]
                 )
             ),
@@ -276,7 +276,7 @@ class BrandController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: "success", type: "boolean", example: false),
-                        new OA\Property(property: "message", type: "string", example: "Cannot delete this brand because it has associated products.")
+                        new OA\Property(property: "message", type: "string", example: "حذف این برند امکان‌پذیر نیست زیرا محصولاتی به آن متصل است.")
                     ]
                 )
             ),
@@ -295,7 +295,7 @@ class BrandController extends Controller
         if ($brand->products()->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Cannot delete this brand because it has associated products.'
+                'message' => 'حذف این برند امکان‌پذیر نیست زیرا محصولاتی به آن متصل است.'
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -303,7 +303,7 @@ class BrandController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Brand deleted successfully.',
+            'message' => 'برند با موفقیت حذف شد.',
         ]);
     }
 }

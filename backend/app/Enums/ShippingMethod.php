@@ -17,18 +17,18 @@ enum ShippingMethod: string
     public function label(): string
     {
         return match($this) {
-            self::STANDARD => 'Standard Shipping',
-            self::EXPRESS  => 'Express Shipping',
-            self::FREE     => 'Free Shipping',
+            self::STANDARD => 'ارسال استاندارد',
+            self::EXPRESS  => 'ارسال اکسپرس',
+            self::FREE     => 'ارسال رایگان',
         };
     }
 
     public function estimatedDays(): string
     {
         return match($this) {
-            self::STANDARD => '5-7 days',
-            self::EXPRESS  => '2-3 days',
-            self::FREE     => '7-10 days',
+            self::STANDARD => '۵ تا ۷ روز',
+            self::EXPRESS  => '۲ تا ۳ روز',
+            self::FREE     => '۷ تا ۱۰ روز',
         };
     }
 

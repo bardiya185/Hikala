@@ -147,7 +147,7 @@ function OrderSummary() {
         </div>
 
         <p className="mt-3 text-sm font-medium text-red-500 dark:text-red-400">
-          {error?.response?.data?.message || "Failed to load orders"}
+          {error?.response?.data?.message || "بارگذاری سفارش‌ها انجام نشد"}
         </p>
 
         <button

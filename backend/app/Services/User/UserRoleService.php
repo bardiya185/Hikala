@@ -47,7 +47,7 @@ class UserRoleService
             $superAdminCount = User::role('super-admin')->count();
 
             if ($superAdminCount <= 1 && $targetUser->hasRole('super-admin')) {
-                abort(400, 'Cannot remove the last super-admin.');
+                abort(400, 'حذف آخرین ابرمدیر امکان‌پذیر نیست.');
             }
         }
 
@@ -75,7 +75,7 @@ class UserRoleService
     private function ensureCanAssign(Role $role, User $actor): void
     {
         if ($role->name === 'super-admin' && !$actor->hasRole('super-admin')) {
-            abort(403, 'Only super-admin can manage super-admin role.');
+            abort(403, 'فقط ابرمدیر می‌تواند نقش ابرمدیر را مدیریت کند.');
         }
     }
 }

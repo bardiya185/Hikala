@@ -149,7 +149,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Item added to cart',
+                'message' => 'به سبد خرید اضافه شد',
                 'data' => new CartResource($cart),
             ], Response::HTTP_CREATED);
             
@@ -189,7 +189,7 @@ class CartController extends Controller
             )
         ),
         responses: [
-            new OA\Response(response: 200, description: 'Quantity updated'),
+            new OA\Response(response: 200, description: 'تعداد به‌روزرسانی شد'),
             new OA\Response(response: 404, description: 'Item not found'),
             new OA\Response(response: 422, description: 'Insufficient stock'),
         ]
@@ -206,7 +206,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Quantity updated',
+                'message' => 'تعداد به‌روزرسانی شد',
                 'data' => new CartResource($cart),
             ]);
 
@@ -253,7 +253,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Item removed from cart',
+                'message' => 'از سبد خرید حذف شد',
                 'data' => new CartResource($cart->fresh()),
             ]);
 
@@ -278,7 +278,7 @@ class CartController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Cart cleared'),
+            new OA\Response(response: 200, description: 'سبد خرید خالی شد'),
         ]
     )]
     public function clear(Request $request)
@@ -292,7 +292,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Cart cleared',
+            'message' => 'سبد خرید خالی شد',
             'data' => new CartResource($cart->fresh()->load('items')),
         ]);
     }
@@ -341,7 +341,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Coupon applied successfully',
+                'message' => 'کوپن با موفقیت اعمال شد',
                 'data' => new CartResource($cart),
             ]);
 
@@ -366,7 +366,7 @@ class CartController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Coupon removed'),
+            new OA\Response(response: 200, description: 'کوپن حذف شد'),
         ]
     )]
     public function removeCoupon(Request $request)
@@ -382,7 +382,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Coupon removed',
+            'message' => 'کوپن حذف شد',
             'data' => new CartResource($cart),
         ]);
     }
@@ -415,7 +415,7 @@ class CartController extends Controller
         if (!$request->user()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Authentication required',
+                'message' => 'احراز هویت لازم است',
             ], Response::HTTP_UNAUTHORIZED);
         }
 
@@ -428,7 +428,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Carts merged successfully',
+            'message' => 'سبدهای خرید با موفقیت ادغام شدند',
             'data' => new CartResource($cart),
         ]);
     }
@@ -438,14 +438,14 @@ class CartController extends Controller
 
         if ($request->user()) {
             if ($cart->user_id !== $request->user()->id) {
-                throw new \Exception('You do not have access to this cart item');
+                throw new \Exception('به این آیتم سبد خرید دسترسی ندارید');
             }
             return;
         }
 
         $sessionId = $request->header('X-Session-Id');
         if (!$sessionId || $cart->session_id !== $sessionId) {
-            throw new \Exception('You do not have access to this cart item');
+            throw new \Exception('به این آیتم سبد خرید دسترسی ندارید');
         }
     }
 }

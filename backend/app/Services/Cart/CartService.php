@@ -121,7 +121,7 @@ class CartService
     public function updateQuantity(CartItem $item, int $quantity): CartItem
     {
         if ($quantity < 1) {
-            throw new \Exception('Quantity must be at least 1');
+            throw new \Exception('تعداد باید حداقل ۱ باشد');
         }
         $this->validateStock($item->variant, $quantity);
         $this->validateMaxOrderQuantity($item->variant, $quantity);
@@ -145,7 +145,7 @@ class CartService
         $coupon = $this->couponService->find($code);
 
         if (!$coupon) {
-            throw new \Exception('Invalid coupon code');
+            throw new \Exception('کد کوپن نامعتبر است');
         }
 
         $coupon->load('discount');
@@ -213,7 +213,7 @@ class CartService
     {
         if ($variant->stock < $quantity) {
             throw new \Exception(
-                "Insufficient stock. Available: {$variant->stock}"
+                "موجودی کافی نیست. موجودی فعلی: {$variant->stock}"
             );
         }
     }
@@ -229,7 +229,7 @@ class CartService
 
         if ($quantity > $variant->max_order_quantity) {
             throw new \Exception(
-                "Maximum {$variant->max_order_quantity} of this product allowed per order"
+                "حداکثر {$variant->max_order_quantity} عدد از این محصول در هر سفارش مجاز است"
             );
         }
     }

@@ -71,14 +71,14 @@ class OrderCreationService
     private function validateCart(Cart $cart): void
     {
         if ($cart->items->isEmpty()) {
-            throw new \Exception('Cart is empty');
+            throw new \Exception('سبد خرید خالی است');
         }
     }
 
     private function validateAddress(Address $address, User $user): void
     {
         if ($address->user_id !== $user->id) {
-            throw new \Exception('This address does not belong to you');
+            throw new \Exception('این آدرس متعلق به شما نیست');
         }
     }
 
@@ -87,8 +87,8 @@ class OrderCreationService
         foreach ($cart->items as $item) {
             if ($item->variant->stock < $item->quantity) {
                 throw new \Exception(
-                    "Insufficient stock for {$item->variant->product->title}. " .
-                    "Available: {$item->variant->stock}"
+                    "موجودی کافی برای «{$item->variant->product->title}» نیست. " .
+                    "موجودی فعلی: {$item->variant->stock}"
                 );
             }
         }
@@ -111,8 +111,8 @@ class OrderCreationService
                 $available = $lockedVariant?->stock ?? 0;
                 $title = $item->variant?->product?->title ?? 'محصول';
                 throw new \Exception(
-                    "Insufficient stock for {$title}. " .
-                    "Available: {$available}"
+                    "موجودی کافی برای «{$title}» نیست. " .
+                    "موجودی فعلی: {$available}"
                 );
             }
         }

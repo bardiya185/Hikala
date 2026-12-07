@@ -70,7 +70,7 @@ class OrderStatusService
             'from_status' => null,
             'to_status' => $order->status->value,
             'changed_by_user_id' => $user?->id,
-            'note' => 'Order created',
+            'note' => 'سفارش ثبت شد',
             'created_at' => now(),
         ]);
     }

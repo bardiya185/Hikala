@@ -17,7 +17,7 @@ class ImageService
         $storedPath = $file->storeAs($path, $fileName, 'public');
         
         if (!$storedPath) {
-            throw new \Exception('The file could not be saved!');
+            throw new \Exception('ذخیره فایل انجام نشد!');
         }
         
         return $storedPath; // returns "products/1/filename.jpg"

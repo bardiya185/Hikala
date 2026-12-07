@@ -52,7 +52,7 @@ class NotificationController extends Controller
             $notification->markAsRead();
         }
 
-        return response()->json(['success' => true, 'message' => 'Notification marked as read']);
+        return response()->json(['success' => true, 'message' => 'اعلان خوانده شد']);
     }
 
     #[OA\Put(
@@ -66,7 +66,7 @@ class NotificationController extends Controller
     {
         $request->user()->unreadNotifications->markAsRead();
 
-        return response()->json(['success' => true, 'message' => 'All notifications marked as read']);
+        return response()->json(['success' => true, 'message' => 'همه اعلان‌ها خوانده شدند']);
     }
 
     #[OA\Delete(
@@ -85,6 +85,6 @@ class NotificationController extends Controller
             $notification->delete();
         }
 
-        return response()->json(['success' => true, 'message' => 'Notification deleted']);
+        return response()->json(['success' => true, 'message' => 'اعلان حذف شد']);
     }
 }

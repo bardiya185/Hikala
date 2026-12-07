@@ -49,7 +49,7 @@ export default function GiftCardsPage() {
     const trimmed = code.trim();
 
     if (!trimmed) {
-      toast.error("Please enter a gift card code");
+      toast.error("لطفاً کد کارت هدیه را وارد کنید");
       return;
     }
 
@@ -58,7 +58,7 @@ export default function GiftCardsPage() {
     // No gift-card redemption endpoint exists yet — we never fake a success.
     window.setTimeout(() => {
       setIsSubmitting(false);
-      toast.error("This gift card code is not valid");
+      toast.error("این کد کارت هدیه معتبر نیست");
     }, 450);
   };
 

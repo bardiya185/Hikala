@@ -66,13 +66,13 @@ function AddressSelector({ onSelect, selectedId }) {
 
     createAddress(defaultAddressData, {
       onSuccess: () => {
-        toast.success("Default address created!");
+        toast.success("آدرس پیش‌فرض ساخته شد!");
         refetch();
         setIsCreating(false);
       },
       onError: (error) => {
         console.error("Error creating default address:", error);
-        toast.error("Could not create default address");
+        toast.error("ساخت آدرس پیش‌فرض انجام نشد");
         setIsCreating(false);
       },
     });
@@ -86,7 +86,7 @@ function AddressSelector({ onSelect, selectedId }) {
     
     localStorage.setItem("selected_address_id", String(address.id));
     
-    toast.success(`Address: ${address.title} selected`);
+    toast.success(`آدرس «${address.title}» انتخاب شد`);
   };
 
   const openSelector = () => {

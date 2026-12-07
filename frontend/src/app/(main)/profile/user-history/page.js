@@ -143,9 +143,9 @@ export default function UserHistoryPage() {
     try {
       window.localStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY);
       setItems([]);
-      toast.success("Viewing history cleared");
+      toast.success("تاریخچه بازدید پاک شد");
     } catch {
-      toast.error("The history could not be cleared");
+      toast.error("پاک کردن تاریخچه انجام نشد");
     }
   };
 

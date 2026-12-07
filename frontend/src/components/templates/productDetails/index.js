@@ -416,7 +416,7 @@ function ProductsDe({ data }) {
 
   const handleToggleWishlist = () => {
     if (!data?.id) {
-      toast.error("Product not found");
+      toast.error("محصول پیدا نشد");
       return;
     }
 
@@ -442,7 +442,7 @@ function ProductsDe({ data }) {
 
         toast.error(
           error?.message ||
-            "Failed to update wishlist",
+            "به‌روزرسانی علاقه‌مندی‌ها انجام نشد",
         );
       },
     });
@@ -504,27 +504,27 @@ function ProductsDe({ data }) {
 
   const handleAddToCart = () => {
     if (!data) {
-      toast.error("Product not found");
+      toast.error("محصول پیدا نشد");
       return;
     }
 
     if (!selectedVariant) {
-      toast.error("Please select a variant");
+      toast.error("لطفاً یک نوع (واریانت) انتخاب کنید");
       return;
     }
 
     if (stock <= 0) {
-      toast.error("This product is out of stock");
+      toast.error("موجودی این محصول تمام شده است");
       return;
     }
 
     if (quantity <= 0) {
-      toast.error("Invalid quantity");
+      toast.error("تعداد وارد شده معتبر نیست");
       return;
     }
 
     if (quantity > stock) {
-      toast.error("Not enough stock");
+      toast.error("موجودی کافی نیست");
       return;
     }
 
@@ -535,7 +535,7 @@ function ProductsDe({ data }) {
       },
       {
         onSuccess: () => {
-          toast.success("Added to cart successfully");
+          toast.success("با موفقیت به سبد خرید اضافه شد");
         },
 
         onError: (error) => {
@@ -567,7 +567,7 @@ function ProductsDe({ data }) {
     );
 
     if (currentQuantity >= currentStock) {
-      toast.error("No more items available");
+      toast.error("موجودی بیشتری موجود نیست");
       return;
     }
 

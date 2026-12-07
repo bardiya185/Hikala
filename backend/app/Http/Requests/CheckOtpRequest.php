@@ -22,10 +22,10 @@ class CheckOtpRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'mobile.required' => 'The mobile number field is required.',
-            'mobile.regex' => 'Invalid mobile number format (e.g. 09123456789).',
-            'code.required' => 'The verification code field is required.',
-            'code.digits' => 'The verification code must be 6 digits.',
+            'mobile.required' => 'شماره موبایل الزامی است.',
+            'mobile.regex' => 'قالب شماره موبایل معتبر نیست (مثال: 09123456789).',
+            'code.required' => 'وارد کردن کد تأیید الزامی است.',
+            'code.digits' => 'کد تأیید باید ۶ رقم باشد.',
         ];
     }
 }

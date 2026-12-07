@@ -40,7 +40,7 @@ function MiniCart() {
 
     if (item?.quantity <= 1) {
       removeCartItem(item.id, {
-        onSuccess: () => toast.success("Removed from cart"),
+        onSuccess: () => toast.success("از سبد خرید حذف شد"),
       });
       return;
     }
@@ -55,7 +55,7 @@ function MiniCart() {
     if (isPending) return;
 
     removeCartItem(item.id, {
-      onSuccess: () => toast.success("Removed from cart"),
+      onSuccess: () => toast.success("از سبد خرید حذف شد"),
     });
   };
 

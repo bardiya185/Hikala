@@ -52,7 +52,7 @@ function PlaceAnOrder() {
     if (isLoading) return;
 
     if (!selectedAddressId) {
-      toast.error("Please select a shipping address");
+      toast.error("لطفاً آدرس ارسال را انتخاب کنید");
       return;
     }
 
@@ -72,7 +72,7 @@ function PlaceAnOrder() {
       );
 
       if (validItems.length === 0) {
-        toast.error("No valid items in cart");
+        toast.error("آیتم معتبری در سبد خرید نیست");
         return;
       }
 
@@ -90,7 +90,7 @@ function PlaceAnOrder() {
       );
 
       if (response.data?.success) {
-        toast.success("Order created successfully!");
+        toast.success("سفارش با موفقیت ثبت شد!");
         await refetchCart();
 
         const orderId =
@@ -101,7 +101,7 @@ function PlaceAnOrder() {
       } else {
         toast.error(
           response.data?.message ||
-            "Failed to create order"
+            "ثبت سفارش انجام نشد"
         );
       }
     } catch (error) {
@@ -131,7 +131,7 @@ function PlaceAnOrder() {
           );
         }
       } else if (error.request) {
-        toast.error("No response from server");
+        toast.error("پاسخی از سرور دریافت نشد");
       } else {
         toast.error(
           error.message ||

@@ -219,7 +219,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Order placed successfully',
+                'message' => 'سفارش با موفقیت ثبت شد',
                 'data' => [
                     'order' => new OrderResource($order),
                     'payment' => $paymentData,
@@ -311,7 +311,7 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'You do not have access to this order',
+                    'message' => 'به این سفارش دسترسی ندارید',
                 ], Response::HTTP_FORBIDDEN);
             }
             
@@ -381,7 +381,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Order canceled successfully',
+                'message' => 'سفارش با موفقیت لغو شد',
                 'data' => new OrderResource($order),
             ]);
         if ($request->reason) {
@@ -417,7 +417,7 @@ class OrderController extends Controller
         if ($cart->items->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Cart is empty',
+                'message' => 'سبد خرید خالی است',
             ], 422);
         }
         $dates = $this->deliveryCalculator->getAvailableDates($cart, 7);
@@ -482,7 +482,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Refund requested successfully',
+                'message' => 'درخواست بازگشت وجه با موفقیت ثبت شد',
                 'data' => new OrderResource($order),
             ]);
             
@@ -508,8 +508,8 @@ class OrderController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Payment successful'),
-            new OA\Response(response: 422, description: 'Order already paid or invalid'),
+            new OA\Response(response: 200, description: 'پرداخت با موفقیت انجام شد'),
+            new OA\Response(response: 422, description: 'این سفارش قبلاً پرداخت شده است or invalid'),
         ]
     )]
     public function pay(Request $request, Order $order)
@@ -519,19 +519,19 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'You do not have access to this order',
+                    'message' => 'به این سفارش دسترسی ندارید',
                 ], Response::HTTP_FORBIDDEN);
             }
             if ($order->payment_status === PaymentStatus::PAID) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Order already paid',
+                    'message' => 'این سفارش قبلاً پرداخت شده است',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             if (in_array($order->status, [OrderStatus::CANCELED, OrderStatus::REFUNDED])) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Canceled or refunded orders cannot be paid',
+                    'message' => 'امکان پرداخت سفارش لغو‌شده یا بازگشت‌داده‌شده وجود ندارد',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             // 🛡️ جلوگیری از پرداخت تکراری (دابل‌کلیک): قفل سفارش داخل تراکنش
@@ -553,14 +553,14 @@ class OrderController extends Controller
                     $order,
                     OrderStatus::PAID,
                     $user,
-                    "Payment received. TXN: {$verifyResult['transaction_id']}"
+                    "پرداخت دریافت شد. شماره تراکنش: {$verifyResult['transaction_id']}"
                 );
                 return $verifyResult;
             });
             if ($result === null) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Order already paid',
+                    'message' => 'این سفارش قبلاً پرداخت شده است',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             
@@ -568,7 +568,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'Payment successful',
+                'message' => 'پرداخت با موفقیت انجام شد',
                 'data' => new OrderResource($order),
             ]);
             

@@ -31,9 +31,9 @@ function CheckOtpForm({ mobile, setStep, setIsOpen }) {
 
           const debugCode = data?.data?.code;
           if (debugCode) {
-            toast.success(`New code: ${debugCode}`);
+            toast.success(`کد جدید: ${debugCode}`);
           } else {
-            toast.success("A new code has been sent");
+            toast.success("کد جدید ارسال شد");
           }
         },
         onError: (error) => {
@@ -103,12 +103,12 @@ function CheckOtpForm({ mobile, setStep, setIsOpen }) {
     if (isPending) return;
 
     if (!mobile) {
-      toast.error("Mobile number is missing");
+      toast.error("شماره موبایل موجود نیست");
       return;
     }
 
     if (code.length !== 6) {
-      toast.error("Please enter the complete 6-digit code");
+      toast.error("لطفاً کد ۶ رقمی را کامل وارد کنید");
       return;
     }
 
@@ -119,7 +119,7 @@ function CheckOtpForm({ mobile, setStep, setIsOpen }) {
       },
       {
         onSuccess: () => {
-          toast.success("Login successful");
+          toast.success("ورود با موفقیت انجام شد");
 
           const redirect = searchParams.get("redirect");
 
