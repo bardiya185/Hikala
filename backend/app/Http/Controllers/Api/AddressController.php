@@ -548,7 +548,7 @@ class AddressController extends Controller
                 description: "Address deleted successfully",
                 content: new OA\JsonContent(
                     properties: [
-                        new OA\Property(property: "message", type: "string", example: "Address deleted successfully.")
+                        new OA\Property(property: "message", type: "string", example: "آدرس با موفقیت حذف شد.")
                     ]
                 )
             ),

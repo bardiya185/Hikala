@@ -25,7 +25,7 @@ class StoreCouponRequest extends FormRequest
     {
         return [
             'code.unique' => 'این کد کوپن قبلاً وجود دارد',
-            'discount_id.exists' => 'تخفیف انتخاب‌شده یافت نشد',
+            'discount_id.exists' => 'تخفیف انتخاب‌شده پیدا نشد',
         ];
     }
 }

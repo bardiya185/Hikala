@@ -5,7 +5,6 @@ import {
 } from "@tanstack/react-query";
 import { removeCookie, setCookie } from "../utils/cookie";
 import api from "../config/api";
-import { data } from "autoprefixer";
 import  toast  from "react-hot-toast";
 import { getGuestSessionId, clearGuestSessionId } from "../utils/gustSession";
 
@@ -80,7 +79,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.success("Logged out successfully");
+      toast.success("با موفقیت خارج شدید");
 
   
       if (typeof window !== "undefined") {
@@ -98,7 +97,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.error(error?.response?.data?.message || "Logout failed");
+      toast.error(error?.response?.data?.message || "خروج از حساب انجام نشد");
 
       if (typeof window !== "undefined") {
         window.location.href = "/";
@@ -305,12 +304,12 @@ export function useCancelOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Order cancelled successfully");
+      toast.success("سفارش با موفقیت لغو شد");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to cancel order");
+      toast.error(error?.response?.data?.message || "لغو سفارش انجام نشد");
     },
   });
 }
@@ -331,12 +330,12 @@ export function useRequestRefund() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Refund request submitted successfully");
+      toast.success("درخواست بازگشت وجه با موفقیت ثبت شد");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to submit refund request");
+      toast.error(error?.response?.data?.message || "ثبت درخواست بازگشت وجه انجام نشد");
     },
   });
 }
@@ -354,12 +353,97 @@ export function usePayOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success("Payment successful!");
+      toast.success("پرداخت با موفقیت انجام شد!");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables] });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Payment failed");
+      toast.error(error?.response?.data?.message || "پرداخت انجام نشد");
+    },
+  });
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+
+export function useMarkNotificationRead() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (notificationId) => {
+      const response = await api.put(`/api/notifications/${notificationId}/read`);
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    },
+    onError: (error) => {
+      toast.error(
+        error?.response?.data?.message || "خواندن اعلان انجام نشد"
+      );
+    },
+  });
+}
+
+export function useDeleteNotification() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (notificationId) => {
+      const response = await api.delete(`/api/notifications/${notificationId}`);
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    },
+    onError: (error) => {
+      toast.error(
+        error?.response?.data?.message || "حذف اعلان انجام نشد"
+      );
+    },
+  });
+}
+
+// ============================================================
+// UPDATE PROFILE (PATCH /api/user)
+// ============================================================
+
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (payload) => {
+      const response = await api.patch("/api/user", payload);
+      return response.data;
+    },
+    onSuccess: (data) => {
+      // Keep the cached user in sync without waiting for the refetch.
+      // Cache shape is the axios response: { data: { data: <user> } }.
+      queryClient.setQueryData(["user-data"], (previous) => {
+        const body = previous?.data;
+
+        if (!body || typeof body !== "object") return previous;
+
+        return {
+          ...previous,
+          data: {
+            ...body,
+            data: { ...body.data, ...(data?.data ?? {}) },
+          },
+        };
+      });
+
+      queryClient.invalidateQueries({ queryKey: ["user-data"] });
+
+      toast.success("اطلاعات حساب شما با موفقیت به‌روزرسانی شد");
+    },
+    onError: (error) => {
+      const message =
+        error?.response?.data?.message ||
+        "Could not save your details, please try again";
+
+      toast.error(message);
     },
   });
 }

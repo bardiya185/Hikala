@@ -1,5 +1,6 @@
 import Breadcrumb from "@/components/common/Breadcrumb";
 import CategoryPage from "@/components/templates/CategoryPage";
+import { serverBaseUrl } from "@/core/config/serverApi";
 
 async function getCategoryProducts({
   slug: routeSlug = "",
@@ -18,13 +19,14 @@ async function getCategoryProducts({
       banner_id,
       min_price,
       max_price,
+      min_discount,
       available,
     } = searchParams;
 
     const sortBy = sort_by || "created_at";
     const sortOrder = sort_order || "desc";
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const baseUrl = serverBaseUrl;
     const params = new URLSearchParams();
 
  // Category
@@ -42,10 +44,25 @@ if (category_ids) {
     }
 
     // Search
+    const neutralSlugs = ["all", "search", "products"];
     if (search) {
       params.set("search", String(search));
-    } else if (routeSlug && !category_id && !category_ids) {
+    } else if (
+      routeSlug &&
+      !category_id &&
+      !category_ids &&
+      !neutralSlugs.includes(routeSlug)
+    ) {
       params.set("search", decodeURIComponent(String(routeSlug)));
+    }
+
+    // Discount (banner campaigns)
+    if (
+      min_discount !== undefined &&
+      min_discount !== null &&
+      min_discount !== ""
+    ) {
+      params.set("min_discount", String(min_discount));
     }
 
     // Price
@@ -133,7 +150,7 @@ export default async function SearchResultPage({
 
 const breadcrumbItems = [
   {
-    title: "DigiKala",
+    title: "Hikala",
     href: "/",
   },
 

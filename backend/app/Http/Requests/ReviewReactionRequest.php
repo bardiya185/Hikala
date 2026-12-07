@@ -22,7 +22,7 @@ class ReviewReactionRequest extends FormRequest
     {
         return [
             'type.required' => 'نوع واکنش الزامی است.',
-            'type.in' => 'نوع واکنش باید پسند یا نپسند باشد.',
+            'type.in' => 'نوع واکنش باید لایک یا دیسلایک باشد.',
         ];
     }
 }

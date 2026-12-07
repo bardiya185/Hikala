@@ -166,7 +166,7 @@ class ProductController extends Controller
     public function show(Product $product)
     {
         if (!$product->is_active) {
-            abort(404, 'محصول یافت نشد');
+            abort(404, 'Product not found');
         }
 
         $product->load(array_merge(

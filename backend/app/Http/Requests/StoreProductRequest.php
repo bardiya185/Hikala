@@ -149,58 +149,58 @@ class StoreProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'brand_id.exists' => 'برند انتخاب شده معتبر نیست',
+            'brand_id.exists' => 'برند انتخاب‌شده معتبر نیست.',
             
-            'title.required' => 'عنوان محصول الزامی است',
-            'title.string' => 'عنوان باید متن باشد',
-            'title.max' => 'عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد',
+            'title.required' => 'عنوان محصول الزامی است.',
+            'title.string' => 'عنوان باید متن باشد.',
+            'title.max' => 'عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد.',
             
-            'slug.required' => 'اسلاگ محصول الزامی است',
-            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است',
-            'slug.max' => 'اسلاگ نباید بیشتر از ۲۵۵ کاراکتر باشد',
+            'slug.required' => 'اسلاگ محصول الزامی است.',
+            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است.',
+            'slug.max' => 'اسلاگ نباید بیشتر از ۲۵۵ کاراکتر باشد.',
             
-            'short_description.max' => 'توضیح مختصر نباید بیشتر از ۵۰۰ کاراکتر باشد',
+            'short_description.max' => 'توضیح کوتاه نباید بیشتر از ۵۰۰ کاراکتر باشد.',
             
-            'status.required' => 'وضعیت محصول الزامی است',
-            'status.in' => 'وضعیت باید یکی از draft, active, inactive باشد',
+            'status.required' => 'وضعیت محصول الزامی است.',
+            'status.in' => 'وضعیت باید یکی از پیش‌نویس، فعال یا غیرفعال باشد.',
             
-            'meta_title.max' => 'عنوان سئو نباید بیشتر از ۲۵۵ کاراکتر باشد',
-            'meta_keywords.max' => 'کلمات کلیدی نباید بیشتر از ۲۵۵ کاراکتر باشد',
-            'meta_description.max' => 'توضیحات سئو نباید بیشتر از ۵۰۰ کاراکتر باشد',
+            'meta_title.max' => 'عنوان سئو نباید بیشتر از ۲۵۵ کاراکتر باشد.',
+            'meta_keywords.max' => 'کلمات کلیدی نباید بیشتر از ۲۵۵ کاراکتر باشد.',
+            'meta_description.max' => 'توضیح سئو نباید بیشتر از ۵۰۰ کاراکتر باشد.',
             
-            'sort_order.integer' => 'ترتیب نمایش باید عدد باشد',
-            'sort_order.min' => 'ترتیب نمایش نباید کمتر از ۰ باشد',
+            'sort_order.integer' => 'ترتیب نمایش باید عدد باشد.',
+            'sort_order.min' => 'ترتیب نمایش نباید کمتر از ۰ باشد.',
             
-            'is_active.boolean' => 'وضعیت فعال باید true یا false باشد',
-            'categories.array' => 'دسته‌بندی‌ها باید به صورت آرایه ارسال شوند',
-            'categories.min' => 'حداقل یک دسته‌بندی انتخاب کنید',
-            'categories.*.exists' => 'دسته‌بندی انتخاب شده معتبر نیست',
-            'variants.array' => 'تنوع‌ها باید به صورت آرایه ارسال شوند',
-            'variants.min' => 'حداقل یک تنوع برای محصول ایجاد کنید',
+            'is_active.boolean' => 'وضعیت فعال بودن باید درست یا نادرست باشد.',
+            'categories.array' => 'دسته‌بندی‌ها باید به‌صورت آرایه ارسال شوند.',
+            'categories.min' => 'حداقل یک دسته‌بندی انتخاب کنید.',
+            'categories.*.exists' => 'دسته‌بندی انتخاب‌شده معتبر نیست.',
+            'variants.array' => 'واریانت‌ها باید به‌صورت آرایه ارسال شوند.',
+            'variants.min' => 'حداقل یک واریانت برای محصول بسازید.',
 
-            'variants.*.sku.required' => 'کد انبار (SKU) برای هر تنوع الزامی است',
-            'variants.*.sku.unique' => 'کد انبار (SKU) تکراری است',
+            'variants.*.sku.required' => 'برای هر واریانت، شناسه (SKU) الزامی است.',
+            'variants.*.sku.unique' => 'این شناسه (SKU) قبلاً استفاده شده است.',
 
-            'variants.*.price.required' => 'قیمت برای هر تنوع الزامی است',
-            'variants.*.price.integer' => 'قیمت باید عدد باشد',
-            'variants.*.price.min' => 'قیمت نباید کمتر از ۰ باشد',
+            'variants.*.price.required' => 'برای هر واریانت، قیمت الزامی است.',
+            'variants.*.price.integer' => 'قیمت باید عدد باشد.',
+            'variants.*.price.min' => 'قیمت نباید کمتر از ۰ باشد.',
 
-            'variants.*.sale_price.integer' => 'قیمت تخفیف باید عدد باشد',
-            'variants.*.sale_price.min' => 'قیمت تخفیف نباید کمتر از ۰ باشد',
-            'variants.*.sale_price.lt' => 'قیمت تخفیف باید کمتر از قیمت اصلی باشد',
+            'variants.*.sale_price.integer' => 'قیمت با تخفیف باید عدد باشد.',
+            'variants.*.sale_price.min' => 'قیمت با تخفیف نباید کمتر از ۰ باشد.',
+            'variants.*.sale_price.lt' => 'قیمت با تخفیف باید کمتر از قیمت اصلی باشد.',
 
-            'variants.*.stock.required' => 'موجودی برای هر تنوع الزامی است',
-            'variants.*.stock.integer' => 'موجودی باید عدد باشد',
-            'variants.*.stock.min' => 'موجودی نباید کمتر از ۰ باشد',
+            'variants.*.stock.required' => 'برای هر واریانت، موجودی الزامی است.',
+            'variants.*.stock.integer' => 'موجودی باید عدد باشد.',
+            'variants.*.stock.min' => 'موجودی نباید کمتر از ۰ باشد.',
 
-            'variants.*.weight.integer' => 'وزن باید عدد باشد',
-            'variants.*.weight.min' => 'وزن نباید کمتر از ۰ باشد',
+            'variants.*.weight.integer' => 'وزن باید عدد باشد.',
+            'variants.*.weight.min' => 'وزن نباید کمتر از ۰ باشد.',
 
-            'variants.*.is_active.boolean' => 'وضعیت فعال باید true یا false باشد',
-            'variants.*.attributes.array' => 'ویژگی‌ها باید به صورت آرایه ارسال شوند',
-            'variants.*.attributes.min' => 'حداقل یک ویژگی برای هر تنوع انتخاب کنید',
-            'variants.*.attributes.*.attribute_value_id.required' => 'شناسه مقدار ویژگی الزامی است',
-            'variants.*.attributes.*.attribute_value_id.exists' => 'مقدار ویژگی انتخاب شده معتبر نیست',
+            'variants.*.is_active.boolean' => 'وضعیت فعال بودن باید درست یا نادرست باشد.',
+            'variants.*.attributes.array' => 'ویژگی‌ها باید به‌صورت آرایه ارسال شوند.',
+            'variants.*.attributes.min' => 'برای هر واریانت حداقل یک ویژگی انتخاب کنید.',
+            'variants.*.attributes.*.attribute_value_id.required' => 'شناسه مقدار ویژگی الزامی است.',
+            'variants.*.attributes.*.attribute_value_id.exists' => 'مقدار ویژگی انتخاب‌شده معتبر نیست.',
         ];
     }
 

@@ -105,7 +105,7 @@ function OrdersPage() {
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center">
           <p className="text-sm text-red-500">
-            {error?.response?.data?.message || "Failed to load orders"}
+            {error?.response?.data?.message || "بارگذاری سفارش‌ها انجام نشد"}
           </p>
           <button
             onClick={() => window.location.reload()}

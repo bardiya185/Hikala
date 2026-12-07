@@ -113,7 +113,7 @@ function SuccessPage() {
         if (!orderId) router.push("/");
     }, [orderId, router]);
 
-    // شروع انیمیشن چاپ بعد از لود شدن
+    // Start the print animation once the order has loaded
     useEffect(() => {
         if (order && !isLoading) {
             const timer = setTimeout(() => setPrintStarted(true), 500);
@@ -136,7 +136,7 @@ function SuccessPage() {
         if (order?.order_number) {
             navigator.clipboard.writeText(order.order_number);
             setIsCopied(true);
-            toast.success("Order number copied!");
+            toast.success("شماره سفارش کپی شد!");
             setTimeout(() => setIsCopied(false), 3000);
         }
     };
@@ -158,10 +158,10 @@ function SuccessPage() {
             pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
             pdf.save(`receipt-${order?.order_number}.pdf`);
             toast.dismiss();
-            toast.success("PDF downloaded successfully!");
+            toast.success("فایل PDF با موفقیت دانلود شد!");
         } catch (error) {
             toast.dismiss();
-            toast.error("Failed to generate PDF");
+            toast.error("ساخت PDF انجام نشد");
         }
     };
 
@@ -253,7 +253,7 @@ function SuccessPage() {
                                         {/* Header */}
                                         <div className="text-center border-b border-dashed border-neutral-200 pb-4">
                                             <div className="flex items-center justify-center gap-2">
-                                                {/* لوگو یا آیکون دیجی‌کالا */}
+                                                {/* Digikala logo or icon */}
                                                 <svg
                                                     className="h-5 w-5 sm:h-6 sm:w-6 text-red-500"
                                                     viewBox="0 0 24 24"

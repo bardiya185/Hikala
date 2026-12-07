@@ -4,7 +4,7 @@
 
 import React, { useState, useEffect } from "react";
 import { MapPin, CheckCircle, ChevronDown, ChevronUp, Plus } from "lucide-react";
-import { useGetAddresses } from "@/core/services/queries";
+import { useGetAddresses, useGetUserData } from "@/core/services/queries";
 import { useCreateAddress } from "@/core/services/mutations";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,21 +15,29 @@ function AddressSelector({ onSelect, selectedId }) {
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
+  const creatingRef = React.useRef(false);
   
   const { data: addressesData, isLoading, refetch } = useGetAddresses();
+  const { data: userData } = useGetUserData();
   const { mutate: createAddress } = useCreateAddress();
   
   const addresses = addressesData?.data || [];
+  const isAuthenticated = userData?.authenticated === true;
 
   // Check if mobile
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
-  // Create default address if no addresses exist
+  // Create default address if no addresses exist (فقط برای کاربر لاگین‌کرده)
   useEffect(() => {
-    if (!isLoading && addresses.length === 0 && !isCreating) {
+    if (
+      isAuthenticated &&
+      !isLoading &&
+      addresses.length === 0 &&
+      !creatingRef.current
+    ) {
       createDefaultAddress();
     }
-  }, [addresses, isLoading]);
+  }, [isAuthenticated, addresses, isLoading]);
 
   // Set default address on load
   useEffect(() => {
@@ -47,17 +55,20 @@ function AddressSelector({ onSelect, selectedId }) {
   }, [addresses]);
 
   const createDefaultAddress = () => {
+    // گارد جلوگیری از ساخت تکراری (React StrictMode / رندر مجدد)
+    if (creatingRef.current) return;
+    creatingRef.current = true;
     setIsCreating(true);
-    
+
     const defaultAddressData = {
-      title: "Home",
-      receiver_name: "John Doe",
-      receiver_mobile: "09123456789",
-      province_id: 1,
-      city_id: 1,
-      address: "123 Main Street, Downtown",
+      title: "خانه",
+      receiver_name: userData?.data?.name || "کاربر",
+      receiver_mobile: userData?.data?.mobile || "09123456789",
+      province_id: 8,
+      city_id: 124,
+      address: "تهران، خیابان ولیعصر، پلاک ۱۲۳",
       building_number: "123",
-      unit: "Apt 4B",
+      unit: "4",
       postal_code: "1234567890",
       latitude: 35.6892,
       longitude: 51.3890,
@@ -66,14 +77,16 @@ function AddressSelector({ onSelect, selectedId }) {
 
     createAddress(defaultAddressData, {
       onSuccess: () => {
-        toast.success("Default address created!");
+        toast.success("آدرس پیش‌فرض ساخته شد!");
         refetch();
         setIsCreating(false);
+        creatingRef.current = false;
       },
       onError: (error) => {
         console.error("Error creating default address:", error);
-        toast.error("Could not create default address");
+        toast.error("ساخت آدرس پیش‌فرض انجام نشد");
         setIsCreating(false);
+        creatingRef.current = false;
       },
     });
   };
@@ -86,7 +99,7 @@ function AddressSelector({ onSelect, selectedId }) {
     
     localStorage.setItem("selected_address_id", String(address.id));
     
-    toast.success(`Address: ${address.title} selected`);
+    toast.success(`آدرس «${address.title}» انتخاب شد`);
   };
 
   const openSelector = () => {
@@ -105,7 +118,7 @@ function AddressSelector({ onSelect, selectedId }) {
     return (
       <div className="flex items-center gap-2 text-sm text-neutral-500">
         <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" />
-        {isCreating ? "Creating default address..." : "Loading addresses..."}
+        {isCreating ? "در حال ساخت آدرس پیش‌فرض..." : "در حال بارگذاری آدرس‌ها..."}
       </div>
     );
   }

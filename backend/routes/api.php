@@ -32,9 +32,12 @@ use Illuminate\Support\Facades\Route;
 | 🌐 PUBLIC ROUTES (No Authentication)
 |==================================================================================
 */
-Route::post('/send-otp', [AuthController::class, 'sendOtp']);
-Route::post('/check-otp', [AuthController::class, 'checkOtp']);
-Route::post('/refresh-token', [AuthController::class, 'refreshToken']);
+Route::post('/send-otp', [AuthController::class, 'sendOtp'])
+    ->middleware('throttle:10,1');
+Route::post('/check-otp', [AuthController::class, 'checkOtp'])
+    ->middleware('throttle:otp-verify');
+Route::post('/refresh-token', [AuthController::class, 'refreshToken'])
+    ->middleware('throttle:auth-refresh');
 Route::get('/who-am-i', [AuthController::class, 'whoAmI'])
     ->middleware('optional.auth');
 Route::prefix('products')->group(function () {
@@ -102,6 +105,7 @@ Route::prefix('cart')->middleware('optional.auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user', fn(Request $request) => $request->user());
+    Route::patch('/user', [AuthController::class, 'update']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/cart/merge', [CartController::class, 'mergeCart']);
     Route::apiResource('addresses', AddressController::class);
@@ -230,8 +234,7 @@ Route::prefix('categories')->group(function () {
     });
     Route::prefix('reviews')->middleware('permission:approve-reviews')->group(function () {
         Route::get('/', [ReviewController::class, 'adminIndex']);
-        Route::post('/{review}/approve', [ReviewController::class, '
-        ']);
+        Route::post('/{review}/approve', [ReviewController::class, 'approve']);
         Route::post('/{review}/reject', [ReviewController::class, 'reject']);
     });
 

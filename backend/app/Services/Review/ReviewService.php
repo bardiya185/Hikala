@@ -146,14 +146,14 @@ class ReviewService
             ->exists();
 
         if ($exists) {
-            abort(422, 'شما قبلاً برای این محصول نظر ثبت کرده‌اید.');
+            abort(422, 'قبلاً برای این محصول نظر ثبت کرده‌اید.');
         }
     }
 
     private function ensureOwnership(Review $review, User $user): void
     {
         if ($review->user_id !== $user->id) {
-            abort(403, 'شما مجاز به انجام این عمل نیستید.');
+            abort(403, 'اجازه انجام این عملیات را ندارید.');
         }
     }
 

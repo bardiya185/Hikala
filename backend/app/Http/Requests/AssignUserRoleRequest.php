@@ -26,7 +26,7 @@ class AssignUserRoleRequest extends FormRequest
     {
         return [
             'role.required' => 'نام نقش الزامی است.',
-            'role.exists' => 'نقش مشخص‌شده وجود ندارد.',
+            'role.exists' => 'نقش انتخاب‌شده وجود ندارد.',
         ];
     }
 }

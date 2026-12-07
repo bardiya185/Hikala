@@ -154,28 +154,28 @@ class UpdateProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'عنوان محصول الزامی است',
-            'title.string' => 'عنوان باید متن باشد',
-            'title.max' => 'عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد',
+            'title.required' => 'عنوان محصول الزامی است.',
+            'title.string' => 'عنوان باید متن باشد.',
+            'title.max' => 'عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد.',
             
-            'slug.required' => 'اسلاگ محصول الزامی است',
-            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است',
-            'slug.max' => 'اسلاگ نباید بیشتر از ۲۵۵ کاراکتر باشد',
+            'slug.required' => 'اسلاگ محصول الزامی است.',
+            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است.',
+            'slug.max' => 'اسلاگ نباید بیشتر از ۲۵۵ کاراکتر باشد.',
             
-            'status.required' => 'وضعیت محصول الزامی است',
-            'status.in' => 'وضعیت باید یکی از draft, active, inactive باشد',
+            'status.required' => 'وضعیت محصول الزامی است.',
+            'status.in' => 'وضعیت باید یکی از پیش‌نویس، فعال یا غیرفعال باشد.',
             
-            'categories.min' => 'حداقل یک دسته‌بندی انتخاب کنید',
-            'categories.*.exists' => 'دسته‌بندی انتخاب شده معتبر نیست',
+            'categories.min' => 'حداقل یک دسته‌بندی انتخاب کنید.',
+            'categories.*.exists' => 'دسته‌بندی انتخاب‌شده معتبر نیست.',
 
-            'variants.*.sku.required' => 'کد انبار (SKU) برای هر تنوع الزامی است',
-            'variants.*.sku.unique' => 'کد انبار (SKU) تکراری است',
-            'variants.*.price.required' => 'قیمت برای هر تنوع الزامی است',
-            'variants.*.price.min' => 'قیمت نباید کمتر از ۰ باشد',
-            'variants.*.sale_price.lt' => 'قیمت تخفیف باید کمتر از قیمت اصلی باشد',
-            'variants.*.stock.required' => 'موجودی برای هر تنوع الزامی است',
-            'variants.*.stock.min' => 'موجودی نباید کمتر از ۰ باشد',
-            'variants.*.attributes.*.attribute_value_id.exists' => 'مقدار ویژگی انتخاب شده معتبر نیست',
+            'variants.*.sku.required' => 'برای هر واریانت، شناسه (SKU) الزامی است.',
+            'variants.*.sku.unique' => 'این شناسه (SKU) قبلاً استفاده شده است.',
+            'variants.*.price.required' => 'برای هر واریانت، قیمت الزامی است.',
+            'variants.*.price.min' => 'قیمت نباید کمتر از ۰ باشد.',
+            'variants.*.sale_price.lt' => 'قیمت با تخفیف باید کمتر از قیمت اصلی باشد.',
+            'variants.*.stock.required' => 'برای هر واریانت، موجودی الزامی است.',
+            'variants.*.stock.min' => 'موجودی نباید کمتر از ۰ باشد.',
+            'variants.*.attributes.*.attribute_value_id.exists' => 'مقدار ویژگی انتخاب‌شده معتبر نیست.',
         ];
     }
 

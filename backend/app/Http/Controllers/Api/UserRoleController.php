@@ -115,7 +115,7 @@ class UserRoleController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'Primary role updated successfully.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'نقش اصلی با موفقیت به‌روزرسانی شد.'),
                         new OA\Property(
                             property: 'data',
                             type: 'object',
@@ -185,7 +185,7 @@ class UserRoleController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'Role attached successfully.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'نقش با موفقیت اضافه شد.'),
                         new OA\Property(
                             property: 'data',
                             type: 'object',
@@ -228,7 +228,7 @@ class UserRoleController extends Controller
         path: '/api/admin/users/{user}/roles/{role}',
         tags: ['User Roles'],
         summary: 'Remove a role from a user',
-        description: 'Removes a specific role from a user. Cannot remove the last super-admin.',
+        description: 'Removes a specific role from a user. حذف آخرین ابرمدیر امکان‌پذیر نیست.',
         security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
@@ -253,7 +253,7 @@ class UserRoleController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'Role removed successfully.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'نقش با موفقیت حذف شد.'),
                         new OA\Property(
                             property: 'data',
                             type: 'object',

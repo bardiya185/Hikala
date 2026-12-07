@@ -4,11 +4,12 @@ import AmazingSliders from "@/components/organisms/AmazingSliders";
 import CardShop from "@/components/templates/cardStore";
 import Categories from "@/components/home/Categories";
 import SpecialOffers from "@/components/organisms/SpecialOffers";
+import { serverBaseUrl } from "@/core/config/serverApi";
 
 async function getFlashSaleCampaign() {
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/campaigns/flash-sale/products`,
+      `${serverBaseUrl}/api/campaigns/flash-sale/products`,
       {
         next: { revalidate: 60 },
       },
@@ -27,7 +28,7 @@ async function getFlashSaleCampaign() {
 
 async function getSpecialOffer(){
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/campaigns/special/products`, {
+    const res = await fetch(`${serverBaseUrl}/api/campaigns/special/products`, {
       next: { revalidate: 60 },
     })
     if(!res.ok) return null
@@ -41,7 +42,7 @@ async function getSpecialOffer(){
 
 async function getBanners() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/banners`, {
+    const res = await fetch(`${serverBaseUrl}/api/banners`, {
       next: { revalidate: 300 },
     });
 
@@ -67,7 +68,7 @@ export default async function Home() {
 
   return (
     <main className="w-full overflow-x-hidden">
- 
+
       <section className="w-full">
         <TopBanner data={bannerData} />
       </section>

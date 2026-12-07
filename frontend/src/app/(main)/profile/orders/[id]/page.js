@@ -114,7 +114,7 @@ function OrderDetailPage() {
 
   const handleCopyOrderNumber = () => {
     navigator.clipboard.writeText(order?.order_number || "");
-    toast.success("Order number copied!");
+    toast.success("شماره سفارش کپی شد!");
   };
 
   // Loading state

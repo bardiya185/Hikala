@@ -53,7 +53,7 @@ class AdminNotificationController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'اعلان همگانی با موفقیت برای همه کاربران در صف قرار گرفت.'
+            'message' => 'اعلان برای همه کاربران با موفقیت در صف ارسال قرار گرفت.'
         ]);
     }
 
@@ -81,7 +81,7 @@ class AdminNotificationController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "اعلان تخفیف با موفقیت برای {$notifiedCount} کاربر علاقه‌مند در صف قرار گرفت."
+            'message' => "Discount notification successfully queued for {$notifiedCount} interested user(s)."
         ]);
     }
 }

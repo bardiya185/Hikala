@@ -69,7 +69,7 @@ class OrderService
                 $order,
                 OrderStatus::CANCELED,
                 $user,
-                $reason ?? 'توسط کاربر لغو شد'
+                $reason ?? 'لغو توسط کاربر'
             );
         });
     }
@@ -84,14 +84,14 @@ class OrderService
         }
         
         if (!$order->canBeRefunded()) {
-            throw new \Exception('این سفارش قابل استرداد نیست');
+            throw new \Exception('این سفارش قابل بازگشت نیست');
         }
         
         return $this->statusService->changeStatus(
             $order,
             OrderStatus::REFUNDED,
             $user,
-            "درخواست استرداد: {$reason}"
+            "Refund requested: {$reason}"
         );
     }
 }

@@ -20,12 +20,12 @@ class NotificationController extends Controller
     )]
     public function index(Request $request)
     {
-        // گرفتن اعلانات با صفحه‌بندی (جدیدترین‌ها اول)
+        // Fetch notifications with pagination (newest first)
         $notifications = $request->user()->notifications()->paginate(15);
 
         return response()->json([
             'success' => true,
-            // تعداد پیام‌های خوانده نشده برای نمایش روی آیکون زنگوله
+            // Number of unread messages to show on the bell icon
             'unread_count' => $request->user()->unreadNotifications()->count(),
             'data' => NotificationResource::collection($notifications),
             'meta' => [
@@ -52,7 +52,7 @@ class NotificationController extends Controller
             $notification->markAsRead();
         }
 
-        return response()->json(['success' => true, 'message' => 'اعلان به‌عنوان خوانده‌شده علامت‌گذاری شد']);
+        return response()->json(['success' => true, 'message' => 'اعلان خوانده شد']);
     }
 
     #[OA\Put(
@@ -66,7 +66,7 @@ class NotificationController extends Controller
     {
         $request->user()->unreadNotifications->markAsRead();
 
-        return response()->json(['success' => true, 'message' => 'همه اعلان‌ها خوانده‌شده علامت‌گذاری شدند']);
+        return response()->json(['success' => true, 'message' => 'همه اعلان‌ها خوانده شدند']);
     }
 
     #[OA\Delete(
