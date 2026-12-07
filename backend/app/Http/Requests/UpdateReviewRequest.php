@@ -26,10 +26,10 @@ class UpdateReviewRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.min' => 'متن نظر باید حداقل ۱۰ کاراکتر باشد.',
-            'body.max' => 'متن نظر نباید بیشتر از ۲۰۰۰ کاراکتر باشد.',
-            'rating.min' => 'امتیاز باید بین ۱ تا ۵ باشد.',
-            'rating.max' => 'امتیاز باید بین ۱ تا ۵ باشد.',
+            'body.min' => 'متن نظر باید حداقل ۱۰ کاراکتر باشد',
+            'body.max' => 'متن نظر نباید بیشتر از ۲۰۰۰ کاراکتر باشد',
+            'rating.min' => 'امتیاز باید بین ۱ تا ۵ باشد',
+            'rating.max' => 'امتیاز باید بین ۱ تا ۵ باشد',
         ];
     }
 }

@@ -3,7 +3,7 @@
  *
  * ترتیب اولویت: پیام فارسی بک‌اند → خطاهای اعتبارسنجی → خطای شبکه/تایم‌اوت → فال‌بک
  */
-export function getApiErrorMessage(error, fallback = "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.") {
+export function getApiErrorMessage(error, fallback = "مشکلی پیش آمد. لطفاً دوباره تلاش کنید") {
   if (!error) return fallback;
 
   // پیام فارسی بک‌اند
@@ -23,12 +23,12 @@ export function getApiErrorMessage(error, fallback = "مشکلی پیش آمد. 
 
   // بدون پاسخ از سرور (قطع اینترنت / سرور خاموش)
   if (error?.request && !error?.response) {
-    return "ارتباط با سرور برقرار نشد. اتصال اینترنت خود را بررسی کنید.";
+    return "ارتباط با سرور برقرار نشد. اتصال اینترنت خود را بررسی کنید";
   }
 
   // تایم‌اوت
   if (error?.code === "ECONNABORTED") {
-    return "زمان انتظار پاسخ سرور به پایان رسید. لطفاً دوباره تلاش کنید.";
+    return "زمان انتظار پاسخ سرور به پایان رسید. لطفاً دوباره تلاش کنید";
   }
 
   return fallback;

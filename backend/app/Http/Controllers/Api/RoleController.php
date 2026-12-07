@@ -35,7 +35,7 @@ class RoleController extends Controller
         ],
         responses: [
             new OA\Response(response: 200, description: 'Roles retrieved successfully.'),
-            new OA\Response(response: 401, description: 'احراز هویت نشده است.'),
+            new OA\Response(response: 401, description: 'احراز هویت نشده است'),
             new OA\Response(response: 403, description: 'Forbidden.'),
         ]
     )]
@@ -148,7 +148,7 @@ class RoleController extends Controller
         if (in_array($role->name, self::PROTECTED_ROLES, true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'نقش‌های سیستمی قابل تغییر نیستند.',
+                'message' => 'نقش‌های سیستمی قابل تغییر نیستند',
             ], 403);
         }
 
@@ -186,14 +186,14 @@ class RoleController extends Controller
         if (in_array($role->name, self::PROTECTED_ROLES, true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'نقش‌های سیستمی قابل حذف نیستند.',
+                'message' => 'نقش‌های سیستمی قابل حذف نیستند',
             ], 400);
         }
 
         if ($role->users()->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'حذف این نقش امکان‌پذیر نیست؛ این نقش به یک یا چند کاربر اختصاص داده شده است.',
+                'message' => 'حذف این نقش امکان‌پذیر نیست؛ این نقش به یک یا چند کاربر اختصاص داده شده است',
             ], 400);
         }
 

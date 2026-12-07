@@ -329,7 +329,7 @@ class ProductController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'محصول با موفقیت حذف شد.',
+            'message' => 'محصول با موفقیت حذف شد',
         ]);
     }
 }

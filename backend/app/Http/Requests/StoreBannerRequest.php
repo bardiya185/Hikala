@@ -48,9 +48,9 @@ class StoreBannerRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'image.max' => 'حجم تصویر نباید بیشتر از ۲ مگابایت باشد.',
-            'ends_at.after' => 'تاریخ پایان باید بعد از تاریخ شروع باشد.',
-            'background_color.regex' => 'کد رنگ باید در قالب #FFFFFF باشد.',
+            'image.max' => 'حجم تصویر نباید بیشتر از ۲ مگابایت باشد',
+            'ends_at.after' => 'تاریخ پایان باید بعد از تاریخ شروع باشد',
+            'background_color.regex' => 'کد رنگ باید در قالب #FFFFFF باشد',
         ];
     }
     public function withValidator($validator)
@@ -59,7 +59,7 @@ class StoreBannerRequest extends FormRequest
             if ($this->linkable_type && $this->linkable_id) {
                 $exists = $this->linkable_type::where('id', $this->linkable_id)->exists();
                 if (!$exists) {
-                    $validator->errors()->add('linkable_id', 'مورد انتخاب‌شده پیدا نشد.');
+                    $validator->errors()->add('linkable_id', 'مورد انتخاب‌شده پیدا نشد');
                 }
             }
         });

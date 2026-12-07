@@ -295,7 +295,7 @@ class BrandController extends Controller
         if ($brand->products()->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'حذف این برند امکان‌پذیر نیست زیرا محصولاتی به آن متصل است.'
+                'message' => 'حذف این برند امکان‌پذیر نیست زیرا محصولاتی به آن متصل است'
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -303,7 +303,7 @@ class BrandController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'برند با موفقیت حذف شد.',
+            'message' => 'برند با موفقیت حذف شد',
         ]);
     }
 }
