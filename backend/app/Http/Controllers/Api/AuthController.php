@@ -71,16 +71,24 @@ class AuthController extends Controller
         // Create OTP
         $otpData = $this->authService->createOtp($mobile);
         
-        Log::info('OTP sent successfully', [
+        $logContext = [
             'mobile' => substr($mobile, 0, 4) . '*****',
-            'code' => $otpData['otp'] ?? null, // 🛑 Beta - Remove in production
-        ]);
+        ];
+        if (app()->environment('local', 'testing')) {
+            $logContext['code'] = $otpData['otp'] ?? null;
+        }
+        Log::info('OTP sent successfully', $logContext);
 
-        return response()->json([
+        $response = [
             'success' => true,
             'message' => 'Verification code sent successfully.',
-            'code' => config('app.debug') ? $otpData['otp'] : null,
-        ]);
+        ];
+        // 🛡️ کد OTP فقط در محیط توسعه/تست در پاسخ برمی‌گردد
+        if (app()->environment('local', 'testing')) {
+            $response['code'] = $otpData['otp'];
+        }
+
+        return response()->json($response);
     }
 
     /**

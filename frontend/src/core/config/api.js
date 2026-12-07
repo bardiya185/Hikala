@@ -1,7 +1,7 @@
 import axios from "axios";
 import { getCookie, setCookie } from "../utils/cookie";
 
-const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL || "";
 
 const api = axios.create({
   baseURL,

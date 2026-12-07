@@ -1,10 +1,10 @@
 import CategoryPage from "@/components/templates/CategoryPage";
+import { serverBaseUrl } from "@/core/config/serverApi";
 
 async function getProducts(searchParams = {}) {
   const { sort_by, sort_order, search, category_id } = searchParams;
 
-  const baseUrl =
-    process.env.SERVER_BASE_URL || process.env.NEXT_PUBLIC_BASE_URL;
+  const baseUrl = serverBaseUrl;
 
   const params = new URLSearchParams();
   params.set("sort_by", sort_by || "created_at");
