@@ -189,7 +189,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'تصویر با موفقیت حذف شد.'
+            'message' => 'تصویر با موفقیت حذف شد'
         ]);
     }
     #[OA\Put(
@@ -245,7 +245,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'تصویر اصلی با موفقیت تنظیم شد.',
+            'message' => 'تصویر اصلی با موفقیت تنظیم شد',
             'data' => new ProductImageResource($image)
         ]);
     }
@@ -319,7 +319,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'ترتیب تصاویر با موفقیت تغییر کرد.'
+            'message' => 'ترتیب تصاویر با موفقیت تغییر کرد'
         ]);
     }
 }

@@ -118,7 +118,7 @@ function AddressSelector({ onSelect, selectedId }) {
     return (
       <div className="flex items-center gap-2 text-sm text-neutral-500">
         <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" />
-        {isCreating ? "در حال ساخت آدرس پیش‌فرض..." : "در حال بارگذاری آدرس‌ها..."}
+        {isCreating ? "در حال ساخت آدرس پیش‌فرض" : "در حال بارگذاری آدرس‌ها"}
       </div>
     );
   }

@@ -102,7 +102,7 @@ class WishlistController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'محصول به علاقه‌مندی‌ها اضافه شد.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'محصول به علاقه‌مندی‌ها اضافه شد'),
                         new OA\Property(property: 'in_wishlist', type: 'boolean', example: true),
                         new OA\Property(property: 'count', type: 'integer', example: 6),
                     ]
@@ -120,7 +120,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'محصول به علاقه‌مندی‌ها اضافه شد.',
+            'message' => 'محصول به علاقه‌مندی‌ها اضافه شد',
             'in_wishlist' => true,
             'count' => $this->wishlistService->getCount($user),
         ]);
@@ -147,7 +147,7 @@ class WishlistController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'محصول از علاقه‌مندی‌ها حذف شد.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'محصول از علاقه‌مندی‌ها حذف شد'),
                         new OA\Property(property: 'in_wishlist', type: 'boolean', example: false),
                         new OA\Property(property: 'count', type: 'integer', example: 5),
                     ]
@@ -165,7 +165,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'محصول از علاقه‌مندی‌ها حذف شد.',
+            'message' => 'محصول از علاقه‌مندی‌ها حذف شد',
             'in_wishlist' => false,
             'count' => $this->wishlistService->getCount($user),
         ]);
@@ -268,7 +268,7 @@ class WishlistController extends Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'علاقه‌مندی‌ها با موفقیت خالی شد.'),
+                        new OA\Property(property: 'message', type: 'string', example: 'علاقه‌مندی‌ها با موفقیت خالی شد'),
                         new OA\Property(property: 'deleted_count', type: 'integer', example: 5),
                     ]
                 )
@@ -284,7 +284,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'علاقه‌مندی‌ها با موفقیت خالی شد.',
+            'message' => 'علاقه‌مندی‌ها با موفقیت خالی شد',
             'deleted_count' => $deletedCount,
         ]);
     }

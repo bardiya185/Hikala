@@ -21,8 +21,8 @@ class ReviewReactionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'type.required' => 'نوع واکنش الزامی است.',
-            'type.in' => 'نوع واکنش باید لایک یا دیسلایک باشد.',
+            'type.required' => 'نوع واکنش الزامی است',
+            'type.in' => 'نوع واکنش باید لایک یا دیسلایک باشد',
         ];
     }
 }
