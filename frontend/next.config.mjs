@@ -42,6 +42,7 @@ if (backendHostname && !remotePatterns.some((p) => p.hostname === backendHostnam
 const nextConfig = {
   output: "standalone",
   images: {
+<<<<<<< HEAD
     // تصاویر مستقیم از مسیر /storage سرو می‌شوند (بدون بهینه‌ساز) تا هم در
     // پیش‌نمایش پشت پروکسی و هم روی لوکال بدون خطای optimizer کار کنند.
     unoptimized: true,
@@ -64,6 +65,9 @@ const nextConfig = {
         destination: `${backendUrl}/sanctum/:path*`,
       },
     ];
+=======
+    remotePatterns,
+>>>>>>> origin/frontend
   },
 };
 
