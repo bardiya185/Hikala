@@ -1,5 +1,7 @@
 <?php
 
+require __DIR__.'/../app/Support/helpers.php';
+
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -26,7 +28,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(prepend: [
             \Illuminate\Routing\Middleware\ThrottleRequests::class.':api',
         ]);
-    
+
+        // مهمان‌ها را به JSON 401 هدایت کن، نه به route «login» که وجود ندارد
+        $middleware->redirectGuestsTo(fn () => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // همه خطاهای API به‌صورت فارسی به فرانت برمی‌گردند
@@ -100,13 +104,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             // خطای داخلی سرور
-            if ($e instanceof \Exception) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'خطای سرور رخ داده است. لطفاً بعداً تلاش کنید.',
-                ], 500);
-            }
-
-            return null;
+            return response()->json([
+                'success' => false,
+                'message' => 'خطای سرور رخ داده است. لطفاً بعداً تلاش کنید.',
+            ], 500);
         });
     })->create();

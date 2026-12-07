@@ -6,7 +6,7 @@ import { getGuestSessionId } from "../utils/gustSession";
 export const useGetUserData = ()=>{
     const queryFn =()=> api.get("/api/who-am-i")
     const queryKey = ['user-data']
-    return useQuery({queryKey,queryFn})
+    return useQuery({queryKey,queryFn, retry: false})
 }
 
 export const useGetMainCategories = ()=>{

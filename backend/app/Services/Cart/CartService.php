@@ -9,6 +9,7 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use App\Services\Discount\DiscountService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use App\Services\Coupon\CouponService;
 use App\Services\Coupon\CouponValidator;
 
@@ -42,7 +43,7 @@ class CartService
             );
         }
     
-        $tempSessionId = 'temp-' . uniqid();
+        $tempSessionId = 'temp-' . Str::uuid()->toString();
         return Cart::create([
             'session_id' => $tempSessionId,
             'user_id' => null,

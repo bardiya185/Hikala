@@ -122,7 +122,7 @@ export default function Categories() {
               const image = category?.banner
   ? category.banner.startsWith("http")
     ? category.banner
-    : `${process.env.NEXT_PUBLIC_API_URL}/${category.banner}`
+    : `/storage/${category.banner.replace(/^\/?storage\//, "")}`
   : "/icons/ip17.jpg";
 
               return (
