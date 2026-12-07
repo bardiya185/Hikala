@@ -441,7 +441,7 @@ export function useUpdateProfile() {
     onError: (error) => {
       const message =
         error?.response?.data?.message ||
-        "Could not save your details, please try again";
+        "ذخیره اطلاعات حساب انجام نشد. لطفاً دوباره تلاش کنید";
 
       toast.error(message);
     },

@@ -4,7 +4,7 @@ import { Search, Home, ShoppingBag, LifeBuoy } from "lucide-react";
 export default function NotFound() {
   return (
     <main
-      dir="ltr"
+      dir="rtl"
       className="
         min-h-[80vh] w-full
         flex items-center justify-center
@@ -44,7 +44,7 @@ export default function NotFound() {
             sm:text-3xl
           "
         >
-          Page not found
+          صفحه پیدا نشد
         </h1>
 
         <p
@@ -54,8 +54,8 @@ export default function NotFound() {
             sm:text-base
           "
         >
-          Unfortunately the address you were looking for no longer exists or has
-          moved. You can return to the home page or search our products.
+          متأسفانه آدرسی که دنبالش بودید دیگر وجود ندارد یا جابه‌جا شده است.
+          می‌توانید به صفحه اصلی برگردید یا محصولات ما را جستجو کنید.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -73,7 +73,7 @@ export default function NotFound() {
             "
           >
             <Home className="h-4 w-4" />
-            Back to home
+            بازگشت به خانه
           </Link>
 
           <Link
@@ -92,7 +92,7 @@ export default function NotFound() {
             "
           >
             <Search className="h-4 w-4" />
-            Search products
+            جستجوی محصولات
           </Link>
 
           <Link
