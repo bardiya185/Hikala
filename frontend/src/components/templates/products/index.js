@@ -192,11 +192,13 @@ export function ProductRating({ rating }) {
 // ============================================================
 
 export function ProductImage({ product, priority }) {
+  const mainImage = product?.images?.[0]?.image_url;
+
   return (
     <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl bg-white sm:rounded-2xl">
-      {product.images[0].image_url ?
+      {mainImage ?
       <Image
-        src={product.images[0].image_url}
+        src={mainImage}
         width={200}
         height={250}
         alt={product?.title || "product"}
@@ -205,7 +207,7 @@ export function ProductImage({ product, priority }) {
       />
 
 
-: <div  cla ></div>   } 
+: <div className="h-full w-full" />   } 
     </div>
   );
 }

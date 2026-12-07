@@ -176,15 +176,16 @@ export const useUpdateCartItem = () => {
 
 export const useRemoveCartItem = () => {
   const queryClient = useQueryClient();
-  const sessionId = getGuestSessionId()
 
-  const mutationFn = (cartItemId) =>
-    api.delete(`/api/cart/items/${cartItemId}`,{
+  const mutationFn = (cartItemId) => {
+    const sessionId = getGuestSessionId();
+    return api.delete(`/api/cart/items/${cartItemId}`,{
       headers:{
         "X-Session-Id": sessionId,
       }
      
     });
+  };
 
   const onSuccess = (res) => {
     toast.success(getSuccessMessage(res, "از سبد خرید حذف شد"));

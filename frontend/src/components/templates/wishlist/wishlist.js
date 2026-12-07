@@ -39,7 +39,7 @@ function hasFreeShipping(product) {
 }
 
 function ProductImage({ product, priority = false }) {
-  const imageUrl = product?.images?.[0] || "/icons/test.webp";
+  const imageUrl = product?.images?.[0]?.image_url || "/icons/test.webp";
   
   return (
     <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-100">

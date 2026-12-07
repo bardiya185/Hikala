@@ -18,6 +18,7 @@ use App\Services\Payment\FakePaymentService;
 use App\Services\Delivery\DeliveryCalculator; 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use OpenApi\Attributes as OA;
 
 
@@ -184,7 +185,7 @@ class OrderController extends Controller
         try {
             $user = $request->user();
             
-            $cart = $this->cartService->getOrCreate($user, null);
+            $cart = $this->cartService->getOrCreate($user, $request->header('X-Session-Id'));
             $cart->load([
                 'items.variant.product.images', 
                 'items.variant.attributeValues.attribute', 
@@ -528,22 +529,40 @@ class OrderController extends Controller
                     'message' => 'این سفارش قبلاً پرداخت شده است',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
-            $result = $this->paymentService->verify(
-                $order,
-                'TXN-FAKE-' . strtoupper(uniqid())
-            );
-            $order->update([
-                'payment_status' => PaymentStatus::PAID,
-                'transaction_id' => $result['transaction_id'],
-                'paid_at' => now(),
-            ]);
-            $this->statusService->changeStatus(
-                $order,
-                OrderStatus::PAID,
-                $user,
-                "پرداخت دریافت شد. شماره تراکنش: {$result['transaction_id']}"
-            );
-            
+            if (in_array($order->status, [OrderStatus::CANCELED, OrderStatus::REFUNDED])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'امکان پرداخت سفارش لغو شده یا بازگشت‌داده‌شده وجود ندارد',
+                ], Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
+            $result = DB::transaction(function () use ($order, $user) {
+                $order = Order::where('id', $order->id)->lockForUpdate()->first();
+                if ($order->payment_status === PaymentStatus::PAID) {
+                    return null;
+                }
+                $verifyResult = $this->paymentService->verify(
+                    $order,
+                    'TXN-FAKE-' . strtoupper(uniqid())
+                );
+                $order->update([
+                    'payment_status' => PaymentStatus::PAID,
+                    'transaction_id' => $verifyResult['transaction_id'],
+                    'paid_at' => now(),
+                ]);
+                $this->statusService->changeStatus(
+                    $order,
+                    OrderStatus::PAID,
+                    $user,
+                    "پرداخت دریافت شد. شماره تراکنش: {$verifyResult['transaction_id']}"
+                );
+                return $verifyResult;
+            });
+            if ($result === null) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'این سفارش قبلاً پرداخت شده است',
+                ], Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
             $order->refresh()->load(['items', 'statusHistory']);
             
             return response()->json([

@@ -37,6 +37,21 @@ class AppServiceProvider extends ServiceProvider
             );
         }); 
 
+        RateLimiter::for('otp-verify', function (Request $request) {
+            if ($request->isMethod('OPTIONS')) {
+                return Limit::none();
+            }
+            $key = ($request->input('mobile') ?: 'unknown') . '|' . $request->ip();
+            return Limit::perMinute(5)->by($key);
+        });
+
+        RateLimiter::for('auth-refresh', function (Request $request) {
+            if ($request->isMethod('OPTIONS')) {
+                return Limit::none();
+            }
+            return Limit::perMinute(15)->by($request->ip());
+        });
+
         User::observe(UserObserver::class);
     }
 }
