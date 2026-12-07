@@ -186,7 +186,7 @@ function AuthForm() {
 
   if (userData) {
     const userMobile =
-      userData?.data?.data?.mobile || "My account";
+      userData?.data?.data?.mobile || "حساب کاربری من";
 
     return (
       <div className="relative shrink-0">

@@ -6,7 +6,7 @@ import { AlertTriangle, RotateCcw, Home } from "lucide-react";
 export default function Error({ error, reset }) {
   return (
     <main
-      dir="ltr"
+      dir="rtl"
       className="
         min-h-[80vh] w-full
         flex items-center justify-center
@@ -36,7 +36,7 @@ export default function Error({ error, reset }) {
             sm:text-3xl
           "
         >
-          Something went wrong
+          مشکلی پیش آمد
         </h1>
 
         <p
@@ -46,8 +46,8 @@ export default function Error({ error, reset }) {
             sm:text-base
           "
         >
-          There was a problem loading this page. Please try again, or return to
-          the home page.
+          در بارگذاری این صفحه مشکلی رخ داد. لطفاً دوباره تلاش کنید یا به
+          صفحه اصلی برگردید.
         </p>
 
         {process.env.NODE_ENV !== "production" && error?.message && (
@@ -79,7 +79,7 @@ export default function Error({ error, reset }) {
             "
           >
             <RotateCcw className="h-4 w-4" />
-            Try again
+            تلاش دوباره
           </button>
 
           <Link
@@ -98,7 +98,7 @@ export default function Error({ error, reset }) {
             "
           >
             <Home className="h-4 w-4" />
-            Back to home
+            بازگشت به خانه
           </Link>
         </div>
       </div>
