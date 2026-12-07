@@ -16,19 +16,19 @@ class CouponValidator
             throw new \Exception('کوپن فعال نیست');
         }
         if (!$coupon->discount) {
-            throw new \Exception('کوپن تخفیف متصل ندارد');
+            throw new \Exception('کوپن تخفیف فعالی ندارد');
         }
         if (!$coupon->discount->is_active) {
             throw new \Exception('تخفیف فعال نیست');
         }
         if ($coupon->discount->starts_at && now()->lt($coupon->discount->starts_at)) {
-            throw new \Exception('کوپن هنوز در دسترس نیست');
+            throw new \Exception('کوپن هنوز فعال نشده است');
         }
         if ($coupon->discount->ends_at && now()->gt($coupon->discount->ends_at)) {
             throw new \Exception('کوپن منقضی شده است');
         }
         if ($coupon->usage_limit && ($coupon->used_count + $quantity) > $coupon->usage_limit) {
-            throw new \Exception('سقف استفاده از کوپن تکمیل شده است');
+            throw new \Exception('سقف استفاده از کوپن پر شده است');
         }
 
         return true;
@@ -44,7 +44,7 @@ class CouponValidator
             ->where('user_id', $user->id)
             ->sum('quantity');
         if ($userUsageCount >= 1) {
-            throw new \Exception('شما قبلاً از این کوپن استفاده کرده‌اید');
+            throw new \Exception('قبلاً از این کوپن استفاده کرده‌اید');
         }
 
         return true;

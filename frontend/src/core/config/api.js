@@ -1,10 +1,13 @@
 import axios from "axios";
-import { getCookie, setCookie, removeCookie } from "../utils/cookie";
+import { getCookie, setCookie } from "../utils/cookie";
 
-const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL || "";
 
 const api = axios.create({
   baseURL,
+  headers: {
+    "Content-type": "application/json",
+  },
 });
 
 api.interceptors.request.use(
@@ -26,34 +29,28 @@ api.interceptors.response.use(
     const originalRequest = error.config;
     
     const status = error.response ? error.response.status : null;
-    const isAuthEndpoint =
-      originalRequest?.url?.includes("/check-otp") ||
-      originalRequest?.url?.includes("/refresh-token");
 
-    if (status === 401 && originalRequest && !originalRequest._retry && !isAuthEndpoint) {
+    if (status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
-      try {
-        const res = await getNewTokens();
-        
-        if (res?.status === 200 && res?.data?.access_token) {
-          const newAccessToken = res.data.access_token;
-          
-          setCookie("access_token", newAccessToken, 30);
-          
-          originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-          return api(originalRequest);
-        }
+      const refreshToken = getCookie("refresh_token");
+      if (refreshToken) {
+        try {
+          const res = await getNewTokens();
 
-        removeCookie("access_token");
-        removeCookie("refresh_token");
-      } catch (refreshError) {
-        console.error("Refresh token failed:", refreshError);
-        removeCookie("access_token");
-        removeCookie("refresh_token");
-        return Promise.reject(refreshError);
+          if (res?.status === 200) {
+            const newAccessToken = res?.data?.access_token;
+
+            setCookie("access_token", newAccessToken, 30);
+
+            originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+            return api(originalRequest);
+          }
+        } catch (refreshError) {
+          console.error("Refresh token failed:", refreshError);
+        }
       }
-    } 
+    }
 
     return Promise.reject(error);
   }

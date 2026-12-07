@@ -187,9 +187,9 @@ class CategoryController extends Controller
                 description: "Validation error",
                 content: new OA\JsonContent(
                     properties: [
-                        new OA\Property(property: "message", type: "string", example: "The name field is required."),
+                        new OA\Property(property: "message", type: "string", example: "نام الزامی است."),
                         new OA\Property(property: "errors", type: "object", example: [
-                            "name" => ["The name field is required."],
+                            "name" => ["نام الزامی است."],
                             "slug" => ["The slug has already been taken."]
                         ])
                     ]
@@ -430,10 +430,10 @@ class CategoryController extends Controller
         responses: [
             new OA\Response(
                 response: 200,
-                description: "Category deleted successfully",
+                description: "دسته‌بندی با موفقیت حذف شد",
                 content: new OA\JsonContent(
                     properties: [
-                        new OA\Property(property: "message", type: "string", example: "Category deleted successfully")
+                        new OA\Property(property: "message", type: "string", example: "دسته‌بندی با موفقیت حذف شد")
                     ]
                 )
             ),

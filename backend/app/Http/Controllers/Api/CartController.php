@@ -189,7 +189,7 @@ class CartController extends Controller
             )
         ),
         responses: [
-            new OA\Response(response: 200, description: 'Quantity updated'),
+            new OA\Response(response: 200, description: 'تعداد به‌روزرسانی شد'),
             new OA\Response(response: 404, description: 'Item not found'),
             new OA\Response(response: 422, description: 'Insufficient stock'),
         ]
@@ -278,7 +278,7 @@ class CartController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Cart cleared'),
+            new OA\Response(response: 200, description: 'سبد خرید خالی شد'),
         ]
     )]
     public function clear(Request $request)
@@ -366,7 +366,7 @@ class CartController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Coupon removed'),
+            new OA\Response(response: 200, description: 'کوپن حذف شد'),
         ]
     )]
     public function removeCoupon(Request $request)
@@ -438,14 +438,14 @@ class CartController extends Controller
 
         if ($request->user()) {
             if ($cart->user_id !== $request->user()->id) {
-                throw new \Exception('به این قلم سبد خرید دسترسی ندارید');
+                throw new \Exception('به این آیتم سبد خرید دسترسی ندارید');
             }
             return;
         }
 
         $sessionId = $request->header('X-Session-Id');
         if (!$sessionId || $cart->session_id !== $sessionId) {
-            throw new \Exception('به این قلم سبد خرید دسترسی ندارید');
+            throw new \Exception('به این آیتم سبد خرید دسترسی ندارید');
         }
     }
 }

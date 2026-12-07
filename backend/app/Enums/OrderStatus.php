@@ -29,12 +29,12 @@ enum OrderStatus: string
     {
         return match($this) {
             self::PENDING    => 'در انتظار پرداخت',
-            self::PAID       => 'پرداخت‌شده',
+            self::PAID       => 'پرداخت شده',
             self::PROCESSING => 'در حال پردازش',
-            self::SHIPPED    => 'ارسال‌شده',
-            self::DELIVERED  => 'تحویل‌شده',
-            self::CANCELED   => 'لغوشده',
-            self::REFUNDED   => 'استردادشده',
+            self::SHIPPED    => 'ارسال شده',
+            self::DELIVERED  => 'تحویل داده شده',
+            self::CANCELED   => 'لغو شده',
+            self::REFUNDED   => 'بازگشت داده شده',
         };
     }
 
@@ -45,12 +45,12 @@ enum OrderStatus: string
     {
         return match($this) {
             self::PENDING    => 'در انتظار تأیید پرداخت',
-            self::PAID       => 'پرداخت دریافت شد، در انتظار پردازش',
+            self::PAID       => 'پرداخت دریافت شد و در انتظار پردازش است',
             self::PROCESSING => 'سفارش در حال آماده‌سازی است',
-            self::SHIPPED    => 'سفارش در راه است',
+            self::SHIPPED    => 'سفارش در مسیر ارسال است',
             self::DELIVERED  => 'سفارش با موفقیت تحویل داده شد',
             self::CANCELED   => 'سفارش لغو شد',
-            self::REFUNDED   => 'سفارش استرداد شد',
+            self::REFUNDED   => 'سفارش بازگشت داده شد',
         };
     }
 

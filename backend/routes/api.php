@@ -105,6 +105,7 @@ Route::prefix('cart')->middleware('optional.auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user', fn(Request $request) => $request->user());
+    Route::patch('/user', [AuthController::class, 'update']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/cart/merge', [CartController::class, 'mergeCart']);
     Route::apiResource('addresses', AddressController::class);
@@ -117,10 +118,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('orders')->group(function () {
         Route::post('/checkout', [OrderController::class, 'checkout']);
         Route::get('/', [OrderController::class, 'index']);
-        Route::get('/delivery/options', [OrderController::class, 'deliveryOptions']);
         Route::get('/{order}', [OrderController::class, 'show']);
         Route::post('/{order}/cancel', [OrderController::class, 'cancel']);
         Route::post('/{order}/pay', [OrderController::class, 'pay']);
+        Route::get('/delivery/options', [OrderController::class, 'deliveryOptions']);
         Route::post('/{order}/refund', [OrderController::class, 'refund']);
     });   
 
@@ -188,6 +189,13 @@ Route::prefix('categories')->group(function () {
         Route::delete('/{brand}', [BrandController::class, 'destroy'])
             ->middleware('permission:delete-brands');
     });
+    Route::prefix('categories')->middleware('permission:create-categories')->group(function () {
+        Route::post('/', [CategoryController::class, 'store']);
+        Route::put('/{category}', [CategoryController::class, 'update']);
+        Route::delete('/{category}', [CategoryController::class, 'destroy'])
+            ->middleware('permission:delete-categories');
+    });
+
     Route::prefix('attributes')->middleware('permission:create-products')->group(function () {
         Route::post('/', [AttributeController::class, 'store']);
         Route::put('/{attribute}', [AttributeController::class, 'update']);
@@ -204,12 +212,11 @@ Route::prefix('categories')->group(function () {
         Route::put('shipping-features/{feature}', [ProductVariantShippingFeatureController::class, 'update']);
         Route::delete('shipping-features/{feature}', [ProductVariantShippingFeatureController::class, 'destroy']);
     });
-    Route::prefix('banners')->middleware('permission:create-banners')->group(function () {
-        Route::get('/admin', [BannerController::class, 'adminIndex']);
+    Route::prefix('admin/banners')->middleware('permission:create-banners')->group(function () {
+        Route::get('/', [BannerController::class, 'adminIndex']);
         Route::post('/', [BannerController::class, 'store']);
         Route::get('/{banner}', [BannerController::class, 'show']);
         Route::post('/{banner}', [BannerController::class, 'update']);
-        Route::put('/{banner}', [BannerController::class, 'update']);
         Route::delete('/{banner}', [BannerController::class, 'destroy'])
             ->middleware('permission:delete-banners');
     });

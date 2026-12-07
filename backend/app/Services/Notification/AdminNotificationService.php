@@ -38,8 +38,8 @@ class AdminNotificationService
         }
 
         $notification = new PromotionNotification(
-            title: '🔥 پیشنهاد ویژه برای کالای موردعلاقه شما!',
-            message: "محصول «{$product->title}» از علاقه‌مندی‌های شما اکنون در تخفیف است!",
+            title: '🔥 Special Offer on Favorited Item!',
+            message: "The product '{$product->title}' from your wishlist is now on sale!",
             url: "/products/{$product->slug}",
             type: 'warning'
         );

@@ -47,7 +47,7 @@ class UserRoleService
             $superAdminCount = User::role('super-admin')->count();
 
             if ($superAdminCount <= 1 && $targetUser->hasRole('super-admin')) {
-                abort(400, 'نمی‌توان آخرین سوپرادمین را حذف کرد.');
+                abort(400, 'حذف آخرین ابرمدیر امکان‌پذیر نیست.');
             }
         }
 
@@ -66,7 +66,7 @@ class UserRoleService
             ->first();
 
         if (!$role) {
-            abort(422, "نقش «{$roleName}» یافت نشد.");
+            abort(422, "Role '{$roleName}' not found.");
         }
 
         return $role;
@@ -75,7 +75,7 @@ class UserRoleService
     private function ensureCanAssign(Role $role, User $actor): void
     {
         if ($role->name === 'super-admin' && !$actor->hasRole('super-admin')) {
-            abort(403, 'فقط سوپرادمین می‌تواند نقش سوپرادمین را مدیریت کند.');
+            abort(403, 'فقط ابرمدیر می‌تواند نقش ابرمدیر را مدیریت کند.');
         }
     }
 }

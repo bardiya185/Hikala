@@ -1,12 +1,15 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import api from "../config/api";
+import { getCookie } from "../utils/cookie";
 import { getGuestSessionId } from "../utils/gustSession";
+
+const isLoggedIn = () => !!getCookie("access_token");
 
 export const useGetUserData = ()=>{
     const queryFn =()=> api.get("/api/who-am-i")
     const queryKey = ['user-data']
-    return useQuery({queryKey,queryFn, retry: false})
+    return useQuery({queryKey,queryFn,enabled: isLoggedIn()})
 }
 
 export const useGetMainCategories = ()=>{
@@ -29,14 +32,13 @@ export const useGetSubCategory = (activeId) => {
 };
 
 
-export const usegetBrandsFilter = () => {
+export const useGetBrandsFilter = () => {  
   const queryFn = () => api.get("/api/brands");
   const queryKey = ["brands-filter"];
   
   return useQuery({
     queryFn,
     queryKey,
-    
     select: (response) => response?.data?.data || [], 
   });
 };
@@ -89,16 +91,11 @@ export const useGetWishlist = (perPage = 10) => {
   const queryKey = ["wishlist", perPage];
 
   const queryFn = async () => {
-    console.log("WISHLIST QUERY STARTED");
-
     const response = await api.get("/api/wishlist", {
       params: {
         "per-page": perPage,
       },
     });
-
-    console.log("WISHLIST RESPONSE:", response);
-    console.log("WISHLIST DATA:", response?.data);
 
     return response?.data ?? [];
   };
@@ -106,6 +103,7 @@ export const useGetWishlist = (perPage = 10) => {
   return useQuery({
     queryKey,
     queryFn,
+    enabled: isLoggedIn(),
     retry:3,
     refetchOnWindowFocus: true,
   });
@@ -154,6 +152,9 @@ export const useGetAddresses = () => {
   return useQuery({
     queryKey: ["addresses"],
     queryFn: async () => {
+      // کاربر مهمان آدرس ندارد؛ درخواست اضافه به سرور نفرستیم
+      if (!isLoggedIn()) return { data: [] };
+
       const response = await api.get("/api/addresses", {
         params: {
           page: 1,
@@ -163,6 +164,7 @@ export const useGetAddresses = () => {
 
       return response?.data || {};
     },
+    enabled: isLoggedIn(),
   });
 };
 
@@ -175,6 +177,7 @@ export const useWishlistIds = () => {
   return useQuery({
     queryKey: ["wishlist_ids"],
     queryFn: async () => {
+      if (!isLoggedIn()) return [];
 
       const response = await api.get("/api/wishlist");
 
@@ -234,6 +237,21 @@ export function useGetDeliveryOptions() {
       const response = await api.get("/api/orders/delivery/options");
       return response.data;
     },
+  });
+}
+
+// ============================================================
+// GET NOTIFICATIONS
+// ============================================================
+
+export function useGetNotifications() {
+  return useQuery({
+    queryKey: ["notifications"],
+    queryFn: async () => {
+      const response = await api.get("/api/notifications");
+      return response.data;
+    },
+    enabled: isLoggedIn(),
   });
 }
 

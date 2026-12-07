@@ -15,8 +15,6 @@ import {
 } from "@/core/services/queries";
 
 import { useCreateAddress } from "@/core/services/mutations";
-import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
-import toast from "react-hot-toast";
 
 import NeshanMap from "./NeshanMap";
 
@@ -207,9 +205,7 @@ console.log(
     };
 
     try {
-      const res = await createAddressMutation.mutateAsync(payload);
-
-      toast.success(getSuccessMessage(res, "آدرس با موفقیت ثبت شد."));
+      await createAddressMutation.mutateAsync(payload);
 
       onSuccess?.({
         province: selectedProvince,
@@ -224,7 +220,6 @@ console.log(
         "Create address failed:",
         error?.response?.data || error
       );
-      toast.error(getErrorMessage(error, "خطا در ثبت آدرس"));
     }
   };
 

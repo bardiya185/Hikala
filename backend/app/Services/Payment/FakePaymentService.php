@@ -23,7 +23,7 @@ class FakePaymentService
             'success' => true,
             'transaction_id' => $transactionId,
             'payment_url' => url("/api/payment/fake/{$order->id}/{$transactionId}"),
-            'message' => 'کاربر را به آدرس پرداخت هدایت کنید',
+            'message' => 'کاربر به درگاه پرداخت هدایت می‌شود',
         ];
     }
 

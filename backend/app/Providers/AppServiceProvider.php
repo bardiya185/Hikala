@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\User;
 use App\Observers\UserObserver;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,8 +24,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // نام روزها و ماه‌ها در تاریخ‌ها فارسی باشد
-        \Carbon\Carbon::setLocale('fa');
+        // Asset/storage URLs must always use the public domain, even when the
+        // request comes from the Next.js server over loopback.
+        URL::forceRootUrl(config('app.url'));
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
 
         RateLimiter::for('api', function (Request $request) {
           

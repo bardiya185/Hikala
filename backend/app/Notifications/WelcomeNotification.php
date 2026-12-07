@@ -20,8 +20,8 @@ class WelcomeNotification extends Notification
     {
         return [
             'type'    => 'success',
-            'title'   => 'خوش آمدید! 🎉',
-            'message' => 'به فروشگاه ما خوش آمدید. از حضور شما بسیار خوشحالیم!',
+            'title'   => 'Welcome! 🎉',
+            'message' => 'Welcome to our store. We are glad to have you with us!',
             'url'     => '/profile',
         ];
     }

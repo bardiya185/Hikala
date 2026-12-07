@@ -1,25 +1,43 @@
 "use client";
 
-import { FaStar, FaStarHalfAlt, FaRegStar, FaFire } from "react-icons/fa";
-
+import {
+  FaStar,
+  FaStarHalfAlt,
+  FaRegStar,
+  FaFire,
+} from "react-icons/fa";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { BsSortDownAlt } from "react-icons/bs";
-import { useGetCommentProduct } from "@/core/services/queries";
-import { AiOutlineLike, AiTwotoneDislike } from "react-icons/ai";
+import {
+  useGetCommentProduct,
+  useGetUserData,
+} from "@/core/services/queries";
+import {
+  AiOutlineLike,
+  AiTwotoneDislike,
+} from "react-icons/ai";
 import { Trash2, Minus, Plus } from "lucide-react";
 import { RotatingLines } from "react-loader-spinner";
 import { VscCopilotSuccess } from "react-icons/vsc";
 import ProductReviewModal from "../ProductReviewModal";
+import { useRouter } from "next/navigation";
+import { TbBrandSpeedtest } from "react-icons/tb";
+import { IoWarningOutline } from "react-icons/io5";
 
 function ProductOverview({ data }) {
   return (
-    <div className="w-full">
+    <div
+      id="description-section"
+      className="w-full scroll-mt-20"
+    >
       <div className="flex flex-col px-4 sm:px-5">
-        <p className="mt-8 sm:mt-12 text-base font-semibold">Introduction</p>
+        <p className="mt-8 text-base font-semibold text-neutral-900 sm:mt-12 dark:text-neutral-100">
+          Introduction
+        </p>
 
-        <p className="w-full lg:w-9/12 mt-3 text-sm sm:text-base leading-7 text-neutral-700">
-          {data?.description}
+        <p className="mt-3 w-full text-sm leading-7 text-neutral-700 sm:text-base lg:w-9/12 dark:text-neutral-300">
+          {data?.description || "No description available."}
         </p>
       </div>
     </div>
@@ -30,92 +48,118 @@ function ProductSpecifications({ data }) {
   const attr = data?.variants?.[0]?.attributes || [];
 
   return (
-    <div id="specifications-section" className="w-full lg:w-9/12 px-4 sm:px-5">
+    <div
+      id="specifications-section"
+      className="w-full scroll-mt-20 px-4 sm:px-5 lg:w-9/12"
+    >
       <div className="flex flex-col">
-        <p className="mt-8 sm:mt-5 text-base font-semibold">Specifications</p>
+        <p className="mt-8 text-base font-semibold text-neutral-900 sm:mt-5 dark:text-neutral-100">
+          Specifications
+        </p>
 
-        <div className="w-[70px] mt-2 border-2 border-red-500" />
+        <div className="mt-2 w-[70px] border-2 border-red-500" />
 
-        <h1 className="mt-5 text-sm sm:text-base font-semibold">
+        <h2 className="mt-5 text-sm font-semibold text-neutral-900 sm:text-base dark:text-neutral-100">
           General Specifications
-        </h1>
+        </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 mt-4">
-        {/* Names Column */}
-        <div className="flex flex-col">
-          {attr?.map((item) => (
-            <div
-              key={`name-${item?.id}`}
-              className="
-                min-h-[50px]
-                flex
-                items-center
-                text-xs
-                sm:text-sm
-                text-neutral-400
-                sm:pl-8
-                lg:pl-32
-                border-b
-                border-neutral-200
-              "
-            >
-              {item?.attribute_name}
-            </div>
-          ))}
-        </div>
+      {attr.length > 0 ? (
+        <div className="mt-4 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2">
+            <div className="flex flex-col">
+              {attr.map((item, index) => (
+                <div
+                  key={`name-${item?.id ?? index}`}
+                  className="
+                    flex
+                    min-h-[50px]
+                    items-center
+                    border-b
+                    border-neutral-200
+                    bg-neutral-50
+                    px-3
+                    text-xs
+                    text-neutral-500
+                    last:border-b-0
+                    sm:px-5
+                    lg:px-8
+                    sm:text-sm
 
-        {/* Values Column */}
-        <div className="flex flex-col">
-          {attr?.map((item) => (
-            <div key={`value-${item?.id}`}>
-              <div
-                className="
-                  min-h-[50px]
-                  flex
-                  items-center
-                  text-xs
-                  sm:text-sm
-                  text-neutral-800
-                  px-2
-                "
-              >
-                {item?.value}
-              </div>
-
-              <div className="border-b border-neutral-200" />
+                    dark:border-neutral-800
+                    dark:bg-neutral-900
+                    dark:text-neutral-400
+                  "
+                >
+                  {item?.attribute_name}
+                </div>
+              ))}
             </div>
-          ))}
+
+            <div className="flex flex-col">
+              {attr.map((item, index) => (
+                <div
+                  key={`value-${item?.id ?? index}`}
+                  className="
+                    flex
+                    min-h-[50px]
+                    items-center
+                    border-b
+                    border-neutral-200
+                    px-3
+                    text-xs
+                    text-neutral-800
+                    last:border-b-0
+                    sm:px-5
+                    sm:text-sm
+
+                    dark:border-neutral-800
+                    dark:text-neutral-200
+                  "
+                >
+                  {item?.value}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="mt-4 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-5 text-sm text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+          No specifications available.
+        </div>
+      )}
     </div>
   );
 }
 
 function InDepthReview() {
   return (
-    <div id="In-depth-Review-section" className="w-full mt-10">
-      <h1 className="px-4 sm:px-5 text-base sm:text-lg font-semibold">
+    <div
+      id="In-depth-Review-section"
+      className="mt-10 w-full scroll-mt-20"
+    >
+      <h2 className="px-4 text-base font-semibold text-neutral-900 sm:px-5 sm:text-lg dark:text-neutral-100">
         In-depth Review
-      </h1>
+      </h2>
 
-      <div className="w-[70px] mt-2 ml-4 sm:ml-5 border-2 border-red-500" />
+      <div className="ml-4 mt-2 w-[70px] border-2 border-red-500 sm:ml-5" />
 
-      <div className="mt-6 sm:mt-8 px-4 sm:px-5 lg:pl-36">
-        <Image
-          src="/icons/b.webp"
-          width={1200}
-          height={1300}
-          alt="product review"
-          className="
-            w-full
-            lg:w-8/12
-            h-auto
-            max-h-[700px]
-            object-cover
-            rounded-lg
-          "
-        />
+      <div className="mt-6 px-4 sm:mt-8 sm:px-5 lg:pl-10 xl:pl-20">
+        <div className="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <Image
+            src="/icons/b.webp"
+            width={1200}
+            height={1300}
+            alt="Product review"
+            className="
+              h-auto
+              max-h-[700px]
+              w-full
+              max-w-[850px]
+              object-cover
+            "
+          />
+        </div>
       </div>
     </div>
   );
@@ -123,66 +167,138 @@ function InDepthReview() {
 
 function RatingStars({ rating = 0, maxStars = 5 }) {
   return (
-    <div className="flex items-center gap-1 text-amber-400">
+    <div
+      className="flex items-center gap-1"
+      aria-label={`${rating} out of ${maxStars} stars`}
+    >
       {Array.from({ length: maxStars }, (_, index) => {
         const starValue = index + 1;
 
         if (rating >= starValue) {
-          return <FaStar key={index} className="w-4 h-4" />;
+          return (
+            <FaStar
+              key={index}
+              className="h-4 w-4 text-amber-400"
+            />
+          );
         }
 
         if (rating >= starValue - 0.5) {
-          return <FaStarHalfAlt key={index} className="w-4 h-4" />;
+          return (
+            <FaStarHalfAlt
+              key={index}
+              className="h-4 w-4 text-amber-400"
+            />
+          );
         }
 
-        return <FaRegStar key={index} className="w-4 h-4 text-gray-300" />;
+        return (
+          <FaRegStar
+            key={index}
+            className="h-4 w-4 text-neutral-300 dark:text-neutral-700"
+          />
+        );
       })}
 
-      <span className="text-xs font-bold text-gray-600 mr-1">{rating}</span>
+      <span className="mr-1 text-xs font-bold text-neutral-600 dark:text-neutral-300">
+        {rating}
+      </span>
     </div>
   );
 }
 
 function SubmitComment({ id, data }) {
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  
-  return (
-    <div className="px-4 sm:px-5 max-w-[1270px]">
-      <Reviews id={id} />
-      <div
-        className="
-          flex
-          flex-col
-          sm:flex-row
-          sm:items-center
-          gap-4
-          sm:gap-10
-          lg:gap-64
-        "
-      >
-        <p className="font-medium">4 out of 5</p>
+  const [isReviewModalOpen, setIsReviewModalOpen] =
+    useState(false);
 
-        <button
-          type="button"
-          onClick={() => setIsReviewModalOpen(true)}
-          className="
-            w-full
-            sm:w-[320px]
-            h-[41px]
-            border
-            border-red-500
-            rounded-lg
-            mt-5
-            sm:mt-7
-            text-red-600
-            text-center
-            transition-all
-            hover:bg-red-50
-            active:scale-[0.99]
-            "
-        >
-          Submit a comment
-        </button>
+  const {
+    data: userData,
+    isLoading: isUserLoading,
+  } = useGetUserData();
+
+  const router = useRouter();
+
+  const handleSubmitComment = () => {
+    if (isUserLoading) return;
+
+    if (!userData) {
+      router.push(
+        `/auth/login/sendOtp?redirect=${encodeURIComponent(
+          window.location.pathname
+        )}`
+      );
+
+      return;
+    }
+
+    setIsReviewModalOpen(true);
+  };
+
+  return (
+    <div
+      id="reviews-section"
+      className="max-w-[1270px] scroll-mt-20 px-4 sm:px-5"
+    >
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+        {/* Rating */}
+        <div className="w-full lg:sticky lg:top-24 lg:w-[240px] lg:shrink-0">
+          <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+            <p className="text-sm font-medium text-neutral-800 sm:text-base dark:text-neutral-100">
+              5 out of 5
+            </p>
+
+            <div className="mt-2 flex items-center gap-1">
+              <FaStar className="h-5 w-5 text-amber-400" />
+              <FaStar className="h-5 w-5 text-amber-400" />
+              <FaStar className="h-5 w-5 text-amber-400" />
+              <FaStar className="h-5 w-5 text-amber-400" />
+              <FaStar className="h-5 w-5 text-amber-400" />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSubmitComment}
+              disabled={isUserLoading}
+              className="
+                mt-5
+                flex
+                h-[42px]
+                w-full
+                items-center
+                justify-center
+                rounded-lg
+                border
+                border-red-500
+                text-sm
+                font-medium
+                text-red-600
+                transition-all
+                duration-200
+                hover:bg-red-50
+                hover:border-red-600
+                active:scale-[0.99]
+                focus:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-red-500
+                disabled:cursor-not-allowed
+                disabled:opacity-50
+
+                dark:border-red-500
+                dark:text-red-400
+                dark:hover:bg-red-950/40
+              "
+            >
+              {isUserLoading
+                ? "Checking..."
+                : "Submit a comment"}
+            </button>
+          </div>
+        </div>
+
+        {/* Reviews */}
+        <div className="w-full min-w-0">
+          <Reviews id={id} />
+        </div>
       </div>
 
       <ProductReviewModal
@@ -198,101 +314,180 @@ function Reviews({ id }) {
   const { data: comments } = useGetCommentProduct(id);
 
   return (
-    <div className="w-full" id="viewpoint-section">
-      <div className="w-full">
-        {/* Sort buttons */}
-        <div
-          className="
-            flex
-            items-center
-            gap-3
-            sm:gap-4
-            mt-5
-            overflow-x-auto
-            whitespace-nowrap
-            pb-1
-          "
-        >
-          <BsSortDownAlt className="shrink-0" />
+    <div
+      className="w-full"
+      id="viewpoint-section"
+    >
+      {/* Sort */}
+      <div
+        className="
+          mt-5
+          flex
+          items-center
+          gap-3
+          overflow-x-auto
+          whitespace-nowrap
+          pb-2
+          scrollbar-hide
+          sm:gap-5
+        "
+      >
+        <BsSortDownAlt className="h-4 w-4 shrink-0 text-neutral-500 dark:text-neutral-400" />
 
-          <button className="text-xs sm:text-sm shrink-0">Latest</button>
-
-          <button className="text-xs sm:text-sm shrink-0">
-            Customer Reviews
-          </button>
-
-          <button className="text-xs sm:text-sm shrink-0">Most useful</button>
-        </div>
-
-        {/* User info */}
-        <div
-          className="
-            w-full
-            flex
-            flex-col
-            sm:flex-row
-            sm:items-center
-            sm:justify-between
-            gap-2
-            mt-5
-          "
-        >
-          <div className="flex items-center gap-2">
-            <p className="text-sm">Digikala user</p>
-
-            <span
+        {["Latest", "Customer Reviews", "Most useful"].map(
+          (label) => (
+            <button
+              key={label}
+              type="button"
               className="
-                px-2
-                py-1
-                text-[10px]
-                text-center
-                bg-green-400/20
-                text-green-500
-                rounded-md
+                shrink-0
+                text-xs
+                text-neutral-600
+                transition-colors
+                hover:text-neutral-900
+                focus:outline-none
+                focus-visible:text-red-600
+                sm:text-sm
+
+                dark:text-neutral-400
+                dark:hover:text-neutral-100
               "
             >
-              Buyer
-            </span>
-          </div>
+              {label}
+            </button>
+          )
+        )}
+      </div>
 
-          <div className="text-xs text-neutral-400">14 مرداد</div>
+      {/* User Info */}
+      <div
+        className="
+          mt-5
+          flex
+          w-full
+          max-w-[750px]
+          flex-col
+          gap-2
+          sm:flex-row
+          sm:items-center
+          sm:justify-between
+        "
+      >
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+            Digikala user
+          </p>
+
+          <span
+            className="
+              rounded-md
+              bg-green-500/10
+              px-2
+              py-1
+              text-center
+              text-[10px]
+              font-medium
+              text-green-600
+
+              dark:bg-green-500/10
+              dark:text-green-400
+            "
+          >
+            Buyer
+          </span>
+        </div>
+
+        <div className="text-xs text-neutral-400 dark:text-neutral-500">
+          July 14
         </div>
       </div>
 
-      {/* Comment body */}
+      {/* Comment */}
       <div className="w-full max-w-[750px]">
         <p
           className="
-            mt-3
+            mt-4
             text-xs
-            sm:text-[13px]
             leading-6
             text-neutral-700
+            sm:text-[13px]
+
+            dark:text-neutral-300
           "
         >
-          {comments?.data?.body}
-          My phone arrived promptly on the scheduled date. I was quite worried
-          it might have issues—I'd never bought a phone online before—but before
-          opening the box, I checked the serial number on Apple's website. Once
-          I was reassured that it hadn't been previously opened or activated, I
-          unboxed and turned it on. Since it's a dual-SIM model, I verified both
-          the serial number and IMEI against the details shown on the phone
-          itself.
+          {comments?.data?.body || (
+            <>
+              My phone arrived promptly on the scheduled date. I
+              was quite worried it might have issues—I&apos;d never
+              bought a phone online before—but before opening the
+              box, I checked the serial number on Apple&apos;s
+              website. Once I was reassured that it hadn&apos;t been
+              previously opened or activated, I unboxed and turned
+              it on. Since it&apos;s a dual-SIM model, I verified
+              both the serial number and IMEI against the details
+              shown on the phone itself.
+            </>
+          )}
         </p>
       </div>
 
-      {/* Like/Dislike */}
-      <div className="flex items-center gap-3 mt-3">
-        <AiOutlineLike className="w-5 h-5 text-neutral-400" />
+      {/* Like / Dislike */}
+      <div className="mt-4 flex items-center gap-2">
+        <button
+          type="button"
+          aria-label="Like review"
+          className="
+            flex
+            h-9
+            w-9
+            items-center
+            justify-center
+            rounded-full
+            text-neutral-400
+            transition-colors
+            hover:bg-neutral-100
+            hover:text-neutral-700
+            focus:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-red-500
 
-        <AiTwotoneDislike className="w-5 h-5 text-neutral-400" />
+            dark:hover:bg-neutral-800
+            dark:hover:text-neutral-200
+          "
+        >
+          <AiOutlineLike className="h-5 w-5" />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Dislike review"
+          className="
+            flex
+            h-9
+            w-9
+            items-center
+            justify-center
+            rounded-full
+            text-neutral-400
+            transition-colors
+            hover:bg-neutral-100
+            hover:text-neutral-700
+            focus:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-red-500
+
+            dark:hover:bg-neutral-800
+            dark:hover:text-neutral-200
+          "
+        >
+          <AiTwotoneDislike className="h-5 w-5" />
+        </button>
       </div>
     </div>
   );
 }
 
 function SellerCard({
-  data,
   selectedVariant,
   cartItem,
   handleAddToCarts,
@@ -301,180 +496,327 @@ function SellerCard({
   up,
   isPending,
 }) {
+  const stock = Number(selectedVariant?.stock || 0);
+
+  const maxOrderQuantity = Number(
+    selectedVariant?.max_order_quantity || 0
+  );
+
+  const finalPrice = Number(
+    selectedVariant?.final_price || 0
+  );
+
+  const basePrice = Number(
+    selectedVariant?.base_price || 0
+  );
+
+  const discountPercent = Number(
+    selectedVariant?.discount_percent || 0
+  );
+
+  const cartQuantity = Number(cartItem?.quantity || 0);
+
+  const hasDiscount =
+    discountPercent > 0 &&
+    basePrice > 0 &&
+    finalPrice > 0 &&
+    finalPrice < basePrice;
+
+  const isOutOfStock =
+    !selectedVariant || stock <= 0;
+
+  const reachedStockLimit =
+    cartQuantity >= stock;
+
+  const reachedOrderLimit =
+    maxOrderQuantity > 0 &&
+    cartQuantity >= maxOrderQuantity;
+
+  const disableIncrease =
+    up ||
+    !selectedVariant ||
+    isOutOfStock ||
+    reachedStockLimit ||
+    reachedOrderLimit;
+
   return (
     <aside
       className="
         w-full
-        lg:w-[360px]
+        rounded-2xl
+        border
+        border-neutral-200
+        bg-white
+        p-4
+        shadow-sm
+        sm:p-5
+
         lg:sticky
-        lg:top-8
-        lg:pr-5
+        lg:top-24
+
+        dark:border-neutral-800
+        dark:bg-neutral-900
+        dark:shadow-black/20
       "
     >
-      <div
-        className="
-          w-full
-          min-h-[400px]
-          border
-          border-neutral-300
-          rounded-xl
-          bg-white
-          overflow-hidden
-          p-4
-          sm:p-5
-        "
-      >
-        {/* Seller header */}
-        <div className="flex justify-between items-center">
-          <p className="font-medium">Seller</p>
+      {/* Seller Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-semibold text-neutral-900 sm:text-base dark:text-neutral-100">
+            Seller
+          </h3>
 
-          <span className="text-orange-400 text-xs sm:text-sm font-medium">
-            3 other sellers
+          <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+            Official seller
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1 text-xs font-medium text-green-600 dark:text-green-400">
+          <VscCopilotSuccess className="h-4 w-4" />
+          <span>Trusted</span>
+        </div>
+      </div>
+
+      {/* Features */}
+      <div className="mt-4 grid grid-cols-1 gap-3 border-y border-neutral-100 py-4 sm:grid-cols-2 dark:border-neutral-800">
+        <div className="flex items-center gap-2">
+          <TbBrandSpeedtest className="h-5 w-5 shrink-0 text-neutral-600 dark:text-neutral-400" />
+
+          <span className="text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
+            Fast delivery
           </span>
         </div>
 
-        {/* Seller name */}
-        <div className="flex items-center gap-2 mt-5">
-          <Image
-            src="/icons/idigi.jfif"
-            width={22}
-            height={22}
-            alt="icon"
-            className="rounded-lg"
-          />
+        <div className="flex items-center gap-2">
+          <VscCopilotSuccess className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
 
-          <span className="text-sm">Digikala</span>
-        </div>
-
-        {/* Seller performance */}
-        <div className="flex items-center gap-2 mt-3 ml-7">
-          <p className="text-[10px] text-neutral-400">Performance</p>
-
-          <span className="text-sm text-green-600">Excellent</span>
-        </div>
-
-        <div className="w-full mt-4 border-t border-neutral-300" />
-
-        {/* Price */}
-        <div className="flex items-center gap-2 mt-5">
-          <span
-            className="
-              w-[30px]
-              py-1
-              bg-red-600
-              rounded-md
-              text-center
-              text-xs
-              text-white
-            "
-          >
-            3%
-          </span>
-
-          <del className="text-xs text-neutral-400">3.500 $</del>
-        </div>
-
-        <span className="mt-3 inline-block text-lg sm:text-xl font-medium">
-          {selectedVariant?.base_price ?? 0} $
-        </span>
-
-        {/* Stock */}
-        <div className="flex items-center gap-2 mt-3">
-          <FaFire className="w-5 h-5 text-orange-600" />
-
-          <span className="text-xs sm:text-sm text-orange-400 font-medium">
-            Only 1 item left in stock.
+          <span className="text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
+            Product warranty
           </span>
         </div>
+      </div>
 
-        {/* Cart */}
-        {cartItem ? (
-          <div className="mt-5">
-            <div
-              className="
-                flex
-                items-center
-                justify-between
-                w-full
-                h-[42px]
-                px-3
-                bg-red-500
-                rounded-lg
-              "
-            >
-              <button onClick={handleDeacrease} className="text-white">
-                {cartItem.quantity === 1 ? (
-                  <Trash2 size={18} className="text-white" />
-                ) : (
-                  <Minus size={18} className="text-white" />
-                )}
-              </button>
+      {/* Price */}
+      <div className="mt-5">
+        {hasDiscount && (
+          <div className="flex items-center gap-2">
+            <span className="min-w-[38px] rounded-md bg-red-600 px-2 py-1 text-center text-xs font-bold text-white">
+              {discountPercent}%
+            </span>
 
-              {!up ? (
-                <span className="text-sm font-medium text-white">
-                  {cartItem.quantity}
-                </span>
-              ) : (
-                <RotatingLines
-                  visible={true}
-                  height="25"
-                  width="25"
-                  color="white"
-                  strokeWidth="5"
-                  animationDuration="0.75"
-                  ariaLabel="loading"
-                />
-              )}
-
-              <button
-                onClick={handleIncrease}
-                className="text-white disabled:opacity-30"
-              >
-                <Plus size={18} className="text-white" />
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-5">
-            <button
-              onClick={handleAddToCarts}
-              disabled={
-                isPending || !selectedVariant || selectedVariant.stock === 0
-              }
-              className="
-                w-full
-                h-[42px]
-                bg-red-500
-                disabled:opacity-50
-                rounded-lg
-                px-5
-                text-white
-                text-sm
-                transition-colors
-                hover:bg-red-600
-              "
-            >
-              {isPending ? "در حال افزودن..." : "Add to Basket"}
-            </button>
+            <del className="text-xs text-neutral-400 sm:text-sm dark:text-neutral-500">
+              {basePrice.toLocaleString()} $
+            </del>
           </div>
         )}
 
-        {/* Warranty */}
-        <div className="mt-5">
-          <div className="flex items-center text-neutral-400 gap-3">
-            <VscCopilotSuccess className="w-5 h-5 shrink-0" />
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-xl font-bold text-neutral-900 sm:text-2xl dark:text-neutral-100">
+            {finalPrice > 0
+              ? finalPrice.toLocaleString()
+              : "0"}{" "}
+            $
+          </span>
+        </div>
+      </div>
 
-            <span className="text-xs sm:text-sm">
-              Sadrtel 18-month warranty
-            </span>
+      {/* Stock */}
+      {stock > 0 ? (
+        <div className="mt-3 flex items-center gap-2">
+          <FaFire className="h-5 w-5 shrink-0 text-orange-500 dark:text-orange-400" />
+
+          <span className="text-xs font-medium text-orange-500 sm:text-sm dark:text-orange-400">
+            {stock} items left in stock.
+          </span>
+        </div>
+      ) : (
+        <div className="mt-3 flex items-center gap-2">
+          <IoWarningOutline className="h-5 w-5 shrink-0 text-red-500" />
+
+          <span className="text-xs font-medium text-red-500 sm:text-sm dark:text-red-400">
+            Out of stock
+          </span>
+        </div>
+      )}
+
+      {/* Cart Controls */}
+      {cartItem ? (
+        <div className="mt-5">
+          <div className="flex h-12 w-full items-center justify-between rounded-xl border border-neutral-200 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-950">
+            <button
+              type="button"
+              onClick={handleDeacrease}
+              disabled={up}
+              aria-label={
+                cartQuantity === 1
+                  ? "Remove from cart"
+                  : "Decrease quantity"
+              }
+              className="
+                flex
+                h-9
+                w-9
+                items-center
+                justify-center
+                rounded-lg
+                text-neutral-700
+                transition-colors
+                hover:bg-neutral-100
+                disabled:cursor-not-allowed
+                disabled:opacity-50
+                focus:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-red-500
+
+                dark:text-neutral-300
+                dark:hover:bg-neutral-800
+              "
+            >
+              {cartQuantity === 1 ? (
+                <Trash2 className="h-4 w-4" />
+              ) : (
+                <Minus className="h-4 w-4" />
+              )}
+            </button>
+
+            <div className="flex min-w-[50px] items-center justify-center">
+              {up ? (
+                <RotatingLines
+                  visible
+                  height="20"
+                  width="20"
+                  strokeWidth="5"
+                  animationDuration="0.75"
+                  ariaLabel="Loading"
+                />
+              ) : (
+                <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                  {cartQuantity}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleIncrease}
+              disabled={disableIncrease}
+              aria-label="Increase quantity"
+              className="
+                flex
+                h-9
+                w-9
+                items-center
+                justify-center
+                rounded-lg
+                text-neutral-700
+                transition-colors
+                hover:bg-neutral-100
+                disabled:cursor-not-allowed
+                disabled:opacity-40
+                focus:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-red-500
+
+                dark:text-neutral-300
+                dark:hover:bg-neutral-800
+              "
+            >
+              <Plus className="h-4 w-4" />
+            </button>
           </div>
+
+          {(reachedStockLimit || reachedOrderLimit) && (
+            <p className="mt-2 text-center text-xs text-orange-500 dark:text-orange-400">
+              {reachedOrderLimit
+                ? `Maximum ${maxOrderQuantity} items allowed.`
+                : "Maximum available quantity reached."}
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={handleAddToCarts}
+            disabled={
+              isPending ||
+              !selectedVariant ||
+              stock <= 0
+            }
+            className="
+              flex
+              h-12
+              w-full
+              items-center
+              justify-center
+              rounded-xl
+              bg-red-600
+              px-4
+              text-sm
+              font-semibold
+              text-white
+              shadow-sm
+              shadow-red-600/10
+              transition-all
+              hover:bg-red-700
+              active:scale-[0.99]
+              focus:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-red-500
+              focus-visible:ring-offset-2
+              disabled:cursor-not-allowed
+              disabled:bg-neutral-300
+              disabled:text-neutral-500
+
+              dark:bg-red-600
+              dark:hover:bg-red-500
+              dark:focus-visible:ring-offset-neutral-900
+              dark:disabled:bg-neutral-800
+              dark:disabled:text-neutral-500
+            "
+          >
+            {isPending ? (
+              <span className="flex items-center gap-2">
+                <RotatingLines
+                  visible
+                  height="20"
+                  width="20"
+                  strokeWidth="5"
+                  animationDuration="0.75"
+                  ariaLabel="Loading"
+                />
+                <span>Adding...</span>
+              </span>
+            ) : stock <= 0 ? (
+              "Out of Stock"
+            ) : (
+              "Add to Basket"
+            )}
+          </button>
+        </div>
+      )}
+
+      {/* Shipping */}
+      <div className="mt-5 space-y-3 border-t border-neutral-100 pt-4 dark:border-neutral-800">
+        <div className="flex items-center gap-2">
+          <TbBrandSpeedtest className="h-5 w-5 shrink-0 text-neutral-600 dark:text-neutral-400" />
+
+          <span className="text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
+            Fast delivery available
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <VscCopilotSuccess className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
+
+          <span className="text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
+            Safe and secure purchase
+          </span>
         </div>
       </div>
     </aside>
   );
 }
-
-const INITIAL_SPECS_COUNT = 4;
 
 export default function ProductMoreDetails({
   data,
@@ -491,133 +833,163 @@ export default function ProductMoreDetails({
     {
       id: "Introduction",
       label: "Introduction",
+      targetId: "description-section",
     },
     {
       id: "In-depth Review",
       label: "In-depth Review",
-      actionType: "scroll",
       targetId: "In-depth-Review-section",
     },
     {
       id: "specifications",
       label: "Specifications",
-      actionType: "scroll",
       targetId: "specifications-section",
-    },
-    {
-      id: "description",
-      label: "Description",
     },
     {
       id: "reviews",
       label: "Reviews",
-      actionType: "scroll",
       targetId: "reviews-section",
     },
     {
       id: "Viewpoint",
       label: "Viewpoint",
-      actionType: "scroll",
       targetId: "viewpoint-section",
     },
   ];
 
-  const [activeTab, setActiveTab] = useState("Introduction");
-  const [isVisible, setIsVisible] = useState(true);
-  const [showAllSpecs, setShowAllSpecs] = useState(false);
+  const [activeTab, setActiveTab] =
+    useState("Introduction");
+
+  const [showAllSpecs, setShowAllSpecs] =
+    useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const targetElement = document.getElementById("specifications-section");
+      const sections = TABS.map((tab) => ({
+        id: tab.id,
+        element: document.getElementById(tab.targetId),
+      })).filter((item) => item.element);
 
-      if (!targetElement) return;
+      if (!sections.length) return;
 
-      const rect = targetElement.getBoundingClientRect();
+      const currentSection = sections
+        .filter(({ element }) => {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 140;
+        })
+        .sort((a, b) => {
+          const aTop = Math.abs(
+            a.element.getBoundingClientRect().top - 100
+          );
 
-      setIsVisible(rect.top > 0);
+          const bTop = Math.abs(
+            b.element.getBoundingClientRect().top - 100
+          );
+
+          return aTop - bTop;
+        })[0];
+
+      if (currentSection) {
+        setActiveTab(currentSection.id);
+      }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleTabClick = (tab) => {
-    if (tab.actionType === "scroll") {
-      const element = document.getElementById(tab.targetId);
+    const element = document.getElementById(
+      tab.targetId
+    );
 
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
+    if (!element) return;
 
-      setActiveTab(tab.id);
-    } else {
-      setActiveTab(tab.id);
-    }
+    setActiveTab(tab.id);
+
+    element.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
-  const allAttributes = selectedVariant?.attributes || [];
+  const allAttributes =
+    selectedVariant?.attributes || [];
+
   const visibleAttributes = showAllSpecs
     ? allAttributes
-    : allAttributes.slice(0, INITIAL_SPECS_COUNT);
-  const hasMoreSpecs = allAttributes.length > INITIAL_SPECS_COUNT;
+    : allAttributes.slice(0, 4);
+
+  const hasMoreSpecs = allAttributes.length > 4;
 
   return (
-    <div
-      className="
-        w-full
-        max-w-[1440px]
-        mx-auto
-        overflow-x-hidden
-      "
-    >
-      <section className="relative" id="product-section">
-        {/* TABS */}
+    <div className="mx-auto w-full max-w-[1440px]">
+      <section
+        className="relative"
+        id="product-section"
+      >
+        {/* Tabs */}
         <div
-          className={`
+          className="
             sticky
             top-0
-            z-50
-            bg-white
-            border-b
-            border-neutral-300
+            z-40
             flex
+            w-full
             gap-1
-            sm:gap-2
             overflow-x-auto
             whitespace-nowrap
-            transition-all
-            duration-300
+            border-b
+            border-neutral-200
+            bg-white/95
+            backdrop-blur-md
             scrollbar-hide
-            ${
-              isVisible
-                ? "opacity-100 pointer-events-auto"
-                : "opacity-0 pointer-events-none -translate-y-4"
-            }
-          `}
+            sm:gap-2
+
+            dark:border-neutral-800
+            dark:bg-neutral-950/95
+          "
         >
           {TABS.map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => handleTabClick(tab)}
               className={`
                 shrink-0
+                border-b-2
                 px-3
-                sm:px-4
                 py-3
                 text-xs
-                sm:text-sm
                 font-medium
-                border-b-2
-                -mb-px
-                transition-colors
+                transition-all
+                duration-200
+                focus:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-red-500
+                sm:px-4
+                sm:text-sm
+
                 ${
                   activeTab === tab.id
-                    ? "border-red-600 text-neutral-900"
-                    : "border-transparent text-neutral-500 hover:text-neutral-700"
+                    ? `
+                      border-red-600
+                      text-neutral-900
+                      dark:text-neutral-100
+                    `
+                    : `
+                      border-transparent
+                      text-neutral-500
+                      hover:text-neutral-800
+                      dark:text-neutral-500
+                      dark:hover:text-neutral-200
+                    `
                 }
               `}
             >
@@ -626,41 +998,73 @@ export default function ProductMoreDetails({
           ))}
         </div>
 
-        {/* MAIN GRID */}
+        {/* Main Grid */}
         <div
           className="
+            mt-5
             grid
             grid-cols-1
-            lg:grid-cols-[minmax(0,1fr)_360px]
-            gap-6
-            lg:gap-8
             items-start
-            mt-5
+            gap-6
             sm:mt-6
+            lg:grid-cols-[minmax(0,1fr)_360px]
+            lg:gap-8
           "
         >
-          {/* CONTENT */}
+          {/* Content */}
           <div className="min-w-0 w-full">
-            {activeTab === "Introduction" && <ProductOverview data={data} />}
+            <ProductOverview data={data} />
 
             <InDepthReview />
 
             <ProductSpecifications data={data} />
 
+            {hasMoreSpecs && (
+              <div className="mt-4 px-4 sm:px-5 lg:w-9/12">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowAllSpecs((prev) => !prev)
+                  }
+                  className="
+                    text-sm
+                    font-medium
+                    text-red-600
+                    transition-colors
+                    hover:text-red-700
+                    focus:outline-none
+                    focus-visible:underline
+
+                    dark:text-red-400
+                    dark:hover:text-red-300
+                  "
+                >
+                  {showAllSpecs
+                    ? "Show less"
+                    : "Show all specifications"}
+                </button>
+              </div>
+            )}
+
             <div
               className="
                 mx-4
-                sm:mx-5
                 my-8
-                border-t-2
-                border-neutral-300
+                border-t
+                border-neutral-200
+                sm:mx-5
+
+                dark:border-neutral-800
               "
             />
 
-            <SubmitComment productId={data?.id} data={data} />
+            <SubmitComment
+              id={data?.id}
+              data={data}
+            />
           </div>
 
-          {/* SELLER */}
+          {/* Seller */}
           <SellerCard
             data={data}
             selectedVariant={selectedVariant}

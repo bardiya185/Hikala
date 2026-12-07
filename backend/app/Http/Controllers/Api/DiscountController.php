@@ -150,7 +150,7 @@ class DiscountController extends Controller
 
 
         return response()->json([
-            'message' => 'تخفیف با موفقیت ایجاد شد.',
+            'message' => 'تخفیف با موفقیت ساخته شد.',
             'data' => $discount,
         ], 201);
     }

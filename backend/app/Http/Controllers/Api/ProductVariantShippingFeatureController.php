@@ -88,7 +88,7 @@ class ProductVariantShippingFeatureController extends Controller
         );
 
         return response()->json([
-            'message' => 'با موفقیت ایجاد شد.',
+            'message' => 'با موفقیت ساخته شد.',
             'data' => new ShippingFeatureResource($feature),
         ], 201);
     }

@@ -377,10 +377,6 @@ class OrderController extends Controller
                 $request->get('reason')
             );
             
-            if ($request->reason) {
-                $order->update(['cancel_reason' => $request->reason]);
-            }
-
             $order->load(['items', 'statusHistory']);
             
             return response()->json([
@@ -388,6 +384,9 @@ class OrderController extends Controller
                 'message' => 'سفارش با موفقیت لغو شد',
                 'data' => new OrderResource($order),
             ]);
+        if ($request->reason) {
+            $order->update(['cancel_reason' => $request->reason]);
+        }
             
         } catch (\Exception $e) {
             return response()->json([
@@ -483,7 +482,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'درخواست استرداد با موفقیت ثبت شد',
+                'message' => 'درخواست بازگشت وجه با موفقیت ثبت شد',
                 'data' => new OrderResource($order),
             ]);
             
@@ -509,8 +508,8 @@ class OrderController extends Controller
             )
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Payment successful'),
-            new OA\Response(response: 422, description: 'Order already paid or invalid'),
+            new OA\Response(response: 200, description: 'پرداخت با موفقیت انجام شد'),
+            new OA\Response(response: 422, description: 'این سفارش قبلاً پرداخت شده است or invalid'),
         ]
     )]
     public function pay(Request $request, Order $order)
@@ -532,9 +531,10 @@ class OrderController extends Controller
             if (in_array($order->status, [OrderStatus::CANCELED, OrderStatus::REFUNDED])) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'امکان پرداخت سفارش لغو شده یا بازگشت‌داده‌شده وجود ندارد',
+                    'message' => 'امکان پرداخت سفارش لغو‌شده یا بازگشت‌داده‌شده وجود ندارد',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
+            // 🛡️ جلوگیری از پرداخت تکراری (دابل‌کلیک): قفل سفارش داخل تراکنش
             $result = DB::transaction(function () use ($order, $user) {
                 $order = Order::where('id', $order->id)->lockForUpdate()->first();
                 if ($order->payment_status === PaymentStatus::PAID) {
@@ -563,6 +563,7 @@ class OrderController extends Controller
                     'message' => 'این سفارش قبلاً پرداخت شده است',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
+            
             $order->refresh()->load(['items', 'statusHistory']);
             
             return response()->json([
@@ -617,7 +618,7 @@ class OrderController extends Controller
         if ($newStatus === 'shipped') {
             $updateData['shipped_at'] = now();
             if ($request->filled('transaction_id')) {
-                $updateData['transaction_id'] = $request->transaction_id;
+                $updateData['transaction_id'] = $request->tracking_code;
             }
         } elseif ($newStatus === 'delivered') {
             $updateData['delivered_at'] = now();
@@ -630,13 +631,13 @@ class OrderController extends Controller
 
         $order->statusHistory()->create([
             'to_status'  => $newStatus,
-            'note'       => $request->note ?? "وضعیت به «{$newStatus}» تغییر کرد",
+            'note'       => $request->note ?? "Status changed to {$newStatus}",
             'changed_by' => $request->user()->id,
         ]);
 
         return response()->json([
             'success' => true,
-            'message' => "وضعیت سفارش به «{$newStatus}» با موفقیت به‌روزرسانی شد.",
+            'message' => "Order status updated to {$newStatus} successfully.",
             'data'    => new OrderResource($order->fresh(['statusHistory', 'items', 'address']))
         ]);
     }

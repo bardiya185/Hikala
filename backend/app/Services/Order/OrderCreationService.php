@@ -82,6 +82,21 @@ class OrderCreationService
         }
     }
 
+    private function validateStock(Cart $cart): void
+    {
+        foreach ($cart->items as $item) {
+            if ($item->variant->stock < $item->quantity) {
+                throw new \Exception(
+                    "موجودی کافی برای «{$item->variant->product->title}» نیست. " .
+                    "موجودی فعلی: {$item->variant->stock}"
+                );
+            }
+        }
+    }
+
+    /**
+     * 🛡️ جلوگیری از فروش نمدار (Race Condition): واریانت‌ها با قفل داخل تراکنش
+     */
     private function lockAndValidateStock(Cart $cart): void
     {
         $variantIds = $cart->items->pluck('product_variant_id')->filter()->unique()->values()->all();
@@ -184,19 +199,27 @@ class OrderCreationService
     {
         foreach ($cart->items as $item) {
             if ($item->discount_id) {
-                $this->discountUsageService->consume(
-                    $item->discount,
-                    $user,
-                    $item->quantity
-                );
+                try {
+                    $this->discountUsageService->consume(
+                        $item->discount,
+                        $user,
+                        $item->quantity
+                    );
+                } catch (\Exception $e) {
+                    \Log::warning("Discount consume failed: " . $e->getMessage());
+                }
             }
         }
         if ($cart->coupon) {
-            $this->couponUsageService->consume(
-                $cart->coupon,
-                $user,
-                1
-            );
+            try {
+                $this->couponUsageService->consume(
+                    $cart->coupon,
+                    $user,
+                    1
+                );
+            } catch (\Exception $e) {
+                \Log::warning("Coupon consume failed: " . $e->getMessage());
+            }
         }
     }
 }

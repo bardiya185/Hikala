@@ -22,10 +22,10 @@ class AddToCartRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'product_variant_id.required' => 'تنوع محصول الزامی است',
-            'product_variant_id.exists' => 'تنوع محصول یافت نشد',
+            'product_variant_id.required' => 'انتخاب نوع محصول الزامی است',
+            'product_variant_id.exists' => 'نوع محصول پیدا نشد',
             'quantity.min' => 'تعداد باید حداقل ۱ باشد',
-            'quantity.max' => 'حداکثر ۱۰۰ قلم مجاز است',
+            'quantity.max' => 'حداکثر ۱۰۰ عدد مجاز است',
         ];
     }
 }

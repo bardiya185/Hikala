@@ -310,7 +310,7 @@ class ProductImageController extends Controller
             if (!in_array($id, $imageIds)) {
                 return response()->json([
                     'success' => false,
-                    'message' => "تصویر با شناسه {$id} متعلق به این محصول نیست"
+                    'message' => "Image ID {$id} does not belong to this product"
                 ], 422);
             }
         }
@@ -319,7 +319,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'ترتیب تصاویر با موفقیت به‌روزرسانی شد.'
+            'message' => 'ترتیب تصاویر با موفقیت تغییر کرد.'
         ]);
     }
 }

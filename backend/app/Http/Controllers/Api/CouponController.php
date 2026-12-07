@@ -62,11 +62,11 @@ class CouponController extends Controller
         responses: [
             new OA\Response(
                 response: 200,
-                description: 'Coupon is valid',
+                description: 'کوپن معتبر است',
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'success', type: 'boolean', example: true),
-                        new OA\Property(property: 'message', type: 'string', example: 'Coupon is valid'),
+                        new OA\Property(property: 'message', type: 'string', example: 'کوپن معتبر است'),
                         new OA\Property(property: 'data', ref: '#/components/schemas/Coupon'),
                     ]
                 )
@@ -89,7 +89,7 @@ class CouponController extends Controller
             if (!$coupon) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'کوپن یافت نشد',
+                    'message' => 'کوپن پیدا نشد',
                 ], Response::HTTP_NOT_FOUND);
             }
             $coupon->load('discount');

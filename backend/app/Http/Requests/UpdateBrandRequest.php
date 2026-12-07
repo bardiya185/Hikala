@@ -39,10 +39,10 @@ class UpdateBrandRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'نام برند الزامی است',
-            'name.unique' => 'این نام برند قبلاً ثبت شده است',
-            'slug.required' => 'اسلاگ برند الزامی است',
-            'slug.unique' => 'این اسلاگ قبلاً ثبت شده است',
+            'name.required' => 'نام برند الزامی است.',
+            'name.unique' => 'این نام برند قبلاً استفاده شده است.',
+            'slug.required' => 'اسلاگ برند الزامی است.',
+            'slug.unique' => 'این اسلاگ قبلاً استفاده شده است.',
         ];
     }
 }
