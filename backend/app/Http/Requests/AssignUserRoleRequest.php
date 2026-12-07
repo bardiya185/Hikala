@@ -25,8 +25,8 @@ class AssignUserRoleRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'role.required' => 'نام نقش الزامی است.',
-            'role.exists' => 'نقش مشخص‌شده وجود ندارد.',
+            'role.required' => 'Role name is required.',
+            'role.exists' => 'The specified role does not exist.',
         ];
     }
 }

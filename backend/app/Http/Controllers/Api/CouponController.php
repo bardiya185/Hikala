@@ -89,7 +89,7 @@ class CouponController extends Controller
             if (!$coupon) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'کوپن یافت نشد',
+                    'message' => 'Coupon not found',
                 ], Response::HTTP_NOT_FOUND);
             }
             $coupon->load('discount');
@@ -100,7 +100,7 @@ class CouponController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'کوپن معتبر است',
+                'message' => 'Coupon is valid',
                 'data' => new CouponResource($coupon),
             ]);
 
@@ -279,7 +279,7 @@ class CouponController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'کوپن با موفقیت حذف شد',
+            'message' => 'Coupon deleted successfully',
         ]);
     }
 }

@@ -41,7 +41,7 @@ class OrderService
         ])->findOrFail($orderId);
         
         if ($order->user_id !== $user->id) {
-            throw new \Exception('به این سفارش دسترسی ندارید');
+            throw new \Exception('You do not have access to this order');
         }
         
         return $order;
@@ -53,10 +53,10 @@ class OrderService
     public function cancelOrder(Order $order, User $user, ?string $reason = null): Order
     {
         if ($order->user_id !== $user->id) {
-            throw new \Exception('به این سفارش دسترسی ندارید');
+            throw new \Exception('You do not have access to this order');
         }
         if (!$order->canBeCanceled()) {
-            throw new \Exception('این سفارش قابل لغو نیست');
+            throw new \Exception('This order cannot be canceled');
         }
         
         return DB::transaction(function () use ($order, $user, $reason) {
@@ -69,7 +69,7 @@ class OrderService
                 $order,
                 OrderStatus::CANCELED,
                 $user,
-                $reason ?? 'توسط کاربر لغو شد'
+                $reason ?? 'Canceled by user'
             );
         });
     }
@@ -80,18 +80,18 @@ class OrderService
     public function requestRefund(Order $order, User $user, string $reason): Order
     {
         if ($order->user_id !== $user->id) {
-            throw new \Exception('به این سفارش دسترسی ندارید');
+            throw new \Exception('You do not have access to this order');
         }
         
         if (!$order->canBeRefunded()) {
-            throw new \Exception('این سفارش قابل استرداد نیست');
+            throw new \Exception('This order cannot be refunded');
         }
         
         return $this->statusService->changeStatus(
             $order,
             OrderStatus::REFUNDED,
             $user,
-            "درخواست استرداد: {$reason}"
+            "Refund requested: {$reason}"
         );
     }
 }

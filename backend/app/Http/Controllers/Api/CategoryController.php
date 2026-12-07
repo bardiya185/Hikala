@@ -456,7 +456,7 @@ class CategoryController extends Controller
         $category->delete();
 
         return response()->json([
-            'message' => 'دسته‌بندی با موفقیت حذف شد'
+            'message' => 'Category deleted successfully'
         ]);
     }
 

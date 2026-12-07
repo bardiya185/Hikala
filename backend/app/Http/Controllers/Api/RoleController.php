@@ -148,7 +148,7 @@ class RoleController extends Controller
         if (in_array($role->name, self::PROTECTED_ROLES, true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'نقش‌های اصلی سیستم قابل ویرایش نیستند.',
+                'message' => 'Core system roles cannot be modified.',
             ], 403);
         }
 
@@ -186,14 +186,14 @@ class RoleController extends Controller
         if (in_array($role->name, self::PROTECTED_ROLES, true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'نقش‌های اصلی سیستم قابل حذف نیستند.',
+                'message' => 'Core system roles cannot be deleted.',
             ], 400);
         }
 
         if ($role->users()->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'حذف این نقش ممکن نیست. در حال حاضر به یک یا چند کاربر اختصاص داده شده است.',
+                'message' => 'Cannot delete role. It is currently assigned to one or more users.',
             ], 400);
         }
 

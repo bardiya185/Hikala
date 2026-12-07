@@ -181,7 +181,7 @@ class ProductImageController extends Controller
         if ($image->product_id !== $product->id) {
             return response()->json([
                 'success' => false,
-                'message' => 'این تصویر متعلق به این محصول نیست'
+                'message' => 'Image does not belong to this product'
             ], 404);
         }
 
@@ -189,7 +189,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'تصویر با موفقیت حذف شد.'
+            'message' => 'Image deleted successfully.'
         ]);
     }
     #[OA\Put(
@@ -236,7 +236,7 @@ class ProductImageController extends Controller
         if ($image->product_id !== $product->id) {
             return response()->json([
                 'success' => false,
-                'message' => 'این تصویر متعلق به این محصول نیست'
+                'message' => 'Image does not belong to this product'
             ], 404);
         }
 
@@ -245,7 +245,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'تصویر اصلی با موفقیت تنظیم شد.',
+            'message' => 'Main image set successfully.',
             'data' => new ProductImageResource($image)
         ]);
     }
@@ -310,7 +310,7 @@ class ProductImageController extends Controller
             if (!in_array($id, $imageIds)) {
                 return response()->json([
                     'success' => false,
-                    'message' => "تصویر با شناسه {$id} متعلق به این محصول نیست"
+                    'message' => "Image ID {$id} does not belong to this product"
                 ], 422);
             }
         }
@@ -319,7 +319,7 @@ class ProductImageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'ترتیب تصاویر با موفقیت به‌روزرسانی شد.'
+            'message' => 'Images reordered successfully.'
         ]);
     }
 }

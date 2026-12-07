@@ -14,9 +14,9 @@ enum PaymentMethod: string
     public function label(): string
     {
         return match($this) {
-            self::ONLINE           => 'پرداخت آنلاین',
-            self::CASH_ON_DELIVERY => 'پرداخت در محل',
-            self::WALLET           => 'کیف پول',
+            self::ONLINE           => 'Online Payment',
+            self::CASH_ON_DELIVERY => 'Cash on Delivery',
+            self::WALLET           => 'Wallet',
         };
     }
 

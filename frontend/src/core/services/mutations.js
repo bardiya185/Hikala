@@ -5,10 +5,8 @@ import {
 } from "@tanstack/react-query";
 import { removeCookie, setCookie } from "../utils/cookie";
 import api from "../config/api";
-import { data } from "autoprefixer";
 import  toast  from "react-hot-toast";
 import { getGuestSessionId, clearGuestSessionId } from "../utils/gustSession";
-import { getSuccessMessage, getErrorMessage } from "../utils/apiMessage";
 
 
 export const useSendOtp = () => {
@@ -24,7 +22,7 @@ export const useCheckOtp = () => {
 
     if (!res?.data?.access_token) {
       throw new Error(
-        res?.data?.message || "ورود ناموفق بود."
+        res?.data?.message
       );
     }
 
@@ -72,7 +70,7 @@ export const useLogOut = () => {
       return response.data;
     },
 
-    onSuccess: (data) => {
+    onSuccess: () => {
 
       removeCookie("access_token");
       removeCookie("refresh_token");
@@ -81,7 +79,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.success(getSuccessMessage(data, "با موفقیت خارج شدید."));
+      toast.success("Logged out successfully");
 
   
       if (typeof window !== "undefined") {
@@ -99,7 +97,7 @@ export const useLogOut = () => {
 
       queryClient.clear();
 
-      toast.error(getErrorMessage(error, "خطا در خروج از حساب کاربری"));
+      toast.error(error?.response?.data?.message || "Logout failed");
 
       if (typeof window !== "undefined") {
         window.location.href = "/";
@@ -110,24 +108,30 @@ export const useLogOut = () => {
 export const useAddProductsBasket = () => {
   const queryClient = useQueryClient();
 
-  const mutationFn = (data) => {
+  const mutationFn = async (data) => {
     const sessionId = getGuestSessionId();
-    console.log("sseeion id",sessionId)
 
-    return api.post(
-      "/api/cart/items",
-      data,
-      {
-        headers: {
-          "X-Session-Id": sessionId
-        },
-      }
-    );
+    console.log("ADD TO CART SESSION:", sessionId);
+
+    if (!sessionId) {
+      throw new Error("Guest session ID is missing");
+    }
+
+    return api.post("/api/cart/items", data, {
+      headers: {
+        "X-Session-Id": sessionId,
+      },
+    });
   };
 
-  const onSuccess = () => {
-    queryClient.invalidateQueries({
+  const onSuccess = async () => {
+    await queryClient.invalidateQueries({
       queryKey: ["cart"],
+    });
+
+    await queryClient.refetchQueries({
+      queryKey: ["cart"],
+      type: "active",
     });
   };
 
@@ -140,8 +144,14 @@ export const useAddProductsBasket = () => {
 export const useUpdateCartItem = () => {
   const queryClient = useQueryClient();
 
-  const mutationFn = ({ itemId, quantity }) => {
+  const mutationFn = async ({ itemId, quantity }) => {
     const sessionId = getGuestSessionId();
+
+    console.log("UPDATE CART SESSION:", sessionId);
+
+    if (!sessionId) {
+      throw new Error("Guest session ID is missing");
+    }
 
     return api.put(
       `/api/cart/items/${itemId}`,
@@ -156,47 +166,57 @@ export const useUpdateCartItem = () => {
     );
   };
 
-  const onSuccess = () => {
-    queryClient.invalidateQueries({
+  const onSuccess = async () => {
+    await queryClient.invalidateQueries({
       queryKey: ["cart"],
-      refetchType: "active",
     });
-  };
 
-  const onError = (error) => {
-    toast.error(getErrorMessage(error, "خطا در به‌روزرسانی سبد خرید"));
+    await queryClient.refetchQueries({
+      queryKey: ["cart"],
+      type: "active",
+    });
   };
 
   return useMutation({
     mutationFn,
     onSuccess,
-    onError,
   });
 };
 
 export const useRemoveCartItem = () => {
   const queryClient = useQueryClient();
 
-  const mutationFn = (cartItemId) => {
+  const mutationFn = async (cartItemId) => {
     const sessionId = getGuestSessionId();
-    return api.delete(`/api/cart/items/${cartItemId}`,{
-      headers:{
+
+    console.log("REMOVE CART SESSION:", sessionId);
+
+    if (!sessionId) {
+      throw new Error("Guest session ID is missing");
+    }
+
+    return api.delete(`/api/cart/items/${cartItemId}`, {
+      headers: {
         "X-Session-Id": sessionId,
-      }
-     
+      },
     });
   };
 
-  const onSuccess = (res) => {
-    toast.success(getSuccessMessage(res, "از سبد خرید حذف شد"));
-    queryClient.invalidateQueries({ queryKey: ["cart"] });
+  const onSuccess = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: ["cart"],
+    });
+
+    await queryClient.refetchQueries({
+      queryKey: ["cart"],
+      type: "active",
+    });
   };
 
-  const onError = (error) => {
-    toast.error(getErrorMessage(error, "خطا در حذف از سبد خرید"));
-  };
-
-  return useMutation({ mutationFn, onSuccess, onError });
+  return useMutation({
+    mutationFn,
+    onSuccess,
+  });
 };
 
 
@@ -284,12 +304,12 @@ export function useCancelOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success(getSuccessMessage(data, "سفارش با موفقیت لغو شد"));
+      toast.success("Order cancelled successfully");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "خطا در لغو سفارش"));
+      toast.error(error?.response?.data?.message || "Failed to cancel order");
     },
   });
 }
@@ -310,12 +330,12 @@ export function useRequestRefund() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success(getSuccessMessage(data, "درخواست استرداد با موفقیت ثبت شد"));
+      toast.success("Refund request submitted successfully");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables.orderId] });
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "خطا در ثبت درخواست استرداد"));
+      toast.error(error?.response?.data?.message || "Failed to submit refund request");
     },
   });
 }
@@ -333,12 +353,97 @@ export function usePayOrder() {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      toast.success(getSuccessMessage(data, "پرداخت با موفقیت انجام شد"));
+      toast.success("Payment successful!");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["order", variables] });
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "خطا در پرداخت سفارش"));
+      toast.error(error?.response?.data?.message || "Payment failed");
+    },
+  });
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+
+export function useMarkNotificationRead() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (notificationId) => {
+      const response = await api.put(`/api/notifications/${notificationId}/read`);
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    },
+    onError: (error) => {
+      toast.error(
+        error?.response?.data?.message || "Failed to mark the notification as read"
+      );
+    },
+  });
+}
+
+export function useDeleteNotification() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (notificationId) => {
+      const response = await api.delete(`/api/notifications/${notificationId}`);
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    },
+    onError: (error) => {
+      toast.error(
+        error?.response?.data?.message || "Failed to delete the notification"
+      );
+    },
+  });
+}
+
+// ============================================================
+// UPDATE PROFILE (PATCH /api/user)
+// ============================================================
+
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (payload) => {
+      const response = await api.patch("/api/user", payload);
+      return response.data;
+    },
+    onSuccess: (data) => {
+      // Keep the cached user in sync without waiting for the refetch.
+      // Cache shape is the axios response: { data: { data: <user> } }.
+      queryClient.setQueryData(["user-data"], (previous) => {
+        const body = previous?.data;
+
+        if (!body || typeof body !== "object") return previous;
+
+        return {
+          ...previous,
+          data: {
+            ...body,
+            data: { ...body.data, ...(data?.data ?? {}) },
+          },
+        };
+      });
+
+      queryClient.invalidateQueries({ queryKey: ["user-data"] });
+
+      toast.success("Your account details were updated successfully");
+    },
+    onError: (error) => {
+      const message =
+        error?.response?.data?.message ||
+        "Could not save your details, please try again";
+
+      toast.error(message);
     },
   });
 }

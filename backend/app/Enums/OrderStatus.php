@@ -28,13 +28,13 @@ enum OrderStatus: string
     public function label(): string
     {
         return match($this) {
-            self::PENDING    => 'در انتظار پرداخت',
-            self::PAID       => 'پرداخت‌شده',
-            self::PROCESSING => 'در حال پردازش',
-            self::SHIPPED    => 'ارسال‌شده',
-            self::DELIVERED  => 'تحویل‌شده',
-            self::CANCELED   => 'لغوشده',
-            self::REFUNDED   => 'استردادشده',
+            self::PENDING    => 'Pending Payment',
+            self::PAID       => 'Paid',
+            self::PROCESSING => 'Processing',
+            self::SHIPPED    => 'Shipped',
+            self::DELIVERED  => 'Delivered',
+            self::CANCELED   => 'Canceled',
+            self::REFUNDED   => 'Refunded',
         };
     }
 
@@ -44,13 +44,13 @@ enum OrderStatus: string
     public function description(): string
     {
         return match($this) {
-            self::PENDING    => 'در انتظار تأیید پرداخت',
-            self::PAID       => 'پرداخت دریافت شد، در انتظار پردازش',
-            self::PROCESSING => 'سفارش در حال آماده‌سازی است',
-            self::SHIPPED    => 'سفارش در راه است',
-            self::DELIVERED  => 'سفارش با موفقیت تحویل داده شد',
-            self::CANCELED   => 'سفارش لغو شد',
-            self::REFUNDED   => 'سفارش استرداد شد',
+            self::PENDING    => 'Waiting for payment confirmation',
+            self::PAID       => 'Payment received, awaiting processing',
+            self::PROCESSING => 'Order is being prepared',
+            self::SHIPPED    => 'Order is on the way',
+            self::DELIVERED  => 'Order delivered successfully',
+            self::CANCELED   => 'Order was canceled',
+            self::REFUNDED   => 'Order was refunded',
         };
     }
 

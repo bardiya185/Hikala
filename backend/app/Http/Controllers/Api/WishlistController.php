@@ -120,7 +120,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'محصول به علاقه‌مندی‌ها اضافه شد.',
+            'message' => 'Product added to wishlist.',
             'in_wishlist' => true,
             'count' => $this->wishlistService->getCount($user),
         ]);
@@ -165,7 +165,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'محصول از علاقه‌مندی‌ها حذف شد.',
+            'message' => 'Product removed from wishlist.',
             'in_wishlist' => false,
             'count' => $this->wishlistService->getCount($user),
         ]);
@@ -284,7 +284,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'علاقه‌مندی‌ها با موفقیت خالی شدند.',
+            'message' => 'Wishlist cleared successfully.',
             'deleted_count' => $deletedCount,
         ]);
     }

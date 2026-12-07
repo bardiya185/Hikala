@@ -64,19 +64,21 @@ class Banner extends Model
         }
         if ($this->linkable) {
             return match ($this->linkable_type) {
-                \App\Models\Product::class => "/product/{$this->linkable->id}",
+                \App\Models\Product::class => "/products/{$this->linkable->id}",
                 \App\Models\Category::class => $this->linkable->slug 
-                    ? "/search/{$this->linkable->slug}?category_id={$this->linkable->id}" 
-                    : "/search/all?category_id={$this->linkable->id}",
-                \App\Models\Brand::class => "/search/all?brands={$this->linkable->id}",
+                    ? "/category/{$this->linkable->slug}" 
+                    : "/products?category_id={$this->linkable->id}",
+                \App\Models\Brand::class => $this->linkable->slug 
+                    ? "/brand/{$this->linkable->slug}" 
+                    : "/products?brand_id={$this->linkable->id}",
                 default => null,
             };
         }
         if ($this->linkable_type && $this->linkable_id) {
             return match ($this->linkable_type) {
-                \App\Models\Product::class => "/product/{$this->linkable_id}",
-                \App\Models\Category::class => "/search/all?category_id={$this->linkable_id}",
-                \App\Models\Brand::class => "/search/all?brands={$this->linkable_id}",
+                \App\Models\Product::class => "/products/{$this->linkable_id}",
+                \App\Models\Category::class => "/products?category_id={$this->linkable_id}",
+                \App\Models\Brand::class => "/products?brand_id={$this->linkable_id}",
                 default => null,
             };
         }
@@ -85,13 +87,13 @@ class Banner extends Model
     }
     public function getImageUrlAttribute(): string
     {
-        return storage_url($this->image);
+        return asset('storage/' . $this->image);
     }
 
     public function getMobileImageUrlAttribute(): ?string
     {
         return $this->mobile_image
-            ? storage_url($this->mobile_image)
+            ? asset('storage/' . $this->mobile_image)
             : $this->image_url;
     }
 }

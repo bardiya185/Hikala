@@ -147,7 +147,7 @@ class UserRoleController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نقش اصلی با موفقیت به‌روزرسانی شد.',
+            'message' => 'Primary role updated successfully.',
             'data' => [
                 'user_id' => $updatedUser->id,
                 'roles' => $updatedUser->getRoleNames()->values(),
@@ -217,7 +217,7 @@ class UserRoleController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نقش با موفقیت اضافه شد.',
+            'message' => 'Role attached successfully.',
             'data' => [
                 'user_id' => $updatedUser->id,
                 'roles' => $updatedUser->getRoleNames()->values(),
@@ -283,7 +283,7 @@ class UserRoleController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نقش با موفقیت حذف شد.',
+            'message' => 'Role removed successfully.',
             'data' => [
                 'user_id' => $updatedUser->id,
                 'roles' => $updatedUser->getRoleNames()->values(),

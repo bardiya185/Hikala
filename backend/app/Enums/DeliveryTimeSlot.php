@@ -13,10 +13,10 @@ enum DeliveryTimeSlot: string
     public function label(): string
     {
         return match($this) {
-            self::MORNING   => 'صبح',
-            self::AFTERNOON => 'بعدازظهر',
-            self::EVENING   => 'عصر',
-            self::ANYTIME   => 'هر زمان',
+            self::MORNING   => 'Morning',
+            self::AFTERNOON => 'Afternoon',
+            self::EVENING   => 'Evening',
+            self::ANYTIME   => 'Anytime',
         };
     }
 

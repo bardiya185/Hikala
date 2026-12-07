@@ -15,10 +15,10 @@ enum PaymentStatus: string
     public function label(): string
     {
         return match($this) {
-            self::PENDING  => 'در انتظار',
-            self::PAID     => 'پرداخت‌شده',
-            self::FAILED   => 'ناموفق',
-            self::REFUNDED => 'استردادشده',
+            self::PENDING  => 'Pending',
+            self::PAID     => 'Paid',
+            self::FAILED   => 'Failed',
+            self::REFUNDED => 'Refunded',
         };
     }
 

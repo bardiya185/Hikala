@@ -73,8 +73,8 @@ class ShippingCalculator
             'is_eligible' => $isEligible,
             'amount_needed' => $amountNeeded,
             'message' => $isEligible 
-                ? '🎉 ارسال رایگان برای شما فعال شد!' 
-                : "💡 برای ارسال رایگان {$amountNeeded} تومان دیگر اضافه کنید!",
+                ? '🎉 You qualify for FREE shipping!' 
+                : "💡 Add \${$amountNeeded} more for FREE shipping!",
         ];
     }
 }

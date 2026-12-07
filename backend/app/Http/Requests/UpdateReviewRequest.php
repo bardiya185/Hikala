@@ -26,10 +26,10 @@ class UpdateReviewRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.min' => 'متن نظر باید حداقل ۱۰ کاراکتر باشد.',
-            'body.max' => 'متن نظر نباید بیشتر از ۲۰۰۰ کاراکتر باشد.',
-            'rating.min' => 'امتیاز باید بین ۱ تا ۵ باشد.',
-            'rating.max' => 'امتیاز باید بین ۱ تا ۵ باشد.',
+            'body.min' => 'Review text must be at least 10 characters.',
+            'body.max' => 'Review text may not be greater than 2000 characters.',
+            'rating.min' => 'Rating must be between 1 and 5.',
+            'rating.max' => 'Rating must be between 1 and 5.',
         ];
     }
 }

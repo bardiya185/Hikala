@@ -276,11 +276,9 @@ class AddressController extends Controller
         $data = $request->validated();
         $data['user_id'] = auth()->id();
 
-        return (new AddressResource(
+        return new AddressResource(
             $this->service->create($data)
-        ))->additional([
-            'message' => 'آدرس با موفقیت ثبت شد.',
-        ]);
+        );
     }
 
     #[OA\Get(
@@ -519,14 +517,12 @@ class AddressController extends Controller
         Address $address
     ) {
         $this->authorize('update', $address);
-        return (new AddressResource(
+        return new AddressResource(
             $this->service->update(
                 $address,
                 $request->validated()
             )
-        ))->additional([
-            'message' => 'آدرس با موفقیت به‌روزرسانی شد.',
-        ]);
+        );
     }
 
     #[OA\Delete(
@@ -576,7 +572,7 @@ class AddressController extends Controller
         $this->service->delete($address);
 
         return response()->json([
-            'message' => 'آدرس با موفقیت حذف شد.'
+            'message' => 'Address deleted successfully.'
         ]);
     }
 }

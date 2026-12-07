@@ -7,6 +7,7 @@ use App\Services\Auth\AuthService;
 use App\Http\Requests\SendOtpRequest;
 use App\Http\Requests\CheckOtpRequest;
 use App\Http\Requests\RefreshTokenRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use App\Models\RefreshToken;
 use App\Http\Resources\UserResource;
@@ -63,30 +64,23 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'لطفاً ۲ دقیقه صبر کنید و دوباره تلاش کنید.',
+                'message' => 'Please wait 2 minutes before requesting again.',
             ], Response::HTTP_TOO_MANY_REQUESTS);
         }
         
         // Create OTP
         $otpData = $this->authService->createOtp($mobile);
         
-        $logContext = [
+        Log::info('OTP sent successfully', [
             'mobile' => substr($mobile, 0, 4) . '*****',
-        ];
-        if (app()->environment('local', 'testing')) {
-            $logContext['code'] = $otpData['otp'] ?? null;
-        }
-        Log::info('OTP sent successfully', $logContext);
+            'code' => $otpData['otp'] ?? null, // 🛑 Beta - Remove in production
+        ]);
 
-        $response = [
+        return response()->json([
             'success' => true,
-            'message' => 'کد تأیید با موفقیت ارسال شد.',
-        ];
-        if (app()->environment('local', 'testing')) {
-            $response['code'] = $otpData['otp'];
-        }
-
-        return response()->json($response);
+            'message' => 'Verification code sent successfully.',
+            'code' => config('app.debug') ? $otpData['otp'] : null,
+        ]);
     }
 
     /**
@@ -128,7 +122,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'کد واردشده نادرست است یا منقضی شده است.',
+                'message' => 'The code entered is incorrect or has expired',
             ], Response::HTTP_UNAUTHORIZED);
         }
 
@@ -171,7 +165,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'ورود با موفقیت انجام شد.',
+            'message' => 'Login successful.',
             'access_token' => $responseData['access_token'],
             'refresh_token' => $responseData['refresh_token'],
             'user' => $responseData['user'],
@@ -210,7 +204,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'توکن رفرش یافت نشد.',
+                'message' => 'Refresh token not found.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -228,7 +222,7 @@ class AuthController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => 'نشست شما منقضی شده یا نامعتبر است. لطفاً دوباره وارد شوید.',
+                'message' => 'Your session has expired or is invalid. Please login again.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -237,7 +231,7 @@ class AuthController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'کاربر یافت نشد.',
+                'message' => 'User not found.',
             ], Response::HTTP_NOT_FOUND);
         }
         
@@ -253,7 +247,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'توکن دسترسی با موفقیت به‌روزرسانی شد.',
+            'message' => 'Access token refreshed successfully.',
             'access_token' => $accessToken,
         ]);
     }
@@ -278,7 +272,7 @@ class AuthController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'کاربر احراز هویت نشده است.',
+                'message' => 'User not authenticated.',
             ], Response::HTTP_UNAUTHORIZED);
         }
         
@@ -294,7 +288,7 @@ class AuthController extends Controller
         
         return response()->json([
             'success' => true,
-            'message' => 'با موفقیت خارج شدید.',
+            'message' => 'You have been successfully logged out.',
         ])->cookie($cookie);
     }
 
@@ -319,7 +313,7 @@ class AuthController extends Controller
             return response()->json([
                 'success' => false,
                 'authenticated' => false,
-                'message' => 'احراز هویت نشده است.',
+                'message' => 'Unauthenticated.',
                 'data' => null,
             ], Response::HTTP_UNAUTHORIZED);
         }
@@ -330,4 +324,57 @@ class AuthController extends Controller
             'data' => new UserResource($user),
         ]);
     }
-     }
+
+    /**
+     * Update the authenticated user profile (name / mobile / email).
+     *
+     * Only the columns that exist on the users table are written; see
+     * UpdateUserRequest which builds its rules from the real schema.
+     */
+    #[OA\Patch(
+        path: '/api/user',
+        tags: ['Auth'],
+        summary: 'Update authenticated user profile',
+        security: [["bearerAuth" => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Ali Rezaei'),
+                    new OA\Property(property: 'mobile', type: 'string', example: '09123456789'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: 'Profile updated'),
+            new OA\Response(response: 422, description: 'Validation error'),
+        ]
+    )]
+    public function update(UpdateUserRequest $request)
+    {
+        $user = $request->user();
+
+        $data = $request->validated();
+
+        if (array_key_exists('name', $data)) {
+            $user->name = $data['name'];
+        }
+
+        if (array_key_exists('mobile', $data)) {
+            $user->mobile = $data['mobile'];
+        }
+
+        if (array_key_exists('email', $data)) {
+            $user->email = $data['email'];
+        }
+
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'authenticated' => true,
+            'message' => 'Profile updated successfully.',
+            'data' => new UserResource($user->refresh()),
+        ]);
+    }
+}

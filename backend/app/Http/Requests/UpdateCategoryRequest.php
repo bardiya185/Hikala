@@ -44,7 +44,7 @@ class UpdateCategoryRequest extends FormRequest
     {
         throw new \Illuminate\Validation\ValidationException($validator, response()->json([
             'success' => false,
-            'message' => 'خطاهای اعتبارسنجی',
+            'message' => 'Validation failed',
             'errors' => $validator->errors()
         ], 422));
     }

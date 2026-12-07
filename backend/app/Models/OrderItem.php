@@ -67,6 +67,6 @@ class OrderItem extends Model
             return $this->product_image;
         }
         
-        return storage_url($this->product_image);
+        return asset('storage/' . $this->product_image);
     }
 }

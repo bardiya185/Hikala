@@ -149,7 +149,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'به سبد خرید اضافه شد',
+                'message' => 'Item added to cart',
                 'data' => new CartResource($cart),
             ], Response::HTTP_CREATED);
             
@@ -206,7 +206,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'تعداد به‌روزرسانی شد',
+                'message' => 'Quantity updated',
                 'data' => new CartResource($cart),
             ]);
 
@@ -253,7 +253,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'از سبد خرید حذف شد',
+                'message' => 'Item removed from cart',
                 'data' => new CartResource($cart->fresh()),
             ]);
 
@@ -292,7 +292,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'سبد خرید خالی شد',
+            'message' => 'Cart cleared',
             'data' => new CartResource($cart->fresh()->load('items')),
         ]);
     }
@@ -341,7 +341,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'کوپن با موفقیت اعمال شد',
+                'message' => 'Coupon applied successfully',
                 'data' => new CartResource($cart),
             ]);
 
@@ -382,7 +382,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'کوپن حذف شد',
+            'message' => 'Coupon removed',
             'data' => new CartResource($cart),
         ]);
     }
@@ -415,7 +415,7 @@ class CartController extends Controller
         if (!$request->user()) {
             return response()->json([
                 'success' => false,
-                'message' => 'احراز هویت لازم است',
+                'message' => 'Authentication required',
             ], Response::HTTP_UNAUTHORIZED);
         }
 
@@ -428,7 +428,7 @@ class CartController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'سبدهای خرید با موفقیت ادغام شدند',
+            'message' => 'Carts merged successfully',
             'data' => new CartResource($cart),
         ]);
     }
@@ -438,14 +438,14 @@ class CartController extends Controller
 
         if ($request->user()) {
             if ($cart->user_id !== $request->user()->id) {
-                throw new \Exception('به این قلم سبد خرید دسترسی ندارید');
+                throw new \Exception('You do not have access to this cart item');
             }
             return;
         }
 
         $sessionId = $request->header('X-Session-Id');
         if (!$sessionId || $cart->session_id !== $sessionId) {
-            throw new \Exception('به این قلم سبد خرید دسترسی ندارید');
+            throw new \Exception('You do not have access to this cart item');
         }
     }
 }

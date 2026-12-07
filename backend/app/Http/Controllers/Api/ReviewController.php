@@ -87,7 +87,7 @@ class ReviewController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'احراز هویت نشده است.',
+                'message' => 'Unauthenticated.',
             ], 401);
         }
 
@@ -95,7 +95,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نظر شما ثبت شد و در انتظار تأیید است.',
+            'message' => 'Your review has been submitted and is awaiting approval.',
             'data' => new ReviewResource($review),
         ], 201);
     }
@@ -129,7 +129,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نظر شما به‌روزرسانی شد و دوباره در انتظار تأیید است.',
+            'message' => 'Your review has been updated and is awaiting approval again.',
             'data' => new ReviewResource($review),
         ]);
     }
@@ -153,7 +153,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نظر شما با موفقیت حذف شد.',
+            'message' => 'Your review has been deleted successfully.',
         ]);
     }
     #[OA\Get(
@@ -176,7 +176,7 @@ class ReviewController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'احراز هویت نشده است.',
+                'message' => 'Unauthenticated.',
             ], 401);
         }
 
@@ -219,7 +219,7 @@ class ReviewController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'احراز هویت نشده است.',
+                'message' => 'Unauthenticated.',
             ], 401);
         }
 
@@ -279,7 +279,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نظر با موفقیت تأیید شد.',
+            'message' => 'Review approved successfully.',
             'data' => new ReviewResource($review),
         ]);
     }
@@ -301,7 +301,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'نظر با موفقیت رد شد.',
+            'message' => 'Review rejected successfully.',
             'data' => new ReviewResource($review),
         ]);
     }

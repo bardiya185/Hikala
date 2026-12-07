@@ -26,10 +26,8 @@ class CartItemResource extends JsonResource
                     'title' => $this->variant->product?->title,
                     'slug' => $this->variant->product?->slug,
                     'main_image' => $this->variant->product?->images?->firstWhere('is_main', true)?->image_path 
-                        ? storage_url($this->variant->product->images->firstWhere('is_main', true)->image_path)
-                        : ($this->variant->product?->images?->first()?->image_path
-                            ? storage_url($this->variant->product->images->first()->image_path)
-                            : null),
+                        ? asset('storage/' . $this->variant->product->images->firstWhere('is_main', true)->image_path)
+                        : null,
                 ]),
             ],
         ];

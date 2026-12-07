@@ -13,22 +13,22 @@ class CouponValidator
     public function validate(Coupon $coupon, int $quantity = 1): bool
     {
         if (!$coupon->is_active) {
-            throw new \Exception('کوپن فعال نیست');
+            throw new \Exception('Coupon is not active');
         }
         if (!$coupon->discount) {
-            throw new \Exception('کوپن تخفیف متصل ندارد');
+            throw new \Exception('Coupon has no discount attached');
         }
         if (!$coupon->discount->is_active) {
-            throw new \Exception('تخفیف فعال نیست');
+            throw new \Exception('Discount is not active');
         }
         if ($coupon->discount->starts_at && now()->lt($coupon->discount->starts_at)) {
-            throw new \Exception('کوپن هنوز در دسترس نیست');
+            throw new \Exception('Coupon is not yet available');
         }
         if ($coupon->discount->ends_at && now()->gt($coupon->discount->ends_at)) {
-            throw new \Exception('کوپن منقضی شده است');
+            throw new \Exception('Coupon has expired');
         }
         if ($coupon->usage_limit && ($coupon->used_count + $quantity) > $coupon->usage_limit) {
-            throw new \Exception('سقف استفاده از کوپن تکمیل شده است');
+            throw new \Exception('Coupon usage limit reached');
         }
 
         return true;
@@ -44,7 +44,7 @@ class CouponValidator
             ->where('user_id', $user->id)
             ->sum('quantity');
         if ($userUsageCount >= 1) {
-            throw new \Exception('شما قبلاً از این کوپن استفاده کرده‌اید');
+            throw new \Exception('You have already used this coupon');
         }
 
         return true;

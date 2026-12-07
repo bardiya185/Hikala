@@ -50,11 +50,11 @@ class OrderCreationService
         
         $this->validateCart($cart);
         $this->validateAddress($address, $user);
+        $this->validateStock($cart);
         
         return DB::transaction(function () use (
             $cart, $user, $address, $paymentMethod, $customerNote, $shippingMethod, $preferredDeliveryDate, $preferredTimeSlot
         ) {
-            $this->lockAndValidateStock($cart);
             $order = $this->createOrder(
                 $cart, $user, $address, $paymentMethod, $customerNote, $shippingMethod,$preferredDeliveryDate, $preferredTimeSlot 
             );
@@ -71,33 +71,24 @@ class OrderCreationService
     private function validateCart(Cart $cart): void
     {
         if ($cart->items->isEmpty()) {
-            throw new \Exception('سبد خرید خالی است');
+            throw new \Exception('Cart is empty');
         }
     }
 
     private function validateAddress(Address $address, User $user): void
     {
         if ($address->user_id !== $user->id) {
-            throw new \Exception('این آدرس متعلق به شما نیست');
+            throw new \Exception('This address does not belong to you');
         }
     }
 
-    private function lockAndValidateStock(Cart $cart): void
+    private function validateStock(Cart $cart): void
     {
-        $variantIds = $cart->items->pluck('product_variant_id')->filter()->unique()->values()->all();
-        $lockedVariants = \App\Models\ProductVariant::whereIn('id', $variantIds)
-            ->lockForUpdate()
-            ->get()
-            ->keyBy('id');
-
         foreach ($cart->items as $item) {
-            $lockedVariant = $lockedVariants->get($item->product_variant_id);
-            if (!$lockedVariant || $lockedVariant->stock < $item->quantity) {
-                $available = $lockedVariant?->stock ?? 0;
-                $title = $item->variant?->product?->title ?? 'محصول';
+            if ($item->variant->stock < $item->quantity) {
                 throw new \Exception(
-                    "موجودی کافی برای «{$title}» نیست. " .
-                    "موجودی فعلی: {$available}"
+                    "Insufficient stock for {$item->variant->product->title}. " .
+                    "Available: {$item->variant->stock}"
                 );
             }
         }
@@ -153,8 +144,7 @@ class OrderCreationService
                 'attribute' => $av->attribute?->name,
                 'value' => $av->value,
             ])->toArray();
-            $mainImage = $product?->images?->firstWhere('is_main', true)
-                ?? $product?->images?->first();
+            $mainImage = $product?->images?->firstWhere('is_main', true);
             
             OrderItem::create([
                 'order_id' => $order->id,
@@ -184,19 +174,27 @@ class OrderCreationService
     {
         foreach ($cart->items as $item) {
             if ($item->discount_id) {
-                $this->discountUsageService->consume(
-                    $item->discount,
-                    $user,
-                    $item->quantity
-                );
+                try {
+                    $this->discountUsageService->consume(
+                        $item->discount,
+                        $user,
+                        $item->quantity
+                    );
+                } catch (\Exception $e) {
+                    \Log::warning("Discount consume failed: " . $e->getMessage());
+                }
             }
         }
         if ($cart->coupon) {
-            $this->couponUsageService->consume(
-                $cart->coupon,
-                $user,
-                1
-            );
+            try {
+                $this->couponUsageService->consume(
+                    $cart->coupon,
+                    $user,
+                    1
+                );
+            } catch (\Exception $e) {
+                \Log::warning("Coupon consume failed: " . $e->getMessage());
+            }
         }
     }
 }

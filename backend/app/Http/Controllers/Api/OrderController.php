@@ -18,7 +18,6 @@ use App\Services\Payment\FakePaymentService;
 use App\Services\Delivery\DeliveryCalculator; 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use OpenApi\Attributes as OA;
 
 
@@ -185,7 +184,7 @@ class OrderController extends Controller
         try {
             $user = $request->user();
             
-            $cart = $this->cartService->getOrCreate($user, $request->header('X-Session-Id'));
+            $cart = $this->cartService->getOrCreate($user, null);
             $cart->load([
                 'items.variant.product.images', 
                 'items.variant.attributeValues.attribute', 
@@ -219,7 +218,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'سفارش با موفقیت ثبت شد',
+                'message' => 'Order placed successfully',
                 'data' => [
                     'order' => new OrderResource($order),
                     'payment' => $paymentData,
@@ -311,7 +310,7 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'به این سفارش دسترسی ندارید',
+                    'message' => 'You do not have access to this order',
                 ], Response::HTTP_FORBIDDEN);
             }
             
@@ -377,17 +376,16 @@ class OrderController extends Controller
                 $request->get('reason')
             );
             
-            if ($request->reason) {
-                $order->update(['cancel_reason' => $request->reason]);
-            }
-
             $order->load(['items', 'statusHistory']);
             
             return response()->json([
                 'success' => true,
-                'message' => 'سفارش با موفقیت لغو شد',
+                'message' => 'Order canceled successfully',
                 'data' => new OrderResource($order),
             ]);
+        if ($request->reason) {
+            $order->update(['cancel_reason' => $request->reason]);
+        }
             
         } catch (\Exception $e) {
             return response()->json([
@@ -418,7 +416,7 @@ class OrderController extends Controller
         if ($cart->items->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => 'سبد خرید خالی است',
+                'message' => 'Cart is empty',
             ], 422);
         }
         $dates = $this->deliveryCalculator->getAvailableDates($cart, 7);
@@ -483,7 +481,7 @@ class OrderController extends Controller
             
             return response()->json([
                 'success' => true,
-                'message' => 'درخواست استرداد با موفقیت ثبت شد',
+                'message' => 'Refund requested successfully',
                 'data' => new OrderResource($order),
             ]);
             
@@ -520,54 +518,36 @@ class OrderController extends Controller
             if ($order->user_id !== $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'به این سفارش دسترسی ندارید',
+                    'message' => 'You do not have access to this order',
                 ], Response::HTTP_FORBIDDEN);
             }
             if ($order->payment_status === PaymentStatus::PAID) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'این سفارش قبلاً پرداخت شده است',
+                    'message' => 'Order already paid',
                 ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
-            if (in_array($order->status, [OrderStatus::CANCELED, OrderStatus::REFUNDED])) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'امکان پرداخت سفارش لغو شده یا بازگشت‌داده‌شده وجود ندارد',
-                ], Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
-            $result = DB::transaction(function () use ($order, $user) {
-                $order = Order::where('id', $order->id)->lockForUpdate()->first();
-                if ($order->payment_status === PaymentStatus::PAID) {
-                    return null;
-                }
-                $verifyResult = $this->paymentService->verify(
-                    $order,
-                    'TXN-FAKE-' . strtoupper(uniqid())
-                );
-                $order->update([
-                    'payment_status' => PaymentStatus::PAID,
-                    'transaction_id' => $verifyResult['transaction_id'],
-                    'paid_at' => now(),
-                ]);
-                $this->statusService->changeStatus(
-                    $order,
-                    OrderStatus::PAID,
-                    $user,
-                    "پرداخت دریافت شد. شماره تراکنش: {$verifyResult['transaction_id']}"
-                );
-                return $verifyResult;
-            });
-            if ($result === null) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'این سفارش قبلاً پرداخت شده است',
-                ], Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
+            $result = $this->paymentService->verify(
+                $order,
+                'TXN-FAKE-' . strtoupper(uniqid())
+            );
+            $order->update([
+                'payment_status' => PaymentStatus::PAID,
+                'transaction_id' => $result['transaction_id'],
+                'paid_at' => now(),
+            ]);
+            $this->statusService->changeStatus(
+                $order,
+                OrderStatus::PAID,
+                $user,
+                "Payment received. TXN: {$result['transaction_id']}"
+            );
+            
             $order->refresh()->load(['items', 'statusHistory']);
             
             return response()->json([
                 'success' => true,
-                'message' => 'پرداخت با موفقیت انجام شد',
+                'message' => 'Payment successful',
                 'data' => new OrderResource($order),
             ]);
             
@@ -617,7 +597,7 @@ class OrderController extends Controller
         if ($newStatus === 'shipped') {
             $updateData['shipped_at'] = now();
             if ($request->filled('transaction_id')) {
-                $updateData['transaction_id'] = $request->transaction_id;
+                $updateData['transaction_id'] = $request->tracking_code;
             }
         } elseif ($newStatus === 'delivered') {
             $updateData['delivered_at'] = now();
@@ -630,13 +610,13 @@ class OrderController extends Controller
 
         $order->statusHistory()->create([
             'to_status'  => $newStatus,
-            'note'       => $request->note ?? "وضعیت به «{$newStatus}» تغییر کرد",
+            'note'       => $request->note ?? "Status changed to {$newStatus}",
             'changed_by' => $request->user()->id,
         ]);
 
         return response()->json([
             'success' => true,
-            'message' => "وضعیت سفارش به «{$newStatus}» با موفقیت به‌روزرسانی شد.",
+            'message' => "Order status updated to {$newStatus} successfully.",
             'data'    => new OrderResource($order->fresh(['statusHistory', 'items', 'address']))
         ]);
     }

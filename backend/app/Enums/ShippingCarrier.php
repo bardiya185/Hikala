@@ -14,11 +14,11 @@ enum ShippingCarrier: string
     public function label(): string
     {
         return match($this) {
-            self::POST        => 'پست',
-            self::TIPAX       => 'تیپاکس',
-            self::SNAPP_BOX   => 'اسنپ‌باکس',
-            self::ALOPEYK     => 'الوپیک',
-            self::IN_PERSON   => 'تحویل حضوری',
+            self::POST        => 'Post Office',
+            self::TIPAX       => 'Tipax',
+            self::SNAPP_BOX   => 'Snapp Box',
+            self::ALOPEYK     => 'Alopeyk',
+            self::IN_PERSON   => 'In-Person Delivery',
         };
     }
 

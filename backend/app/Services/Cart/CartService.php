@@ -9,7 +9,6 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use App\Services\Discount\DiscountService;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use App\Services\Coupon\CouponService;
 use App\Services\Coupon\CouponValidator;
 
@@ -43,7 +42,7 @@ class CartService
             );
         }
     
-        $tempSessionId = 'temp-' . Str::uuid()->toString();
+        $tempSessionId = 'temp-' . uniqid();
         return Cart::create([
             'session_id' => $tempSessionId,
             'user_id' => null,
@@ -121,7 +120,7 @@ class CartService
     public function updateQuantity(CartItem $item, int $quantity): CartItem
     {
         if ($quantity < 1) {
-            throw new \Exception('تعداد باید حداقل ۱ باشد');
+            throw new \Exception('Quantity must be at least 1');
         }
         $this->validateStock($item->variant, $quantity);
         $this->validateMaxOrderQuantity($item->variant, $quantity);
@@ -145,7 +144,7 @@ class CartService
         $coupon = $this->couponService->find($code);
 
         if (!$coupon) {
-            throw new \Exception('کد کوپن نامعتبر است');
+            throw new \Exception('Invalid coupon code');
         }
 
         $coupon->load('discount');
@@ -207,35 +206,35 @@ class CartService
     }
 
     /**
-     * ✅ چک موجودی
+     * ✅ Check stock
      */
     private function validateStock(ProductVariant $variant, int $quantity): void
     {
         if ($variant->stock < $quantity) {
             throw new \Exception(
-                "موجودی کافی نیست. موجودی فعلی: {$variant->stock}"
+                "Insufficient stock. Available: {$variant->stock}"
             );
         }
     }
 
     /**
-     * 🔥 چک محدودیت هر سفارش
+     * 🔥 Check the per-order quantity limit
      */
     private function validateMaxOrderQuantity(ProductVariant $variant, int $quantity): void
     {
         if (!$variant->max_order_quantity) {
-            return; // 🎯 اگه محدودیت نداشت، مشکلی نیست
+            return; // 🎯 No limit configured, so nothing to enforce
         }
 
         if ($quantity > $variant->max_order_quantity) {
             throw new \Exception(
-                "حداکثر {$variant->max_order_quantity} عدد از این محصول در هر سفارش مجاز است"
+                "Maximum {$variant->max_order_quantity} of this product allowed per order"
             );
         }
     }
 
     /**
-     * 🎯 محاسبه بیشترین تعداد مجاز (کمترین بین stock و max_order_quantity)
+     * 🎯 Calculate the highest allowed quantity (the lower of stock and max_order_quantity)
      */
     private function getAllowedQuantity(ProductVariant $variant, int $requestedQuantity): int
     {

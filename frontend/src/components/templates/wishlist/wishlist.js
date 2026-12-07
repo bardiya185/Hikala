@@ -16,7 +16,6 @@ import {
 import { useGetWishlist } from "@/core/services/queries";
 import { formatPrice } from "@/core/utils/formatPrice";
 import { useAddToWishlist, useAddProductsBasket } from "@/core/services/mutations";
-import { getSuccessMessage, getErrorMessage } from "@/core/utils/apiMessage";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
@@ -39,7 +38,7 @@ function hasFreeShipping(product) {
 }
 
 function ProductImage({ product, priority = false }) {
-  const imageUrl = product?.images?.[0]?.image_url || "/icons/test.webp";
+  const imageUrl = product?.images?.[0] || "/icons/test.webp";
   
   return (
     <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-100">
@@ -84,7 +83,7 @@ function WishlistProductCard({
     
     const variant = product?.variants?.[0];
     if (!variant) {
-      toast.error("تنوعی برای این محصول موجود نیست");
+      toast.error("Product variant not available");
       return;
     }
 
@@ -322,13 +321,13 @@ export default function Wishlist() {
     setIsDeleting(true);
 
     toggleWishlist(selectedProduct.id, {
-      onSuccess: (res) => {
-        toast.success(getSuccessMessage(res, "محصول از علاقه‌مندی‌ها حذف شد."));
+      onSuccess: () => {
+        toast.success("Removed from wishlist");
         queryClient.invalidateQueries({ queryKey: ["wishlist"] });
         handleCloseModal();
       },
       onError: (error) => {
-        toast.error(getErrorMessage(error, "خطا در حذف از علاقه‌مندی‌ها"));
+        toast.error(error?.message || "Failed to remove from wishlist");
         setIsDeleting(false);
       },
       onSettled: () => {
@@ -348,7 +347,7 @@ export default function Wishlist() {
 
   const handleAddToCart = (product, variant) => {
     if (!variant) {
-      toast.error("تنوعی برای این محصول موجود نیست");
+      toast.error("Product variant not available");
       return;
     }
 
@@ -360,13 +359,13 @@ export default function Wishlist() {
         quantity: 1,
       },
       {
-        onSuccess: (res) => {
-          toast.success(getSuccessMessage(res, "به سبد خرید اضافه شد"));
+        onSuccess: () => {
+          toast.success("Added to basket successfully");
           // Optionally remove from wishlist after adding to cart
           // Or keep it in wishlist
         },
         onError: (error) => {
-          toast.error(getErrorMessage(error, "خطا در افزودن به سبد خرید"));
+          toast.error(error?.message || "Failed to add to basket");
         },
         onSettled: () => {
           setAddingToCartId(null);
@@ -417,7 +416,7 @@ export default function Wishlist() {
           <Heart className="mx-auto h-12 w-12 text-neutral-300" />
           <h2 className="mt-3 text-base font-bold text-neutral-800">Unable to load wishlist</h2>
           <p className="mt-2 text-sm text-neutral-500">
-            {getErrorMessage(error, "لطفاً دوباره تلاش کنید.")}
+            {error?.message || "Please try again later."}
           </p>
           <button
             type="button"

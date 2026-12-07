@@ -23,7 +23,7 @@ class ReviewService
         }
 
         $sortBy = $request->get('sort_by', 'created_at');
-        $sortOrder = strtolower((string) $request->get('sort_order', 'desc')) === 'asc' ? 'asc' : 'desc';
+        $sortOrder = $request->get('sort_order', 'desc');
         $allowedSorts = ['created_at', 'rating', 'likes_count'];
 
         if (in_array($sortBy, $allowedSorts)) {
@@ -146,14 +146,14 @@ class ReviewService
             ->exists();
 
         if ($exists) {
-            abort(422, 'شما قبلاً برای این محصول نظر ثبت کرده‌اید.');
+            abort(422, 'You have already submitted a review for this product.');
         }
     }
 
     private function ensureOwnership(Review $review, User $user): void
     {
         if ($review->user_id !== $user->id) {
-            abort(403, 'شما مجاز به انجام این عمل نیستید.');
+            abort(403, 'You are not allowed to perform this action.');
         }
     }
 

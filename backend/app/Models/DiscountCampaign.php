@@ -70,6 +70,6 @@ class DiscountCampaign extends Model
             return $this->banner_image;
         }
         
-        return storage_url($this->banner_image);
+        return asset('storage/' . $this->banner_image);
     }
 }

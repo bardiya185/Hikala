@@ -366,7 +366,7 @@ class BannerController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'بنر با موفقیت حذف شد',
+            'message' => 'Banner deleted successfully',
         ]);
     }
 }
